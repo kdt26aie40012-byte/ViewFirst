@@ -43,12 +43,18 @@ Firebase を使うなら、Firebase Hosting で公開するとログインの設
 | デッキの体験フロー | このデモでの実装 |
 | --- | --- |
 | 起動時の言語選択 | 初回起動時に English / 한국어 / 繁體中文 / 日本語 を選択。右上の 🌐 から変更可能 |
-| 01 景色を見て選ぶ | 地域タブ（但馬・播磨／神戸）の一覧と、対話形式（好み → 旅行日 → 時間帯 → 人数）での絞り込み |
+| 01 景色を見て選ぶ | 8地方のタブ（北海道・東北・関東・中部・近畿・中国・四国・九州沖縄）の一覧と、対話形式（好み → 地方 → 旅行日 → 時間帯 → 人数）での絞り込み |
 | 02 見頃と時間を決める | 旅行日が見頃かを表示。日の出・日の入り時刻を緯度経度から計算 |
 | 03 宿を逆算する | ビューポイント到着目標から、宿エリアごとの出発時刻を逆算 |
 | 04 名物と店を組み込む | 旬の名物を表示し、地図で飲食店を検索 |
 | 05 道案内を渡す | Googleマップの経路案内へ引き継ぎ |
-| 安全と正確さ | 景色ごとの注意事項。ハラル・アレルギーは推測せず、店員さんに見せる日本語の食事カードで確認 |
+| 安全と正確さ | 景色ごとの注意事項。ハラル・アレルギーは推測せず、店員さんに見せる日本語の食事カードで確認。食事カードは画像（PNG）として保存でき、スマホでは共有メニューから写真に保存できる |
+
+### 景色と地方
+
+日本全国の景色を8地方に分けて収録しています。各景色には Wikimedia Commons の実写写真を使い、景色の画面とアプリ内の「写真の出典」ページに撮影者とライセンスを表示しています。写真が読み込めないときは、代わりにイラストを表示します。
+
+景色を追加するときは、`js/data/<地方>.js` に `SPOTS.push(...)` で追加し、新しいファイルなら `index.html` と `sw.js` にも追記します。データの形は `js/data/common.js` の説明と `js/data/kinki.js` を参照してください。
 
 ### 人数・子連れへの対応
 
@@ -71,14 +77,59 @@ Firebase を使うなら、Firebase Hosting で公開するとログインの設
 
 ## ログインの設定（Firebase）
 
-1. [Firebase コンソール](https://console.firebase.google.com/) でプロジェクトを作る
-2. **Authentication** を開き、ログイン方法で **Google** を有効にする
-3. **Firestore Database** を作成し、ルールに `firestore.rules` の内容を貼り付けて公開する
-4. プロジェクトの設定でウェブアプリを追加し、表示された設定値を `js/firebase-config.js` の `FIREBASE_CONFIG` に貼り付ける
-5. 公開するドメインを Authentication の「承認済みドメイン」に追加する（`localhost` は最初から登録済み）
+ログインには Google の Firebase（無料枠あり）を使います。Firebase のプロジェクトはサイト管理者の Google アカウントで作る必要があります。設定するまでは「ログインを利用できません」と表示され、記録は端末に保存されます。
 
-`FIREBASE_CONFIG` が `null` のままなら、ログインは表示上「利用できません」となり、記録は端末に保存されます。
-Firebase のウェブ用設定値は公開されても問題のない値ですが、データはルール（`firestore.rules`）で本人のみに制限しています。
+### 1. プロジェクトを作る
+1. https://console.firebase.google.com/ を開き、Google アカウントでログインする
+2. 「プロジェクトを作成」→ 名前（例: `zekkei`）を入れて作成する（Google アナリティクスはオフで構いません）
+
+### 2. Googleログインを有効にする
+1. 左のメニューで **構築 → Authentication** →「始める」
+2. 「ログイン方法」タブで **Google** を選び、「有効にする」をオンにする
+3. プロジェクトのサポートメールを選んで保存する
+
+### 3. 記録の保存先（Firestore）を作る
+1. **構築 → Firestore Database** →「データベースの作成」
+2. ロケーションは `asia-northeast1`（東京）など近い場所を選ぶ
+3. 「本番環境モード」で作成し、「ルール」タブにこのリポジトリの `firestore.rules` の中身を貼り付けて「公開」する
+
+### 4. 設定値をアプリに入れる
+1. 左上の歯車 → **プロジェクトの設定** →「マイアプリ」で **ウェブ（`</>`）** を選んでアプリを登録する（Hosting の設定は後でよい）
+2. 表示される `firebaseConfig = { apiKey: ..., authDomain: ..., projectId: ..., appId: ... }` の中身を、`js/firebase-config.js` の `FIREBASE_CONFIG` に貼り付ける
+
+```js
+var FIREBASE_CONFIG = {
+  apiKey: 'AIza...',
+  authDomain: 'zekkei-xxxx.firebaseapp.com',
+  projectId: 'zekkei-xxxx',
+  appId: '1:...:web:...'
+};
+```
+
+この値はブラウザに配信される前提の公開情報なので、GitHub に載せても問題ありません。データは `firestore.rules` で本人だけが読み書きできるよう制限しています。
+
+### 5. サイトのアドレスを許可する
+**Authentication → 設定 → 承認済みドメイン** に、アプリを開くアドレスを追加します。
+
+| 開き方 | 追加するもの |
+| --- | --- |
+| `http://localhost:8000` | 追加不要（`localhost` は最初から登録済み） |
+| スマホから `http://192.168.x.x:8000` | その IP アドレス（例: `192.168.1.10`） |
+| GitHub Pages | `<ユーザー名>.github.io` |
+| Firebase Hosting | 追加不要（`<プロジェクト>.web.app` は自動で登録済み） |
+
+### 6. 動作確認
+`python -m http.server 8000` で起動して http://localhost:8000 を開き、右上の「ログイン」→「Googleでログイン」を押します。
+`index.html` をファイルとして直接開いた場合はログインできません（ブラウザの制限）。
+
+うまくいかないときは、アカウント画面に原因と直し方が表示されます。
+
+| 表示 | 原因と対処 |
+| --- | --- |
+| Firebase の設定が空です | 手順4の設定値が入っていない |
+| ファイルとして直接開くとログインは動きません | Webサーバー経由（http://〜）で開く |
+| このサイトのアドレスはまだログインが許可されていません | 手順5で表示されたアドレスを追加する |
+| Googleログインがまだ有効になっていません | 手順2を行う |
 
 ## ファイル構成
 
@@ -91,13 +142,19 @@ Firebase のウェブ用設定値は公開されても問題のない値です�
 - `js/firebase-config.js` — Firebase の設定
 - `js/store.js` — 記録の保存（localStorage／Firestore）
 - `js/i18n.js` — UI 文言（4言語）
-- `js/data.js` — 地域・景色・宿エリア・名物・食事カードのデータ
+- `js/data/common.js` — 8地方の区分・食事カードのデータ・景色データの形の説明
+- `js/data/<地方>.js` — 地方ごとの景色（宿エリア・名物・注意事項・写真の出典を含む）
+- `assets/photos/` — 景色の写真（Wikimedia Commons、横1280pxに縮小）
 - `js/sun.js` — 日の出・日の入り計算
 - `js/scenes.js` — 景色カードのイラスト（各景色の写真の権利処理が済むまでの仮画像）
 - `js/app.js` — 画面描画・ルーティング・逆算ロジック
 - `firestore.rules` — Firestore のセキュリティルール
 
-## 背景写真の出典
+## 写真の出典
+
+景色の写真の出典（作品名・撮影者・ライセンス）は、各景色の画面と、アプリ内の「写真の出典」ページ（`#/credits`）に表示しています。
+
+### 背景写真
 
 “[Sea of clouds from Mount Karamstsu](https://commons.wikimedia.org/wiki/File:Sea_of_clouds_from_Mount_Karamstsu.jpg)” by Alpsdake, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 （Wikimedia Commons。横1920pxに縮小して使用）。アプリ内のフッターと言語選択画面にも表記しています。

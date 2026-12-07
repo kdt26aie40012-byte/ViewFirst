@@ -1,7 +1,8 @@
 // オフライン対応のサービスワーカー
 // 同じサイトのファイルはネット優先で取得し、つながらないときだけ保存済みのものを返す
 // （更新がすぐ反映され、圏外の山間部でも一度開いた画面は表示できる）
-var CACHE = 'zekkei-v1';
+// 景色の写真は数が多いので最初には保存せず、一度表示したものだけ保存する
+var CACHE = 'zekkei-v3';
 var SHELL = [
   './',
   'index.html',
@@ -12,7 +13,16 @@ var SHELL = [
   'assets/icon.svg',
   'js/firebase-config.js',
   'js/i18n.js',
-  'js/data.js',
+  'js/data/common.js',
+  'js/data/hokkaido.js',
+  'js/data/tohoku.js',
+  'js/data/kanto.js',
+  'js/data/chubu.js',
+  'js/data/kinki.js',
+  'js/data/kinki-kyoto.js',
+  'js/data/chugoku.js',
+  'js/data/shikoku.js',
+  'js/data/kyushu.js',
   'js/sun.js',
   'js/scenes.js',
   'js/store.js',

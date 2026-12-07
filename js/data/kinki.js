@@ -1,19 +1,11 @@
-// デモ地域（兵庫県 但馬・播磨／神戸）の絶景データ
-// 所要時間・見頃は目安。公開前に公式情報で確認すること。
-var ALL_MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+// 近畿地方の景色（兵庫県 但馬・播磨・神戸）
+var HYOGO = { en: 'Hyogo', ko: '효고현', zh: '兵庫縣', ja: '兵庫県' };
 
-var REGIONS = [
-  { id: 'tajima', name: { en: 'Tajima & Harima', ko: '다지마·하리마', zh: '但馬・播磨', ja: '但馬・播磨' } },
-  { id: 'kobe', name: { en: 'Kobe', ko: '고베', zh: '神戶', ja: '神戸' } }
-];
-
-// kids.level: ok（注意書きのみ）/ caution（注意）/ avoid（子連れには不向き）
-// alcohol: true の名物は子連れのときに表示しない
-
-var SPOTS = [
+SPOTS.push(
   {
     id: 'takeda',
-    region: 'tajima',
+    region: 'kinki',
+    pref: HYOGO,
     kids: {
       level: 'avoid',
       note: {
@@ -23,6 +15,7 @@ var SPOTS = [
         ja: '夜明け前の立雲峡への道は暗く急です。小さな子ども連れなら、日中に城跡を訪ねましょう。'
       }
     },
+    photo: {"file": "assets/photos/takeda.jpg", "title": "20101106Rituunkyo", "author": "abok", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:20101106Rituunkyo.JPG"},
     scene: 'clouds',
     lat: 35.300, lng: 134.829,
     kinds: ['clouds', 'history'],
@@ -78,7 +71,8 @@ var SPOTS = [
   },
   {
     id: 'amarube',
-    region: 'tajima',
+    region: 'kinki',
+    pref: HYOGO,
     kids: {
       level: 'ok',
       note: {
@@ -88,6 +82,7 @@ var SPOTS = [
         ja: '空の駅は地上から高い場所にあります。小さな子どもとは手をつなぎましょう。'
       }
     },
+    photo: {"file": "assets/photos/amarube.jpg", "title": "Amarube bridge-Kiha189", "author": "Rsa", "license": "CC BY-SA 3.0", "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Amarube_bridge-Kiha189.jpg"},
     scene: 'sea',
     lat: 35.650, lng: 134.555,
     kinds: ['sea'],
@@ -136,8 +131,10 @@ var SPOTS = [
   },
   {
     id: 'kinosaki',
-    region: 'tajima',
+    region: 'kinki',
+    pref: HYOGO,
     kids: { level: 'ok' },
+    photo: {"file": "assets/photos/kinosaki.jpg", "title": "161029 Kinosaki Onsen Toyooka Hyogo pref Japan01s", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:161029_Kinosaki_Onsen_Toyooka_Hyogo_pref_Japan01s.jpg"},
     scene: 'onsen',
     lat: 35.626, lng: 134.812,
     kinds: ['onsen', 'history'],
@@ -186,7 +183,8 @@ var SPOTS = [
   },
   {
     id: 'tonomine',
-    region: 'tajima',
+    region: 'kinki',
+    pref: HYOGO,
     kids: {
       level: 'caution',
       note: {
@@ -196,6 +194,7 @@ var SPOTS = [
         ja: '高原は照明がなく、すぐに冷え込みます。子ども連れは暗くなる前に帰りましょう。'
       }
     },
+    photo: {"file": "assets/photos/tonomine.jpg", "title": "Tonomine highland Kamikawa Hyogo pref Japan23bs5", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Tonomine_highland_Kamikawa_Hyogo_pref_Japan23bs5.jpg"},
     scene: 'grass',
     lat: 35.090, lng: 134.720,
     kinds: ['nature'],
@@ -243,8 +242,10 @@ var SPOTS = [
   },
   {
     id: 'izushi',
-    region: 'tajima',
+    region: 'kinki',
+    pref: HYOGO,
     kids: { level: 'ok' },
+    photo: {"file": "assets/photos/izushi.jpg", "title": "Izushi Toyooka02nt3200", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Izushi_Toyooka02nt3200.jpg"},
     scene: 'town',
     lat: 35.460, lng: 134.874,
     kinds: ['history'],
@@ -286,7 +287,8 @@ var SPOTS = [
   },
   {
     id: 'genbudo',
-    region: 'tajima',
+    region: 'kinki',
+    pref: HYOGO,
     kids: {
       level: 'caution',
       note: {
@@ -296,6 +298,7 @@ var SPOTS = [
         ja: '崖から石が落ちることがあります。子どもは柵の内側にいるようにしてください。'
       }
     },
+    photo: {"file": "assets/photos/genbudo.jpg", "title": "玄武洞 Genbudo Cave - panoramio", "author": "iloverjoa", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0", "page": "https://commons.wikimedia.org/wiki/File:%E7%8E%84%E6%AD%A6%E6%B4%9E_Genbudo_Cave_-_panoramio.jpg"},
     scene: 'basalt',
     lat: 35.594, lng: 134.812,
     kinds: ['nature'],
@@ -335,7 +338,7 @@ var SPOTS = [
     ],
     foodArea: '豊岡'
   }
-];
+);
 
 // ---------- 神戸 ----------
 var KOBE_BEEF = { name: { en: 'Kobe beef', ko: '고베 비프', zh: '神戶牛', ja: '神戸ビーフ' }, months: ALL_MONTHS, desc: { en: 'Certified beef from Tajima cattle raised in Hyogo.', ko: '효고현에서 자란 다지마규 중 인증을 받은 소고기.', zh: '在兵庫縣飼育、通過認證的但馬牛。', ja: '兵庫県産の但馬牛のうち、基準を満たした認定牛肉。' } };
@@ -344,7 +347,8 @@ var KOBE_SWEETS = { name: { en: 'Kobe sweets', ko: '고베 스위츠', zh: '神�
 SPOTS.push(
   {
     id: 'kikuseidai',
-    region: 'kobe',
+    region: 'kinki',
+    pref: HYOGO,
     kids: {
       level: 'ok',
       note: {
@@ -354,6 +358,7 @@ SPOTS.push(
         ja: '夜の山頂は暗いです。柵の近くでは子どもから目を離さないでください。'
       }
     },
+    photo: {"file": "assets/photos/kikuseidai.jpg", "title": "Kobe Chuo and Suma at night", "author": "Laitr Keiows", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Kobe_Chuo_and_Suma_at_night.jpeg"},
     scene: 'night',
     lat: 34.736, lng: 135.211,
     kinds: ['night'],
@@ -402,7 +407,8 @@ SPOTS.push(
   },
   {
     id: 'meriken',
-    region: 'kobe',
+    region: 'kinki',
+    pref: HYOGO,
     kids: {
       level: 'ok',
       note: {
@@ -412,6 +418,7 @@ SPOTS.push(
         ja: '岸壁の近くでは子どもから目を離さないでください。'
       }
     },
+    photo: {"file": "assets/photos/meriken.jpg", "title": "Meriken Park at night", "author": "Kakidai", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Meriken_Park_at_night.jpg"},
     scene: 'port',
     lat: 34.683, lng: 135.189,
     kinds: ['sea', 'night'],
@@ -454,7 +461,8 @@ SPOTS.push(
   },
   {
     id: 'nunobiki',
-    region: 'kobe',
+    region: 'kinki',
+    pref: HYOGO,
     kids: {
       level: 'caution',
       note: {
@@ -464,6 +472,7 @@ SPOTS.push(
         ja: '急な石段があり、雨の後は滑りやすいです。小さな子どもとは手をつなぎましょう。'
       }
     },
+    photo: {"file": "assets/photos/nunobiki.jpg", "title": "Odaki, from the Nunobiki Falls", "author": "Laitr Keiows", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Odaki,_from_the_Nunobiki_Falls.jpg"},
     scene: 'falls',
     lat: 34.711, lng: 135.196,
     kinds: ['nature'],
@@ -503,8 +512,10 @@ SPOTS.push(
   },
   {
     id: 'kitano',
-    region: 'kobe',
+    region: 'kinki',
+    pref: HYOGO,
     kids: { level: 'ok' },
+    photo: {"file": "assets/photos/kitano.jpg", "title": "Weathercock House Kobe Kitano Ijinkan 風見鶏の館（旧トーマス住宅）", "author": "Manish Prabhune", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Weathercock_House_Kobe_Kitano_Ijinkan_%E9%A2%A8%E8%A6%8B%E9%B6%8F%E3%81%AE%E9%A4%A8%EF%BC%88%E6%97%A7%E3%83%88%E3%83%BC%E3%83%9E%E3%82%B9%E4%BD%8F%E5%AE%85%EF%BC%89.jpg"},
     scene: 'ijinkan',
     lat: 34.701, lng: 135.190,
     kinds: ['history'],
@@ -544,7 +555,8 @@ SPOTS.push(
   },
   {
     id: 'arima',
-    region: 'kobe',
+    region: 'kinki',
+    pref: HYOGO,
     kids: {
       level: 'ok',
       note: {
@@ -554,6 +566,7 @@ SPOTS.push(
         ja: '路地は狭く坂が多く、車も通ります。小さな子どもの宿泊に条件がある旅館もあるので予約時に確認を。'
       }
     },
+    photo: {"file": "assets/photos/arima.jpg", "title": "Arima Onsen Yumotozaka01s3200", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Arima_Onsen_Yumotozaka01s3200.jpg"},
     scene: 'onsen',
     lat: 34.797, lng: 135.248,
     kinds: ['onsen', 'history'],
@@ -595,41 +608,3 @@ SPOTS.push(
     foodArea: '有馬温泉'
   }
 );
-
-// 食事カード（日本語の文は店員向け、意味は旅行者の言語で表示）
-var DIET_ITEMS = [
-  {
-    id: 'vegetarian',
-    label: { en: 'Vegetarian', ko: '채식', zh: '素食', ja: 'ベジタリアン' },
-    ja: '私はベジタリアンです。肉や魚（だしを含む）は入っていますか？',
-    meaning: {
-      en: 'I am vegetarian. Does this contain meat or fish (including dashi broth)?',
-      ko: '저는 채식주의자입니다. 고기나 생선(다시 국물 포함)이 들어 있나요?',
-      zh: '我吃素。這道菜有肉或魚（包含高湯）嗎？',
-      ja: '私はベジタリアンです。肉や魚（だしを含む）は入っていますか？'
-    }
-  },
-  {
-    id: 'halal',
-    label: { en: 'Halal', ko: '할랄', zh: '清真', ja: 'ハラル' },
-    ja: 'ハラルの食事をしています。豚肉やアルコール（みりん・料理酒を含む）は入っていますか？',
-    meaning: {
-      en: 'I eat halal. Does this contain pork or alcohol (including mirin and cooking sake)?',
-      ko: '할랄 음식을 먹습니다. 돼지고기나 알코올(미림·요리술 포함)이 들어 있나요?',
-      zh: '我只吃清真食物。這道菜有豬肉或酒精（包含味醂、料理酒）嗎？',
-      ja: 'ハラルの食事をしています。豚肉やアルコール（みりん・料理酒を含む）は入っていますか？'
-    }
-  }
-];
-
-// 日本で表示が義務づけられている特定原材料8品目
-var ALLERGENS = [
-  { ja: 'えび', en: 'Shrimp', ko: '새우', zh: '蝦' },
-  { ja: 'かに', en: 'Crab', ko: '게', zh: '螃蟹' },
-  { ja: 'くるみ', en: 'Walnut', ko: '호두', zh: '核桃' },
-  { ja: '小麦', en: 'Wheat', ko: '밀', zh: '小麥' },
-  { ja: 'そば', en: 'Buckwheat', ko: '메밀', zh: '蕎麥' },
-  { ja: '卵', en: 'Egg', ko: '달걀', zh: '蛋' },
-  { ja: '乳', en: 'Milk', ko: '우유', zh: '乳製品' },
-  { ja: '落花生', en: 'Peanut', ko: '땅콩', zh: '花生' }
-];

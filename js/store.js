@@ -5,11 +5,13 @@ var Store = (function () {
   var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
   var profile = load();
   var user = null, db = null, auth = null;
-  var status = 'unavailable'; // unavailable | ready
+  var status = 'unavailable'; // unavailable | loading | ready
+  // ログインが使えない理由: no-config（設定が空）/ file（ファイルを直接開いている）/ load-failed（Firebase を読み込めない）
+  var reason = null;
   var listeners = [];
 
   function defaults() {
-    return { lang: null, region: 'tajima', party: { adults: 2, children: 0 }, diet: [], allergies: [], trips: [] };
+    return { lang: null, region: 'kinki', party: { adults: 2, children: 0 }, diet: [], allergies: [], trips: [] };
   }
 
   function load() {
@@ -59,7 +61,9 @@ var Store = (function () {
 
   function init() {
     // Firebase のログインは http(s) で配信したときだけ動く（file:// では不可）
-    if (typeof FIREBASE_CONFIG === 'undefined' || !FIREBASE_CONFIG || !/^https?:$/.test(location.protocol)) return;
+    if (typeof FIREBASE_CONFIG === 'undefined' || !FIREBASE_CONFIG || !FIREBASE_CONFIG.apiKey) { reason = 'no-config'; return; }
+    if (!/^https?:$/.test(location.protocol)) { reason = 'file'; return; }
+    status = 'loading';
     loadScript(SDK + 'firebase-app-compat.js')
       .then(function () { return Promise.all([loadScript(SDK + 'firebase-auth-compat.js'), loadScript(SDK + 'firebase-firestore-compat.js')]); })
       .then(function () {
@@ -72,7 +76,7 @@ var Store = (function () {
           if (u) pull(); else notify();
         });
       })
-      .catch(function (e) { console.warn('Firebase could not load', e); notify(); });
+      .catch(function (e) { console.warn('Firebase could not load', e); status = 'unavailable'; reason = 'load-failed'; notify(); });
   }
 
   // ログイン時: クラウドの記録とこの端末の記録をまとめる
@@ -95,6 +99,8 @@ var Store = (function () {
     update: function (fn) { fn(profile); persist(); },
     onChange: function (fn) { listeners.push(fn); },
     canSignIn: function () { return status === 'ready'; },
+    isLoading: function () { return status === 'loading'; },
+    unavailableReason: function () { return reason; },
     user: function () { return user; },
     signIn: function () {
       var provider = new firebase.auth.GoogleAuthProvider();

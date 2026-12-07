@@ -164,7 +164,32 @@ var STRINGS = {
   time_evening: { en: 'Sunset & evening', ko: '해질녘·저녁', zh: '黃昏與夜晚', ja: '夕方・夜' },
   time_any: { en: 'Any time', ko: '상관없음', zh: '都可以', ja: 'いつでも' },
   // 地域
-  regionTitle: { en: 'Hyogo, Japan', ko: '일본 효고현', zh: '日本・兵庫縣', ja: '兵庫県' },
+  regionTitle: { en: 'All of Japan, region by region', ko: '일본 전국, 지방별로', zh: '日本全國，依地區探索', ja: '日本全国を地方別に' },
+  kind_flowers: { en: 'Flower fields', ko: '꽃밭', zh: '花海', ja: '花畑' },
+  kind_snow: { en: 'Snow scenes', ko: '설경', zh: '雪景', ja: '雪景色' },
+  chatWhere: { en: 'Which part of Japan?', ko: '일본의 어느 지방인가요?', zh: '想去日本哪個地區呢？', ja: '日本のどの地方ですか？' },
+  anywhere: { en: 'Anywhere in Japan', ko: '어디든 좋아요', zh: '哪裡都可以', ja: 'どこでも' },
+  chatNoMatch: {
+    en: 'Nothing in that region fits, so here are the best matches from all of Japan:',
+    ko: '해당 지방에는 맞는 곳이 없어 일본 전국에서 골랐습니다:',
+    zh: '該地區沒有符合的地點，以下是全日本最適合的選擇：',
+    ja: 'その地方には合う景色がないため、全国から選びました：'
+  },
+  saveImage: { en: 'Save as image', ko: '이미지로 저장', zh: '儲存為圖片', ja: '画像として保存' },
+  saveImageHint: {
+    en: 'If saving didn\'t start, press and hold the image below (or right-click it) to save it.',
+    ko: '저장이 시작되지 않으면 아래 이미지를 길게 누르거나 마우스 오른쪽 버튼으로 눌러 저장하세요.',
+    zh: '若沒有開始儲存，請長按下方圖片（或按滑鼠右鍵）來儲存。',
+    ja: '保存が始まらない場合は、下の画像を長押し（または右クリック）して保存してください。'
+  },
+  photoBy: { en: 'Photo', ko: '사진', zh: '照片', ja: '写真' },
+  creditsTitle: { en: 'Photo credits', ko: '사진 출처', zh: '照片來源', ja: '写真の出典' },
+  creditsNote: {
+    en: 'All photos are from Wikimedia Commons and are used under the licenses shown. Some are resized.',
+    ko: '모든 사진은 Wikimedia Commons에서 가져왔으며 표시된 라이선스에 따라 사용합니다. 일부는 크기를 줄였습니다.',
+    zh: '所有照片皆來自 Wikimedia Commons，並依標示的授權條款使用。部分照片已縮小尺寸。',
+    ja: '写真はすべて Wikimedia Commons のもので、表示のライセンスに従って使用しています。一部は縮小しています。'
+  },
   kind_night: { en: 'Night views', ko: '야경', zh: '夜景', ja: '夜景' },
   mode_bus: { en: 'bus', ko: '버스', zh: '公車', ja: 'バス' },
   mode_cable: { en: 'bus, cable car & ropeway', ko: '버스·케이블카·로프웨이', zh: '公車＋纜車＋空中纜車', ja: 'バス・ケーブル・ロープウェー' },
@@ -226,6 +251,44 @@ var STRINGS = {
     ko: '이 사이트에서는 아직 로그인을 사용할 수 없습니다. 기록은 이 기기에 저장됩니다.',
     zh: '本網站目前尚無法登入，記錄會儲存在此裝置。',
     ja: 'このサイトではまだログインを利用できません。記録はこの端末に保存されます。'
+  },
+  authLoading: { en: 'Connecting to the sign-in service…', ko: '로그인 서비스에 연결하는 중…', zh: '正在連線至登入服務…', ja: 'ログインサービスに接続しています…' },
+  authOwnerNote: { en: 'For the site owner', ko: '사이트 관리자용', zh: '給網站管理者', ja: 'サイト管理者の方へ' },
+  authReason_noConfig: {
+    en: 'Sign-in has not been set up on this site yet: the Firebase settings in js/firebase-config.js are empty. See "Setting up sign-in" in README.md.',
+    ko: '이 사이트에는 아직 로그인이 설정되지 않았습니다. js/firebase-config.js의 Firebase 설정이 비어 있습니다. README.md의 \'로그인 설정\'을 참고하세요.',
+    zh: '本網站尚未設定登入功能：js/firebase-config.js 中的 Firebase 設定是空的。請參考 README.md 的「登入設定」。',
+    ja: 'このサイトではまだログインが設定されていません（js/firebase-config.js の Firebase の設定が空です）。README.md の「ログインの設定」を参照してください。'
+  },
+  authReason_file: {
+    en: 'Sign-in does not work when index.html is opened directly as a file. Start a web server (for example: python -m http.server 8000) and open http://localhost:8000.',
+    ko: 'index.html을 파일로 직접 열면 로그인이 작동하지 않습니다. 웹 서버를 실행하고(예: python -m http.server 8000) http://localhost:8000 을 여세요.',
+    zh: '直接以檔案開啟 index.html 時無法登入。請啟動網頁伺服器（例如：python -m http.server 8000），再開啟 http://localhost:8000。',
+    ja: 'index.html をファイルとして直接開くとログインは動きません。Webサーバーを起動し（例: python -m http.server 8000）、http://localhost:8000 を開いてください。'
+  },
+  authReason_loadFailed: {
+    en: 'Could not reach the sign-in service. Check your internet connection and reload the page.',
+    ko: '로그인 서비스에 연결할 수 없습니다. 인터넷 연결을 확인하고 페이지를 새로 고치세요.',
+    zh: '無法連線至登入服務。請確認網路連線後重新整理頁面。',
+    ja: 'ログインサービスに接続できません。インターネット接続を確認して、ページを再読み込みしてください。'
+  },
+  authErr_domain: {
+    en: 'This site\'s address ({domain}) is not allowed to sign in yet. In the Firebase console, add it under Authentication → Settings → Authorized domains.',
+    ko: '이 사이트 주소({domain})는 아직 로그인이 허용되지 않았습니다. Firebase 콘솔의 Authentication → 설정 → 승인된 도메인에 추가하세요.',
+    zh: '此網站的網址（{domain}）尚未獲准登入。請在 Firebase 主控台的 Authentication → 設定 → 已授權網域中新增。',
+    ja: 'このサイトのアドレス（{domain}）はまだログインが許可されていません。Firebase コンソールの Authentication → 設定 → 承認済みドメインに追加してください。'
+  },
+  authErr_provider: {
+    en: 'Google sign-in is not turned on yet. In the Firebase console, enable Google under Authentication → Sign-in method.',
+    ko: 'Google 로그인이 아직 켜져 있지 않습니다. Firebase 콘솔의 Authentication → 로그인 방법에서 Google을 사용 설정하세요.',
+    zh: 'Google 登入尚未啟用。請在 Firebase 主控台的 Authentication → 登入方式中啟用 Google。',
+    ja: 'Googleログインがまだ有効になっていません。Firebase コンソールの Authentication → ログイン方法で Google を有効にしてください。'
+  },
+  authErr_network: {
+    en: 'The connection failed. Check your internet connection and try again.',
+    ko: '연결에 실패했습니다. 인터넷 연결을 확인하고 다시 시도하세요.',
+    zh: '連線失敗。請確認網路連線後再試一次。',
+    ja: '通信に失敗しました。インターネット接続を確認して、もう一度お試しください。'
   },
   authError: { en: 'Sign-in failed. Please try again.', ko: '로그인에 실패했습니다. 다시 시도해 주세요.', zh: '登入失敗，請再試一次。', ja: 'ログインに失敗しました。もう一度お試しください。' },
   myTrips: { en: 'My trips', ko: '내 여행', zh: '我的行程', ja: '保存した旅程' },

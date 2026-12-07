@@ -196,6 +196,7 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .stepper button:hover { border-color: var(--accent); }
 
 .tabs { display: flex; gap: 8px; margin: 28px 0 16px; flex-wrap: wrap; }
+.tab .count { font-size: 0.78em; opacity: 0.65; margin-left: 2px; }
 .tab {
   padding: 8px 20px;
   border-radius: 999px;
@@ -238,6 +239,9 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .google:hover { background: #F8F9FA; }
 .google .g { font-weight: 800; color: #4285F4; font-size: 1.1rem; }
 .error { color: var(--danger); margin: 12px 0 0; }
+.owner-note { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: #F1EEE6; font-size: 0.88rem; word-break: break-word; }
+.owner-note p { margin: 0; }
+.owner-note .owner-label { font-weight: 700; color: var(--muted); margin-bottom: 4px; }
 
 /* カード */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
@@ -256,7 +260,11 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 }
 .card:active { transform: scale(0.99); }
 .art { position: relative; aspect-ratio: 8 / 5; }
-.art svg, .detail-art svg, .trip-art svg { display: block; width: 100%; height: 100%; }
+/* 写真はイラストの上に重ねる（読み込めないときはイラストが見える） */
+.art, .detail-art, .trip-art, .credit-thumb { position: relative; overflow: hidden; }
+.art svg, .detail-art svg, .trip-art svg, .credit-thumb svg { display: block; width: 100%; height: 100%; }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.badges { z-index: 1; }
 .badges { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
 .card-body { padding: 14px 18px 18px; }
 .card-body h3 { font-family: var(--serif); font-size: 1.12rem; }
@@ -278,7 +286,14 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .badge.danger { background: var(--danger-soft); color: var(--danger); }
 
 /* 詳細 */
-.detail-art { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
+.detail-art { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; margin: 0 0 6px; }
+.credit { margin: 0 0 14px; font-size: 0.75rem; color: var(--muted); }
+.credit a { color: inherit; }
+.credits { list-style: none; margin: 16px 0 0; padding: 0; }
+.credits li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
+.credits li p { word-break: break-word; }
+.credit-thumb { flex: 0 0 88px; aspect-ratio: 8 / 5; border-radius: 8px; }
+.credit-thumb.bg { background: url("../assets/unkai.jpg") center / cover; }
 .detail-title { font-family: var(--serif); font-weight: 800; font-size: clamp(1.5rem, 5vw, 2.1rem); margin-bottom: 8px; }
 .lead { font-size: 1.05rem; margin: 0 0 12px; }
 .season { margin: 0; color: var(--muted); font-size: 0.92rem; }
@@ -366,6 +381,9 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .staff-card .ja { font-size: 1.5rem; font-weight: 700; margin: 0 0 8px; line-height: 1.5; }
 .staff-card .meaning { margin: 0; color: var(--muted); }
 .staff-card hr { border: none; border-top: 1px dashed var(--line); margin: 16px 0; }
+.card-image { margin-top: 16px; background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+.card-image p { margin: 0 0 10px; }
+.card-image img { display: block; width: 100%; border-radius: 8px; -webkit-touch-callout: default; }
 
 @media (max-width: 640px) {
   .sub, .navbtn .lbl { display: none; }
@@ -378,5 +396,9 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   .settings { gap: 12px 20px; }
   .hero { padding: 7vh 0 5vh; }
   .list li { flex-direction: column; align-items: flex-start; }
+  /* 8地方のタブは横スクロールにして1行に収める */
+  .tabs { flex-wrap: nowrap; overflow-x: auto; margin-left: -14px; margin-right: -14px; padding: 2px 14px 6px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: 0 0 auto; }
   .trip { flex-wrap: wrap; }
 }

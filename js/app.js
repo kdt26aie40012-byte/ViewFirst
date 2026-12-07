@@ -22,7 +22,7 @@ var TAXI_SEATS = 4;
 // 端末をまたいで残す記録は Store、画面の一時的な状態は state に置く
 var state = {
   date: todayString(),
-  chat: { step: 0, kind: null, time: null },
+  chat: { step: 0, kind: null, region: 'any', time: null },
   authMessage: null,
   returnTo: '#/' // 言語選択の後に戻る画面
 };
@@ -123,8 +123,7 @@ function navLink(href, icon, label) {
 function footer() {
   return (
     '<footer class="foot"><p>' + t('demoNote') + '</p>' +
-    '<p>' + t('photoCredit') + ': <a href="' + PHOTO_CREDIT.page + '" target="_blank" rel="noopener">“' + PHOTO_CREDIT.title + '”</a> by ' +
-    PHOTO_CREDIT.author + ', <a href="' + PHOTO_CREDIT.licenseUrl + '" target="_blank" rel="noopener">' + PHOTO_CREDIT.license + '</a></p></footer>'
+    '<p><a href="#/credits">' + t('creditsTitle') + '</a></p></footer>'
   );
 }
 
@@ -152,14 +151,29 @@ function stepper(key, value) {
   );
 }
 
+// 実写の写真。読み込めないときは下に敷いたイラストが見える
+function spotImage(spot) {
+  var label = esc(L(spot.name));
+  return sceneSvg(spot.scene, label) +
+    (spot.photo ? '<img class="photo" src="' + esc(spot.photo.file) + '" alt="' + label + '" loading="lazy" decoding="async" onerror="this.remove()">' : '');
+}
+
+function photoCredit(photo) {
+  return '<a href="' + esc(photo.page) + '" target="_blank" rel="noopener">' + esc(photo.author) + '</a>' +
+    (photo.licenseUrl ? ', <a href="' + esc(photo.licenseUrl) + '" target="_blank" rel="noopener">' + esc(photo.license) + '</a>' : ', ' + esc(photo.license)) +
+    ' / Wikimedia Commons';
+}
+
+function spotPlace(spot) { return esc(L(spot.pref)) + ' · ' + esc(L(spot.area)); }
+
 function spotCard(spot, reasons) {
   var month = dateParts(state.date).m;
   var ok = inSeason(spot, month);
   return (
     '<a class="card" href="#/spot/' + spot.id + '">' +
-    '<div class="art">' + sceneSvg(spot.scene, esc(L(spot.name))) +
+    '<div class="art">' + spotImage(spot) +
     '<div class="badges"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span>' + kidsBadge(spot) + '</div></div>' +
-    '<div class="card-body"><p class="area">' + esc(L(spot.area)) + ' · ' + t('time_' + spot.time) + '</p>' +
+    '<div class="card-body"><p class="area">' + spotPlace(spot) + ' · ' + t('time_' + spot.time) + '</p>' +
     '<h3>' + esc(L(spot.name)) + '</h3>' +
     (reasons && reasons.length ? '<ul class="reasons">' + reasons.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' : '') +
     '</div></a>'
@@ -181,8 +195,13 @@ function renderLanguage() {
     '</div>';
 }
 
+function currentRegion() {
+  var id = P().region;
+  return REGIONS.some(function (r) { return r.id === id; }) ? id : 'kinki';
+}
+
 function renderHome() {
-  var region = P().region;
+  var region = currentRegion();
   app.innerHTML =
     header(false) +
     '<main class="wrap">' +
@@ -192,7 +211,8 @@ function renderHome() {
     '<section class="panel settings">' + dateField() + partyField() + '</section>' +
     '<div class="tabs" role="tablist">' +
     REGIONS.map(function (r) {
-      return '<button type="button" role="tab" aria-selected="' + (r.id === region) + '" class="tab' + (r.id === region ? ' active' : '') + '" data-action="region" data-value="' + r.id + '">' + esc(L(r.name)) + '</button>';
+      var count = SPOTS.filter(function (s) { return s.region === r.id; }).length;
+      return '<button type="button" role="tab" aria-selected="' + (r.id === region) + '" class="tab' + (r.id === region ? ' active' : '') + '" data-action="region" data-value="' + r.id + '">' + esc(L(r.name)) + ' <span class="count">' + count + '</span></button>';
     }).join('') + '</div>' +
     '<div class="grid">' + SPOTS.filter(function (s) { return s.region === region; }).map(function (s) { return spotCard(s); }).join('') + '</div>' +
     footer() +
@@ -223,8 +243,9 @@ function renderSpot(id, date) {
     header(true) +
     '<main class="wrap narrow">' +
     '<section class="panel intro">' +
-    '<div class="detail-art">' + sceneSvg(spot.scene, esc(L(spot.name))) + '</div>' +
-    '<p class="area">' + esc(L(spot.area)) + '</p>' +
+    '<figure class="detail-art">' + spotImage(spot) + '</figure>' +
+    (spot.photo ? '<p class="credit">' + t('photoBy') + ': ' + photoCredit(spot.photo) + '</p>' : '') +
+    '<p class="area">' + esc(L(REGIONS.filter(function (r) { return r.id === spot.region; })[0].name)) + ' · ' + spotPlace(spot) + '</p>' +
     '<h1 class="detail-title">' + esc(L(spot.name)) + '</h1>' +
     '<p class="lead">' + esc(L(spot.summary)) + '</p>' +
     '<p class="season"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span> ' +
@@ -282,39 +303,54 @@ function renderSpot(id, date) {
     '</main>';
 }
 
+// 対話は「好み → 地方 → 旅行日 → 時間帯 → 人数 → 結果」の順に進む
+var KINDS = ['clouds', 'sea', 'night', 'onsen', 'nature', 'history', 'flowers', 'snow'];
+
 function renderChat() {
   var c = state.chat;
   var html = header(true) + '<main class="wrap narrow chat">';
-  html += bot(t('chatHello'));
-  if (c.step === 0) {
-    html += choices(['clouds', 'sea', 'night', 'onsen', 'nature', 'history'].map(function (k) {
-      return { value: k, label: t('kind_' + k), action: 'kind' };
-    }));
-  } else {
-    html += me(t('kind_' + c.kind));
-    html += bot(t('chatWhen'));
-    if (c.step === 1) {
-      html += '<div class="choices">' + dateField() + '<button type="button" class="chip" data-action="date-ok">' + t('useDate') + '</button></div>';
-    } else {
-      html += me(state.date);
-      html += bot(t('chatTime'));
-      if (c.step === 2) {
-        html += choices(['dawn', 'day', 'evening', 'any'].map(function (k) {
-          return { value: k, label: t('time_' + k), action: 'time' };
-        }));
-      } else {
-        html += me(t('time_' + c.time));
-        html += bot(t('partyTitle'));
-        if (c.step === 3) {
-          html += '<div class="choices">' + partyField() + '<button type="button" class="chip" data-action="party-ok">' + t('partyOk') + '</button></div>';
-        } else {
-          html += me(t('partySummary', { a: P().party.adults, c: P().party.children }));
-          html += bot(t('chatResult'));
-          html += '<div class="grid">' + rankSpots().map(function (r) { return spotCard(r.spot, r.reasons); }).join('') + '</div>';
-          html += '<button type="button" class="ghost" data-action="restart">↺ ' + t('restart') + '</button>';
-        }
+  var steps = [
+    {
+      ask: t('chatHello'),
+      input: function () { return choices(KINDS.map(function (k) { return { value: k, label: t('kind_' + k), action: 'kind' }; })); },
+      answer: function () { return t('kind_' + c.kind); }
+    },
+    {
+      ask: t('chatWhere'),
+      input: function () {
+        return choices([{ value: 'any', label: t('anywhere'), action: 'where' }].concat(REGIONS.map(function (r) {
+          return { value: r.id, label: L(r.name), action: 'where' };
+        })));
+      },
+      answer: function () {
+        return c.region === 'any' ? t('anywhere') : L(REGIONS.filter(function (r) { return r.id === c.region; })[0].name);
       }
+    },
+    {
+      ask: t('chatWhen'),
+      input: function () { return '<div class="choices">' + dateField() + '<button type="button" class="chip" data-action="date-ok">' + t('useDate') + '</button></div>'; },
+      answer: function () { return state.date; }
+    },
+    {
+      ask: t('chatTime'),
+      input: function () { return choices(['dawn', 'day', 'evening', 'any'].map(function (k) { return { value: k, label: t('time_' + k), action: 'time' }; })); },
+      answer: function () { return t('time_' + c.time); }
+    },
+    {
+      ask: t('partyTitle'),
+      input: function () { return '<div class="choices">' + partyField() + '<button type="button" class="chip" data-action="party-ok">' + t('partyOk') + '</button></div>'; },
+      answer: function () { return t('partySummary', { a: P().party.adults, c: P().party.children }); }
     }
+  ];
+  for (var i = 0; i < steps.length && i <= c.step; i++) {
+    html += bot(steps[i].ask);
+    html += i < c.step ? me(steps[i].answer()) : steps[i].input();
+  }
+  if (c.step >= steps.length) {
+    var result = rankSpots();
+    html += bot(t(result.fallback ? 'chatNoMatch' : 'chatResult'));
+    html += '<div class="grid">' + result.items.map(function (r) { return spotCard(r.spot, r.reasons); }).join('') + '</div>';
+    html += '<button type="button" class="ghost" data-action="restart">↺ ' + t('restart') + '</button>';
   }
   app.innerHTML = html + '</main>';
   window.scrollTo(0, document.body.scrollHeight);
@@ -330,11 +366,14 @@ function choices(items) {
 
 // 好み・見頃・時間帯・子連れの可否で点数をつけ、上位3件を返す
 // 子連れのときは「子連れには不向き」の景色を候補から外す
+// 地方を選んだときはその地方から選び、合う景色がなければ全国から選ぶ
 function rankSpots() {
   var c = state.chat, month = dateParts(state.date).m, kids = hasKids();
-  return SPOTS.filter(function (spot) {
-    return !(kids && spot.kids && spot.kids.level === 'avoid');
-  }).map(function (spot) {
+  var safe = SPOTS.filter(function (spot) { return !(kids && spot.kids && spot.kids.level === 'avoid'); });
+  var pool = c.region === 'any' ? safe : safe.filter(function (spot) { return spot.region === c.region; });
+  var fallback = pool.length === 0;
+  if (fallback) pool = safe;
+  var items = pool.map(function (spot) {
     var reasons = [], score = 0;
     if (spot.kinds.indexOf(c.kind) !== -1) { score += 3; reasons.push(t('reasonKind')); }
     if (inSeason(spot, month)) { score += 2; reasons.push(t('reasonSeason')); }
@@ -345,9 +384,11 @@ function rankSpots() {
     }
     return { spot: spot, score: score, reasons: reasons };
   }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+  return { items: items, fallback: fallback };
 }
 
-function renderFood() {
+// 店員さんに見せる文（日本語）と、旅行者の言語での意味
+function staffCards() {
   var diet = P().diet, allergies = P().allergies;
   var langNames = allergies.map(function (i) { return L(ALLERGENS[i]); });
   var jaNames = allergies.map(function (i) { return ALLERGENS[i].ja; });
@@ -360,6 +401,12 @@ function renderFood() {
       meaning: L(ALLERGY_SENTENCE.meaning).replace('{list}', langNames.join(', '))
     });
   }
+  return cards;
+}
+
+function renderFood() {
+  var diet = P().diet, allergies = P().allergies;
+  var cards = staffCards();
 
   app.innerHTML =
     header(true) +
@@ -382,9 +429,102 @@ function renderFood() {
         cards.map(function (c) {
           return '<p class="ja" lang="ja">' + esc(c.ja) + '</p>' +
             (P().lang === 'ja' ? '' : '<p class="meaning">' + t('meaning') + ': ' + esc(c.meaning) + '</p>');
-        }).join('<hr>') + '</section>'
+        }).join('<hr>') + '</section>' +
+        '<div class="actions"><button type="button" class="primary" data-action="save-card">🖼 ' + t('saveImage') + '</button></div>' +
+        '<div id="card-image" class="card-image" hidden></div>'
       : '<p class="panel muted">' + t('noneSelected') + '</p>') +
     '</main>';
+}
+
+// ---------- 食事カードを画像にする ----------
+var CARD_FONT = '"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", "Noto Sans KR", "Noto Sans TC", "Microsoft JhengHei", "Malgun Gothic", sans-serif';
+
+// 日本語・中国語は1文字ずつ、英語・韓国語は単語ごとに折り返す
+function wrapText(ctx, text, maxWidth) {
+  var tokens = text.match(/[　-ヿ㐀-鿿＀-￯]|[^\s　-ヿ㐀-鿿＀-￯]+|\s+/g) || [];
+  var lines = [], line = '';
+  tokens.forEach(function (tok) {
+    var next = line + tok;
+    if (ctx.measureText(next).width > maxWidth && line.trim()) {
+      lines.push(line.trim());
+      line = /^\s+$/.test(tok) ? '' : tok;
+    } else {
+      line = next;
+    }
+  });
+  if (line.trim()) lines.push(line.trim());
+  return lines;
+}
+
+function drawCardImage(cards) {
+  var W = 1080, PAD = 72, inner = W - PAD * 2;
+  var canvas = document.createElement('canvas');
+  var ctx = canvas.getContext('2d');
+  var showMeaning = P().lang !== 'ja';
+
+  // 先に高さを測ってから描く
+  function layout(draw) {
+    var y = PAD + 40;
+    function text(str, size, weight, color, gap) {
+      ctx.font = weight + ' ' + size + 'px ' + CARD_FONT;
+      wrapText(ctx, str, inner).forEach(function (ln) {
+        if (draw) { ctx.fillStyle = color; ctx.fillText(ln, PAD, y + size); }
+        y += Math.round(size * 1.5);
+      });
+      y += gap;
+    }
+    text('店員さんに見せてください', 34, '700', '#C55F2B', 4);
+    if (showMeaning) text(t('showStaff'), 26, '400', '#5B6672', 12);
+    cards.forEach(function (c, i) {
+      if (i > 0) {
+        if (draw) { ctx.fillStyle = '#E2DACB'; ctx.fillRect(PAD, y + 8, inner, 3); }
+        y += 40;
+      }
+      text(c.ja, 54, '700', '#142433', 8);
+      if (showMeaning) text(t('meaning') + ': ' + c.meaning, 30, '400', '#5B6672', 0);
+    });
+    y += 48;
+    if (draw) {
+      ctx.font = '400 24px ' + CARD_FONT;
+      ctx.fillStyle = '#8A939C';
+      ctx.fillText('Zekkei — ' + t('dietTitle'), PAD, y);
+    }
+    return y + PAD;
+  }
+
+  canvas.width = W;
+  canvas.height = layout(false);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, W, canvas.height);
+  ctx.strokeStyle = '#142433';
+  ctx.lineWidth = 12;
+  ctx.strokeRect(24, 24, W - 48, canvas.height - 48);
+  layout(true);
+  return canvas;
+}
+
+function saveCardImage() {
+  var canvas = drawCardImage(staffCards());
+  var box = document.getElementById('card-image');
+  var url = canvas.toDataURL('image/png');
+  // 保存がうまくいかない端末でも、長押しで保存できるよう画像を表示する
+  box.innerHTML = '<p class="muted">' + t('saveImageHint') + '</p><img src="' + url + '" alt="' + esc(t('dietTitle')) + '">';
+  box.hidden = false;
+  canvas.toBlob(function (blob) {
+    if (!blob) return;
+    var file = new File([blob], 'zekkei-food-card.png', { type: 'image/png' });
+    // スマホは共有シートから「画像を保存」できる
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: t('dietTitle') }).catch(function () { /* 閉じられても表示した画像から保存できる */ });
+      return;
+    }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'zekkei-food-card.png';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }, 'image/png');
 }
 
 function renderTrips() {
@@ -398,13 +538,27 @@ function renderTrips() {
       ? '<ul class="trips">' + trips.map(function (trip) {
           var spot = findSpot(trip.spotId);
           if (!spot) return '';
-          return '<li class="trip"><a class="trip-art" href="#/spot/' + spot.id + '/' + trip.date + '">' + sceneSvg(spot.scene, esc(L(spot.name))) + '</a>' +
+          return '<li class="trip"><a class="trip-art" href="#/spot/' + spot.id + '/' + trip.date + '">' + spotImage(spot) + '</a>' +
             '<a class="trip-body" href="#/spot/' + spot.id + '/' + trip.date + '"><span class="trip-date">' + trip.date + '</span>' +
-            '<b>' + esc(L(spot.name)) + '</b><span class="muted">' + esc(L(spot.area)) + '</span></a>' +
+            '<b>' + esc(L(spot.name)) + '</b><span class="muted">' + spotPlace(spot) + '</span></a>' +
             '<button type="button" class="ghost" data-action="remove-trip" data-value="' + trip.id + '">' + t('remove') + '</button></li>';
         }).join('') + '</ul>'
       : '<p class="panel muted">' + t('noTrips') + '</p>') +
     '</main>';
+}
+
+function renderCredits() {
+  var rows = SPOTS.filter(function (s) { return s.photo; }).map(function (s) {
+    return '<li><a class="credit-thumb" href="#/spot/' + s.id + '">' + spotImage(s) + '</a><div><b>' + esc(L(s.name)) + '</b>' +
+      '<p class="muted">“' + esc(s.photo.title) + '” — ' + photoCredit(s.photo) + '</p></div></li>';
+  });
+  rows.push('<li><span class="credit-thumb bg"></span><div><b>' + t('photoCredit') + '</b><p class="muted">“' + PHOTO_CREDIT.title + '” — ' +
+    '<a href="' + PHOTO_CREDIT.page + '" target="_blank" rel="noopener">' + PHOTO_CREDIT.author + '</a>, <a href="' + PHOTO_CREDIT.licenseUrl + '" target="_blank" rel="noopener">' +
+    PHOTO_CREDIT.license + '</a> / Wikimedia Commons</p></div></li>');
+  app.innerHTML =
+    header(true) +
+    '<main class="wrap narrow"><section class="panel intro"><h1 class="detail-title">' + t('creditsTitle') + '</h1>' +
+    '<p class="muted">' + t('creditsNote') + '</p><ul class="credits">' + rows.join('') + '</ul></section></main>';
 }
 
 function renderAccount() {
@@ -420,9 +574,15 @@ function renderAccount() {
     body =
       '<p>' + t('accountWhy') + '</p><p class="muted">' + t('localOnly') + '</p>' +
       '<button type="button" class="google" data-action="sign-in"><span class="g" aria-hidden="true">G</span>' + t('googleSignIn') + '</button>' +
-      (state.authMessage ? '<p class="error" role="alert">' + state.authMessage + '</p>' : '');
+      (state.authMessage ? '<p class="error" role="alert">' + esc(state.authMessage) + '</p>' : '');
+  } else if (Store.isLoading()) {
+    body = '<p>' + t('accountWhy') + '</p><p class="muted">' + t('authLoading') + '</p>';
   } else {
-    body = '<p>' + t('accountWhy') + '</p><p class="muted">' + t('authUnavailable') + '</p>';
+    // 使えない理由を具体的に示す（設定が空・ファイルで開いている・接続できない）
+    var reasonKey = { 'no-config': 'authReason_noConfig', 'file': 'authReason_file', 'load-failed': 'authReason_loadFailed' }[Store.unavailableReason()] || 'authReason_noConfig';
+    body =
+      '<p>' + t('accountWhy') + '</p><p class="muted">' + t('authUnavailable') + '</p>' +
+      '<div class="owner-note"><p class="owner-label">' + t('authOwnerNote') + '</p><p>' + esc(t(reasonKey)) + '</p></div>';
   }
   app.innerHTML =
     header(true) +
@@ -441,6 +601,7 @@ function render() {
   else if (parts[1] === 'food') renderFood();
   else if (parts[1] === 'trips') renderTrips();
   else if (parts[1] === 'account') renderAccount();
+  else if (parts[1] === 'credits') renderCredits();
   else renderHome();
 }
 
@@ -464,10 +625,11 @@ app.addEventListener('click', function (e) {
       location.hash = '#/language';
       return;
     case 'kind': state.chat.kind = value; state.chat.step = 1; break;
-    case 'date-ok': state.chat.step = 2; break;
-    case 'time': state.chat.time = value; state.chat.step = 3; break;
-    case 'party-ok': state.chat.step = 4; break;
-    case 'restart': state.chat = { step: 0, kind: null, time: null }; break;
+    case 'where': state.chat.region = value; state.chat.step = 2; break;
+    case 'date-ok': state.chat.step = 3; break;
+    case 'time': state.chat.time = value; state.chat.step = 4; break;
+    case 'party-ok': state.chat.step = 5; break;
+    case 'restart': state.chat = { step: 0, kind: null, region: 'any', time: null }; break;
     case 'region': Store.update(function (p) { p.region = value; }); break;
     case 'party':
       var kv = value.split(':');
@@ -489,12 +651,18 @@ app.addEventListener('click', function (e) {
     case 'sign-in':
       state.authMessage = null;
       Store.signIn().catch(function (err) {
-        if (err && err.code === 'auth/popup-closed-by-user') return;
-        state.authMessage = t('authError');
+        var code = err && err.code;
+        if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return;
+        // よくある設定ミスは、直し方がわかるメッセージにする
+        if (code === 'auth/unauthorized-domain') state.authMessage = t('authErr_domain', { domain: location.hostname });
+        else if (code === 'auth/operation-not-allowed' || code === 'auth/configuration-not-found') state.authMessage = t('authErr_provider');
+        else if (code === 'auth/network-request-failed') state.authMessage = t('authErr_network');
+        else state.authMessage = t('authError') + (code ? ' (' + code + ')' : '');
         render();
       });
       return;
     case 'sign-out': Store.signOut(); return;
+    case 'save-card': saveCardImage(); return;
   }
   render();
 });
