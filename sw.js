@@ -2,7 +2,7 @@
 // 同じサイトのファイルはネット優先で取得し、つながらないときだけ保存済みのものを返す
 // （更新がすぐ反映され、圏外の山間部でも一度開いた画面は表示できる）
 // 景色の写真は数が多いので最初には保存せず、一度表示したものだけ保存する
-var CACHE = 'zekkei-v3';
+var CACHE = 'viewfirst-v4';
 var SHELL = [
   './',
   'index.html',
@@ -11,7 +11,6 @@ var SHELL = [
   'assets/unkai.jpg',
   'assets/icon-512.png',
   'assets/icon.svg',
-  'js/firebase-config.js',
   'js/i18n.js',
   'js/data/common.js',
   'js/data/hokkaido.js',
@@ -44,7 +43,7 @@ self.addEventListener('activate', function (event) {
 
 self.addEventListener('fetch', function (event) {
   var req = event.request;
-  // 他サイト（Firebase、Googleフォント、地図）には手を出さない
+  // 他サイト（Googleフォント、地図）には手を出さない
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   event.respondWith(
     fetch(req).then(function (res) {

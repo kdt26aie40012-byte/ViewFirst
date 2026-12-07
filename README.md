@@ -1,18 +1,19 @@
-# kesiki-ryokou — 絶景から逆算する訪日旅行アプリ（デモ版）
+# ViewFirst — 絶景から逆算する訪日旅行アプリ（デモ版）
 
 外国人旅行者向けに、「見たい景色」を起点に宿・食・時間を逆算して案内する Web アプリの試作版です。
 事業構想デッキ「絶景起点の訪日旅行アプリ 事業構想」の「次の一手：1地域版デモ」にあたります。
 
 ## 起動方法
 
-- **ログインなしで試す**：`index.html` をブラウザで開くだけで動きます。記録はその端末に保存されます。
-- **ログインを使う**：Googleログインは `file://` では動かないため、ローカルサーバーで配信します。
+`index.html` をブラウザで開くだけで動きます。記録はその端末に保存されます。
 
-  ```
-  python -m http.server 8000
-  ```
+オフライン対応（`sw.js`）まで試すときは、ローカルサーバーで配信します。
 
-  ブラウザで http://localhost:8000 を開きます（下の「ログインの設定」が必要です）。
+```
+python -m http.server 8000
+```
+
+ブラウザで http://localhost:8000 を開きます。
 
 ## スマホで使う
 
@@ -22,13 +23,12 @@
 2. PC の IP アドレスを調べる（PowerShell で `ipconfig` の「IPv4 アドレス」）
 3. スマホと PC を同じ Wi-Fi につなぎ、スマホのブラウザで `http://<PCのIPアドレス>:8000` を開く
 
-学校や会社の Wi-Fi では、端末どうしの通信が禁止されていてつながらないことがあります。その場合は自宅の Wi-Fi か、下の公開方法を使ってください。
+学校や会社の Wi-Fi では、端末どうしの通信が禁止されていてつながらないことがあります。その場合は自宅の Wi-Fi か、https での公開を使ってください。
 
 ### ホーム画面に追加する（アプリとして使う）
 
 https で公開すると、スマホの「ホーム画面に追加」でアプリのように全画面で起動でき、一度開いた画面は圏外でも表示できます（`sw.js` によるオフライン対応）。
 http の IP アドレスで開いた場合、画面は使えますが、オフライン対応とアプリとしてのインストールは無効です（ブラウザの制限）。
-Firebase を使うなら、Firebase Hosting で公開するとログインの設定とまとめて管理できます。
 
 ### スマホ向けの対応
 
@@ -36,7 +36,6 @@ Firebase を使うなら、Firebase Hosting で公開するとログインの設
 - ボタンなどのタップ領域は 44px 以上
 - 日付入力の文字を 16px にして、iPhone でタップ時に画面が拡大されないようにした
 - ノッチやホームバーのある機種でも、上下左右の余白を確保
-- ホーム画面から起動したときは、Googleログインを画面遷移方式で行う（ポップアップが使えないため）
 
 ## 機能
 
@@ -67,69 +66,12 @@ Firebase を使うなら、Firebase Hosting で公開するとログインの設
 
 5人以上のときは、一般のタクシーに乗り切れないことを案内します。
 
-### 記録の保存（ログイン）
+### 記録の保存
 
-保存した旅程、人数、食事カードの設定、言語、選んだ地域を記録します。
+保存した旅程、人数、食事カードの設定、言語、選んだ地方を、その端末のブラウザ（localStorage）に保存します。
+旧名（Zekkei）のときに保存した記録も、そのまま引き継がれます。
 
-- 未ログイン：ブラウザ（localStorage）に保存
-- Googleでログイン：Firestore の `users/{uid}` に保存し、どの端末でも同じ記録を使える。ログイン時にはその端末の記録とまとめる
-- ログアウトすると、共有端末を考えてその端末の記録を消す（言語設定だけ残す）
-
-## ログインの設定（Firebase）
-
-ログインには Google の Firebase（無料枠あり）を使います。Firebase のプロジェクトはサイト管理者の Google アカウントで作る必要があります。設定するまでは「ログインを利用できません」と表示され、記録は端末に保存されます。
-
-### 1. プロジェクトを作る
-1. https://console.firebase.google.com/ を開き、Google アカウントでログインする
-2. 「プロジェクトを作成」→ 名前（例: `zekkei`）を入れて作成する（Google アナリティクスはオフで構いません）
-
-### 2. Googleログインを有効にする
-1. 左のメニューで **構築 → Authentication** →「始める」
-2. 「ログイン方法」タブで **Google** を選び、「有効にする」をオンにする
-3. プロジェクトのサポートメールを選んで保存する
-
-### 3. 記録の保存先（Firestore）を作る
-1. **構築 → Firestore Database** →「データベースの作成」
-2. ロケーションは `asia-northeast1`（東京）など近い場所を選ぶ
-3. 「本番環境モード」で作成し、「ルール」タブにこのリポジトリの `firestore.rules` の中身を貼り付けて「公開」する
-
-### 4. 設定値をアプリに入れる
-1. 左上の歯車 → **プロジェクトの設定** →「マイアプリ」で **ウェブ（`</>`）** を選んでアプリを登録する（Hosting の設定は後でよい）
-2. 表示される `firebaseConfig = { apiKey: ..., authDomain: ..., projectId: ..., appId: ... }` の中身を、`js/firebase-config.js` の `FIREBASE_CONFIG` に貼り付ける
-
-```js
-var FIREBASE_CONFIG = {
-  apiKey: 'AIza...',
-  authDomain: 'zekkei-xxxx.firebaseapp.com',
-  projectId: 'zekkei-xxxx',
-  appId: '1:...:web:...'
-};
-```
-
-この値はブラウザに配信される前提の公開情報なので、GitHub に載せても問題ありません。データは `firestore.rules` で本人だけが読み書きできるよう制限しています。
-
-### 5. サイトのアドレスを許可する
-**Authentication → 設定 → 承認済みドメイン** に、アプリを開くアドレスを追加します。
-
-| 開き方 | 追加するもの |
-| --- | --- |
-| `http://localhost:8000` | 追加不要（`localhost` は最初から登録済み） |
-| スマホから `http://192.168.x.x:8000` | その IP アドレス（例: `192.168.1.10`） |
-| GitHub Pages | `<ユーザー名>.github.io` |
-| Firebase Hosting | 追加不要（`<プロジェクト>.web.app` は自動で登録済み） |
-
-### 6. 動作確認
-`python -m http.server 8000` で起動して http://localhost:8000 を開き、右上の「ログイン」→「Googleでログイン」を押します。
-`index.html` をファイルとして直接開いた場合はログインできません（ブラウザの制限）。
-
-うまくいかないときは、アカウント画面に原因と直し方が表示されます。
-
-| 表示 | 原因と対処 |
-| --- | --- |
-| Firebase の設定が空です | 手順4の設定値が入っていない |
-| ファイルとして直接開くとログインは動きません | Webサーバー経由（http://〜）で開く |
-| このサイトのアドレスはまだログインが許可されていません | 手順5で表示されたアドレスを追加する |
-| Googleログインがまだ有効になっていません | 手順2を行う |
+ログインと端末間の同期は今後追加する予定です（以前の試作で使っていた Firebase の仕組みは取り外しました）。
 
 ## ファイル構成
 
@@ -139,16 +81,14 @@ var FIREBASE_CONFIG = {
 - `css/style.css` — スタイル
 - `assets/icon.svg`, `assets/icon-512.png` — アプリのアイコン
 - `assets/unkai.jpg` — 背景写真（下記の出典を参照）
-- `js/firebase-config.js` — Firebase の設定
-- `js/store.js` — 記録の保存（localStorage／Firestore）
+- `assets/photos/` — 景色の写真（Wikimedia Commons、横1280pxに縮小）
+- `js/store.js` — 記録の保存（localStorage）
 - `js/i18n.js` — UI 文言（4言語）
 - `js/data/common.js` — 8地方の区分・食事カードのデータ・景色データの形の説明
 - `js/data/<地方>.js` — 地方ごとの景色（宿エリア・名物・注意事項・写真の出典を含む）
-- `assets/photos/` — 景色の写真（Wikimedia Commons、横1280pxに縮小）
 - `js/sun.js` — 日の出・日の入り計算
-- `js/scenes.js` — 景色カードのイラスト（各景色の写真の権利処理が済むまでの仮画像）
+- `js/scenes.js` — 写真が読み込めないときに表示するイラスト
 - `js/app.js` — 画面描画・ルーティング・逆算ロジック
-- `firestore.rules` — Firestore のセキュリティルール
 
 ## 写真の出典
 
@@ -157,7 +97,7 @@ var FIREBASE_CONFIG = {
 ### 背景写真
 
 “[Sea of clouds from Mount Karamstsu](https://commons.wikimedia.org/wiki/File:Sea_of_clouds_from_Mount_Karamstsu.jpg)” by Alpsdake, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-（Wikimedia Commons。横1920pxに縮小して使用）。アプリ内のフッターと言語選択画面にも表記しています。
+（Wikimedia Commons。横1920pxに縮小して使用）。言語選択画面と「写真の出典」ページにも表記しています。
 
 ## 注意
 

@@ -69,7 +69,6 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   letter-spacing: 0.06em;
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
 }
-.lang-title span { font-size: 0.55em; opacity: 0.8; margin-left: 10px; }
 .lang-prompt { margin: 0 0 8px; opacity: 0.9; font-size: 0.95rem; }
 .lang-list { display: grid; gap: 12px; width: min(360px, 100%); }
 .lang-option {
@@ -123,9 +122,10 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   opacity: 0.9;
 }
 .navbtn:hover { background: rgba(246, 243, 236, 0.1); opacity: 1; }
-.avatar { width: 22px; height: 22px; border-radius: 50%; }
 .langbtn {
   min-height: 44px;
+  white-space: nowrap;
+  flex: 0 0 auto;
   border: 1px solid rgba(246, 243, 236, 0.35);
   background: transparent;
   color: var(--paper);
@@ -181,6 +181,35 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   background: #fff;
 }
 .party { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+/* 「旅行日に見頃の景色だけ」のスイッチ（行全体がタップ領域） */
+.switch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-size: 0.92rem; color: var(--ink); }
+.switch input {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 28px;
+  margin: 0;
+  border-radius: 999px;
+  background: #CFC8BA;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s;
+}
+.switch input:checked { background: var(--ok); }
+.switch input:checked::after { transform: translateX(18px); }
 .stepper { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); }
 .stepper b { min-width: 1.4em; text-align: center; color: var(--ink); font-size: 1.05rem; }
 .stepper button {
@@ -195,7 +224,29 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 }
 .stepper button:hover { border-color: var(--accent); }
 
-.tabs { display: flex; gap: 8px; margin: 28px 0 16px; flex-wrap: wrap; }
+/* 「季節で探す／景色の種類で探す」の切り替え */
+.segmented {
+  display: inline-flex;
+  margin-top: 28px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(15, 28, 40, 0.55);
+  border: 1px solid rgba(246, 243, 236, 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.seg {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper);
+  font-weight: 700;
+}
+.seg.active { background: var(--paper); color: var(--ink); }
+.tabs { display: flex; gap: 8px; margin: 14px 0 16px; flex-wrap: wrap; }
+.tab { min-height: 44px; }
 .tab .count { font-size: 0.78em; opacity: 0.65; margin-left: 2px; }
 .tab {
   padding: 8px 20px;
@@ -209,7 +260,7 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 }
 .tab.active { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 
-.primary, .ghost, .google {
+.primary, .ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -229,19 +280,6 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 }
 .ghost:hover { border-color: var(--accent); }
 .ghost.saved { background: var(--accent-soft); border-color: var(--accent); color: #7A3A17; }
-.google {
-  margin-top: 8px;
-  padding: 11px 22px;
-  border: 1px solid #DADCE0;
-  background: #fff;
-  color: #3C4043;
-}
-.google:hover { background: #F8F9FA; }
-.google .g { font-weight: 800; color: #4285F4; font-size: 1.1rem; }
-.error { color: var(--danger); margin: 12px 0 0; }
-.owner-note { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: #F1EEE6; font-size: 0.88rem; word-break: break-word; }
-.owner-note p { margin: 0; }
-.owner-note .owner-label { font-weight: 700; color: var(--muted); margin-bottom: 4px; }
 
 /* カード */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
@@ -384,6 +422,12 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .card-image { margin-top: 16px; background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
 .card-image p { margin: 0 0 10px; }
 .card-image img { display: block; width: 100%; border-radius: 8px; -webkit-touch-callout: default; }
+
+/* 画面がとても狭い端末（iPhone SE など）ではロゴを少し小さくして1行に収める */
+@media (max-width: 360px) {
+  .logo { font-size: 1.1rem; letter-spacing: 0.02em; }
+  .langbtn { padding: 6px 8px; font-size: 0.82rem; }
+}
 
 @media (max-width: 640px) {
   .sub, .navbtn .lbl { display: none; }

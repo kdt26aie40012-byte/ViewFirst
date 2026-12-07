@@ -19,11 +19,13 @@ var PHOTO_CREDIT = {
 
 var TAXI_SEATS = 4;
 
+// 景色の種類（一覧の分類と対話の選択肢で使う）
+var KINDS = ['clouds', 'sea', 'night', 'onsen', 'nature', 'history', 'flowers', 'snow'];
+
 // 端末をまたいで残す記録は Store、画面の一時的な状態は state に置く
 var state = {
   date: todayString(),
   chat: { step: 0, kind: null, region: 'any', time: null },
-  authMessage: null,
   returnTo: '#/' // 言語選択の後に戻る画面
 };
 
@@ -99,10 +101,6 @@ function kidsBadge(spot) {
 
 // ---------- 部品 ----------
 function header(showBack) {
-  var user = Store.user();
-  var accountIcon = user && user.photoURL
-    ? '<img class="avatar" src="' + esc(user.photoURL) + '" alt="" referrerpolicy="no-referrer">'
-    : '<span class="ic" aria-hidden="true">👤</span>';
   return (
     '<header class="bar">' +
     (showBack ? '<a class="back" href="#/">' + t('back') + '</a>'
@@ -110,7 +108,6 @@ function header(showBack) {
     '<nav>' +
     navLink('#/trips', '★', t('myTrips')) +
     navLink('#/food', '🍽', t('dietNav')) +
-    '<a class="navbtn" href="#/account">' + accountIcon + '<span class="lbl">' + (user ? esc(user.displayName || t('accountTitle')) : t('signIn')) + '</span></a>' +
     '<button class="langbtn" type="button" data-action="lang" aria-label="' + t('langButton') + '">🌐 ' + esc(currentLang().short) + '</button>' +
     '</nav></header>'
   );
@@ -184,7 +181,7 @@ function spotCard(spot, reasons) {
 function renderLanguage() {
   app.innerHTML =
     '<div class="lang-screen">' +
-    '<h1 class="lang-title">Zekkei <span>絶景</span></h1>' +
+    '<h1 class="lang-title">ViewFirst</h1>' +
     '<p class="lang-prompt">Choose your language · 언어 선택 · 選擇語言 · 言語を選択</p>' +
     '<div class="lang-list">' +
     LANGS.map(function (l) {
@@ -195,26 +192,66 @@ function renderLanguage() {
     '</div>';
 }
 
-function currentRegion() {
-  var id = P().region;
-  return REGIONS.some(function (r) { return r.id === id; }) ? id : 'kinki';
+// ---------- 一覧の分類（季節・景色の種類） ----------
+var SEASONS = [
+  { id: 'spring', months: [3, 4, 5] },
+  { id: 'summer', months: [6, 7, 8] },
+  { id: 'autumn', months: [9, 10, 11] },
+  { id: 'winter', months: [12, 1, 2] },
+  { id: 'allyear', months: [] }
+];
+
+// 見頃の月から季節を決める（一年中楽しめる景色は「通年」）
+function spotSeasons(spot) {
+  if (spot.best.length === 12) return ['allyear'];
+  return SEASONS.filter(function (se) {
+    return se.months.some(function (m) { return spot.best.indexOf(m) !== -1; });
+  }).map(function (se) { return se.id; });
+}
+
+function browseState() {
+  var p = P();
+  var mode = p.browse === 'kind' ? 'kind' : 'season';
+  var ids = mode === 'kind' ? KINDS : SEASONS.map(function (se) { return se.id; });
+  return { mode: mode, category: ids.indexOf(p.category) !== -1 ? p.category : 'all', ids: ids, inSeasonOnly: !!p.inSeasonOnly };
+}
+
+function inCategory(spot, b) {
+  if (b.category === 'all') return true;
+  return b.mode === 'kind' ? spot.kinds.indexOf(b.category) !== -1 : spotSeasons(spot).indexOf(b.category) !== -1;
 }
 
 function renderHome() {
-  var region = currentRegion();
+  var b = browseState();
+  var month = dateParts(state.date).m;
+  var pool = b.inSeasonOnly ? SPOTS.filter(function (s) { return inSeason(s, month); }) : SPOTS;
+  // 見頃の景色を先に並べる
+  var list = pool.filter(function (s) { return inCategory(s, b); }).sort(function (x, y) {
+    return (inSeason(y, month) ? 1 : 0) - (inSeason(x, month) ? 1 : 0);
+  });
+  var label = function (id) { return id === 'all' ? t('allViews') : t((b.mode === 'kind' ? 'kind_' : 'season_') + id); };
   app.innerHTML =
     header(false) +
     '<main class="wrap">' +
     '<section class="hero"><p class="region">' + t('regionTitle') + '</p>' +
     '<h1>' + esc(t('tagline')) + '</h1>' +
     '<a class="primary" href="#/chat">💬 ' + t('startChat') + '</a></section>' +
-    '<section class="panel settings">' + dateField() + partyField() + '</section>' +
-    '<div class="tabs" role="tablist">' +
-    REGIONS.map(function (r) {
-      var count = SPOTS.filter(function (s) { return s.region === r.id; }).length;
-      return '<button type="button" role="tab" aria-selected="' + (r.id === region) + '" class="tab' + (r.id === region ? ' active' : '') + '" data-action="region" data-value="' + r.id + '">' + esc(L(r.name)) + ' <span class="count">' + count + '</span></button>';
+    '<section class="panel settings">' + dateField() + partyField() +
+    '<label class="switch"><input type="checkbox" id="in-season-only"' + (b.inSeasonOnly ? ' checked' : '') + '><span>' + t('inSeasonOnly') + '</span></label>' +
+    '</section>' +
+    '<div class="segmented" role="group">' +
+    ['season', 'kind'].map(function (m) {
+      return '<button type="button" class="seg' + (m === b.mode ? ' active' : '') + '" aria-pressed="' + (m === b.mode) + '" data-action="browse" data-value="' + m + '">' + t(m === 'kind' ? 'browseKind' : 'browseSeason') + '</button>';
     }).join('') + '</div>' +
-    '<div class="grid">' + SPOTS.filter(function (s) { return s.region === region; }).map(function (s) { return spotCard(s); }).join('') + '</div>' +
+    '<div class="tabs" role="tablist">' +
+    ['all'].concat(b.ids).map(function (id) {
+      var count = pool.filter(function (s) { return inCategory(s, { mode: b.mode, category: id }); }).length;
+      var on = id === b.category;
+      return '<button type="button" role="tab" aria-selected="' + on + '" class="tab' + (on ? ' active' : '') + '" data-action="category" data-value="' + id + '">' + esc(label(id)) + ' <span class="count">' + count + '</span></button>';
+    }).join('') + '</div>' +
+    (list.length
+      ? '<div class="grid">' + list.map(function (s) { return spotCard(s); }).join('') + '</div>'
+      : '<p class="panel muted">' + t('noMatches') + '</p>') +
     footer() +
     '</main>';
 }
@@ -304,7 +341,6 @@ function renderSpot(id, date) {
 }
 
 // 対話は「好み → 地方 → 旅行日 → 時間帯 → 人数 → 結果」の順に進む
-var KINDS = ['clouds', 'sea', 'night', 'onsen', 'nature', 'history', 'flowers', 'snow'];
 
 function renderChat() {
   var c = state.chat;
@@ -487,7 +523,7 @@ function drawCardImage(cards) {
     if (draw) {
       ctx.font = '400 24px ' + CARD_FONT;
       ctx.fillStyle = '#8A939C';
-      ctx.fillText('Zekkei — ' + t('dietTitle'), PAD, y);
+      ctx.fillText('ViewFirst — ' + t('dietTitle'), PAD, y);
     }
     return y + PAD;
   }
@@ -512,7 +548,7 @@ function saveCardImage() {
   box.hidden = false;
   canvas.toBlob(function (blob) {
     if (!blob) return;
-    var file = new File([blob], 'zekkei-food-card.png', { type: 'image/png' });
+    var file = new File([blob], 'viewfirst-food-card.png', { type: 'image/png' });
     // スマホは共有シートから「画像を保存」できる
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       navigator.share({ files: [file], title: t('dietTitle') }).catch(function () { /* 閉じられても表示した画像から保存できる */ });
@@ -520,7 +556,7 @@ function saveCardImage() {
     }
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'zekkei-food-card.png';
+    a.download = 'viewfirst-food-card.png';
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -533,7 +569,7 @@ function renderTrips() {
     header(true) +
     '<main class="wrap narrow">' +
     '<section class="panel intro"><h1 class="detail-title">' + t('myTrips') + '</h1>' +
-    '<p class="muted">' + (Store.user() ? t('syncedNote') : t('localOnly')) + '</p></section>' +
+    '<p class="muted">' + t('localOnly') + '</p></section>' +
     (trips.length
       ? '<ul class="trips">' + trips.map(function (trip) {
           var spot = findSpot(trip.spotId);
@@ -561,34 +597,6 @@ function renderCredits() {
     '<p class="muted">' + t('creditsNote') + '</p><ul class="credits">' + rows.join('') + '</ul></section></main>';
 }
 
-function renderAccount() {
-  var user = Store.user();
-  var body;
-  if (user) {
-    body =
-      '<p>' + esc(t('signedInAs', { name: user.displayName || user.email || '' })) + '</p>' +
-      '<p class="muted">' + t('syncedNote') + '</p>' +
-      '<div class="actions"><a class="ghost" href="#/trips">★ ' + t('myTrips') + '</a>' +
-      '<button type="button" class="ghost" data-action="sign-out">' + t('signOut') + '</button></div>';
-  } else if (Store.canSignIn()) {
-    body =
-      '<p>' + t('accountWhy') + '</p><p class="muted">' + t('localOnly') + '</p>' +
-      '<button type="button" class="google" data-action="sign-in"><span class="g" aria-hidden="true">G</span>' + t('googleSignIn') + '</button>' +
-      (state.authMessage ? '<p class="error" role="alert">' + esc(state.authMessage) + '</p>' : '');
-  } else if (Store.isLoading()) {
-    body = '<p>' + t('accountWhy') + '</p><p class="muted">' + t('authLoading') + '</p>';
-  } else {
-    // 使えない理由を具体的に示す（設定が空・ファイルで開いている・接続できない）
-    var reasonKey = { 'no-config': 'authReason_noConfig', 'file': 'authReason_file', 'load-failed': 'authReason_loadFailed' }[Store.unavailableReason()] || 'authReason_noConfig';
-    body =
-      '<p>' + t('accountWhy') + '</p><p class="muted">' + t('authUnavailable') + '</p>' +
-      '<div class="owner-note"><p class="owner-label">' + t('authOwnerNote') + '</p><p>' + esc(t(reasonKey)) + '</p></div>';
-  }
-  app.innerHTML =
-    header(true) +
-    '<main class="wrap narrow"><section class="panel intro"><h1 class="detail-title">' + t('accountTitle') + '</h1>' + body + '</section></main>';
-}
-
 // ---------- ルーティング・イベント ----------
 function render() {
   if (!P().lang || location.hash === '#/language') { renderLanguage(); return; }
@@ -600,12 +608,11 @@ function render() {
   else if (parts[1] === 'chat') renderChat();
   else if (parts[1] === 'food') renderFood();
   else if (parts[1] === 'trips') renderTrips();
-  else if (parts[1] === 'account') renderAccount();
   else if (parts[1] === 'credits') renderCredits();
   else renderHome();
 }
 
-window.addEventListener('hashchange', function () { state.authMessage = null; render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });
 
 app.addEventListener('click', function (e) {
   var langBtn = e.target.closest('[data-lang]');
@@ -630,7 +637,8 @@ app.addEventListener('click', function (e) {
     case 'time': state.chat.time = value; state.chat.step = 4; break;
     case 'party-ok': state.chat.step = 5; break;
     case 'restart': state.chat = { step: 0, kind: null, region: 'any', time: null }; break;
-    case 'region': Store.update(function (p) { p.region = value; }); break;
+    case 'browse': Store.update(function (p) { p.browse = value; p.category = 'all'; }); break;
+    case 'category': Store.update(function (p) { p.category = value; }); break;
     case 'party':
       var kv = value.split(':');
       Store.update(function (p) {
@@ -648,26 +656,17 @@ app.addEventListener('click', function (e) {
       });
       break;
     case 'remove-trip': Store.update(function (p) { p.trips = p.trips.filter(function (trip) { return trip.id !== value; }); }); break;
-    case 'sign-in':
-      state.authMessage = null;
-      Store.signIn().catch(function (err) {
-        var code = err && err.code;
-        if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return;
-        // よくある設定ミスは、直し方がわかるメッセージにする
-        if (code === 'auth/unauthorized-domain') state.authMessage = t('authErr_domain', { domain: location.hostname });
-        else if (code === 'auth/operation-not-allowed' || code === 'auth/configuration-not-found') state.authMessage = t('authErr_provider');
-        else if (code === 'auth/network-request-failed') state.authMessage = t('authErr_network');
-        else state.authMessage = t('authError') + (code ? ' (' + code + ')' : '');
-        render();
-      });
-      return;
-    case 'sign-out': Store.signOut(); return;
     case 'save-card': saveCardImage(); return;
   }
   render();
 });
 
 app.addEventListener('change', function (e) {
+  if (e.target.id === 'in-season-only') {
+    Store.update(function (p) { p.inSeasonOnly = e.target.checked; });
+    render();
+    return;
+  }
   if (e.target.id === 'date' && e.target.value) {
     state.date = e.target.value;
     // 日付つきURLで開いている計画は、変更した日付に合わせる
@@ -682,6 +681,4 @@ function toggle(list, value) {
   if (i === -1) list.push(value); else list.splice(i, 1);
 }
 
-Store.onChange(render);
-Store.init();
 render();

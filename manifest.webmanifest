@@ -1,7 +1,7 @@
 {
-  "name": "Zekkei — Scenery-first travel in Japan",
-  "short_name": "Zekkei",
-  "description": "Pick the view you want to see. Zekkei works back from it to plan your stay, food and timing.",
+  "name": "ViewFirst — Scenery-first travel in Japan",
+  "short_name": "ViewFirst",
+  "description": "Pick the view you want to see. ViewFirst works back from it to plan your stay, food and timing.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,8 +9,22 @@
   "background_color": "#0F1C28",
   "theme_color": "#0F1C28",
   "icons": [
-    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }

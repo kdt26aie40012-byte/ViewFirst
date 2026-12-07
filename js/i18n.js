@@ -7,7 +7,7 @@ var LANGS = [
 ];
 
 var STRINGS = {
-  appName: { en: 'Zekkei', ko: '젯케이', zh: '絕景', ja: '絶景' },
+  appName: { en: 'ViewFirst', ko: 'ViewFirst', zh: 'ViewFirst', ja: 'ViewFirst' },
   appSub: {
     en: 'Scenery-first travel in Japan',
     ko: '풍경에서 시작하는 일본 여행',
@@ -164,7 +164,22 @@ var STRINGS = {
   time_evening: { en: 'Sunset & evening', ko: '해질녘·저녁', zh: '黃昏與夜晚', ja: '夕方・夜' },
   time_any: { en: 'Any time', ko: '상관없음', zh: '都可以', ja: 'いつでも' },
   // 地域
-  regionTitle: { en: 'All of Japan, region by region', ko: '일본 전국, 지방별로', zh: '日本全國，依地區探索', ja: '日本全国を地方別に' },
+  regionTitle: { en: 'Views across Japan', ko: '일본 전국의 풍경', zh: '日本全國的絕景', ja: '日本全国の景色' },
+  browseSeason: { en: 'By season', ko: '계절별', zh: '依季節', ja: '季節で探す' },
+  browseKind: { en: 'By type of view', ko: '풍경 종류별', zh: '依景色類型', ja: '景色の種類で探す' },
+  allViews: { en: 'All', ko: '전체', zh: '全部', ja: 'すべて' },
+  season_spring: { en: 'Spring', ko: '봄', zh: '春', ja: '春' },
+  season_summer: { en: 'Summer', ko: '여름', zh: '夏', ja: '夏' },
+  season_autumn: { en: 'Autumn', ko: '가을', zh: '秋', ja: '秋' },
+  season_winter: { en: 'Winter', ko: '겨울', zh: '冬', ja: '冬' },
+  season_allyear: { en: 'All year', ko: '연중', zh: '全年', ja: '通年' },
+  inSeasonOnly: { en: 'Only views in season on my travel date', ko: '여행일에 제철인 풍경만', zh: '只顯示旅行日當季的景色', ja: '旅行日に見頃の景色だけ' },
+  noMatches: {
+    en: 'No views match. Try another category or turn off the in-season filter.',
+    ko: '맞는 풍경이 없습니다. 다른 분류를 고르거나 제철 필터를 끄세요.',
+    zh: '沒有符合的景色。請換個分類，或關閉「只顯示當季」。',
+    ja: '条件に合う景色がありません。別の分類を選ぶか、「見頃だけ」をオフにしてください。'
+  },
   kind_flowers: { en: 'Flower fields', ko: '꽃밭', zh: '花海', ja: '花畑' },
   kind_snow: { en: 'Snow scenes', ko: '설경', zh: '雪景', ja: '雪景色' },
   chatWhere: { en: 'Which part of Japan?', ko: '일본의 어느 지방인가요?', zh: '想去日本哪個地區呢？', ja: '日本のどの地方ですか？' },
@@ -223,74 +238,12 @@ var STRINGS = {
     ja: '一般的なタクシーは4人までです。{n}人ならジャンボタクシーを予約するか、2台に分かれてください。'
   },
   // アカウント・記録
-  signIn: { en: 'Sign in', ko: '로그인', zh: '登入', ja: 'ログイン' },
-  signOut: { en: 'Sign out', ko: '로그아웃', zh: '登出', ja: 'ログアウト' },
-  googleSignIn: { en: 'Continue with Google', ko: 'Google로 계속하기', zh: '使用 Google 繼續', ja: 'Googleでログイン' },
-  accountTitle: { en: 'Account', ko: '계정', zh: '帳戶', ja: 'アカウント' },
-  accountWhy: {
-    en: 'Sign in to keep your saved trips, group and food settings on every device.',
-    ko: '로그인하면 저장한 여행, 인원, 음식 설정을 모든 기기에서 이용할 수 있습니다.',
-    zh: '登入後，可在所有裝置上保留已儲存的行程、人數與飲食設定。',
-    ja: 'ログインすると、保存した旅程・人数・食事の設定をどの端末でも使えます。'
-  },
-  signedInAs: { en: 'Signed in as {name}', ko: '{name}(으)로 로그인됨', zh: '已登入：{name}', ja: '{name} でログイン中' },
-  syncedNote: {
-    en: 'Your records are synced to your account.',
-    ko: '기록이 계정에 동기화됩니다.',
-    zh: '您的記錄會同步到帳戶。',
-    ja: '記録はアカウントに同期されています。'
-  },
   localOnly: {
-    en: 'Not signed in. Your records are saved on this device only.',
-    ko: '로그인하지 않았습니다. 기록은 이 기기에만 저장됩니다.',
-    zh: '尚未登入，記錄只會儲存在此裝置。',
-    ja: '未ログインです。記録はこの端末にだけ保存されます。'
+    en: 'Your records are saved on this device.',
+    ko: '기록은 이 기기에 저장됩니다.',
+    zh: '記錄會儲存在此裝置上。',
+    ja: '記録はこの端末に保存されます。'
   },
-  authUnavailable: {
-    en: 'Sign-in isn\'t available on this site yet. Your records are saved on this device.',
-    ko: '이 사이트에서는 아직 로그인을 사용할 수 없습니다. 기록은 이 기기에 저장됩니다.',
-    zh: '本網站目前尚無法登入，記錄會儲存在此裝置。',
-    ja: 'このサイトではまだログインを利用できません。記録はこの端末に保存されます。'
-  },
-  authLoading: { en: 'Connecting to the sign-in service…', ko: '로그인 서비스에 연결하는 중…', zh: '正在連線至登入服務…', ja: 'ログインサービスに接続しています…' },
-  authOwnerNote: { en: 'For the site owner', ko: '사이트 관리자용', zh: '給網站管理者', ja: 'サイト管理者の方へ' },
-  authReason_noConfig: {
-    en: 'Sign-in has not been set up on this site yet: the Firebase settings in js/firebase-config.js are empty. See "Setting up sign-in" in README.md.',
-    ko: '이 사이트에는 아직 로그인이 설정되지 않았습니다. js/firebase-config.js의 Firebase 설정이 비어 있습니다. README.md의 \'로그인 설정\'을 참고하세요.',
-    zh: '本網站尚未設定登入功能：js/firebase-config.js 中的 Firebase 設定是空的。請參考 README.md 的「登入設定」。',
-    ja: 'このサイトではまだログインが設定されていません（js/firebase-config.js の Firebase の設定が空です）。README.md の「ログインの設定」を参照してください。'
-  },
-  authReason_file: {
-    en: 'Sign-in does not work when index.html is opened directly as a file. Start a web server (for example: python -m http.server 8000) and open http://localhost:8000.',
-    ko: 'index.html을 파일로 직접 열면 로그인이 작동하지 않습니다. 웹 서버를 실행하고(예: python -m http.server 8000) http://localhost:8000 을 여세요.',
-    zh: '直接以檔案開啟 index.html 時無法登入。請啟動網頁伺服器（例如：python -m http.server 8000），再開啟 http://localhost:8000。',
-    ja: 'index.html をファイルとして直接開くとログインは動きません。Webサーバーを起動し（例: python -m http.server 8000）、http://localhost:8000 を開いてください。'
-  },
-  authReason_loadFailed: {
-    en: 'Could not reach the sign-in service. Check your internet connection and reload the page.',
-    ko: '로그인 서비스에 연결할 수 없습니다. 인터넷 연결을 확인하고 페이지를 새로 고치세요.',
-    zh: '無法連線至登入服務。請確認網路連線後重新整理頁面。',
-    ja: 'ログインサービスに接続できません。インターネット接続を確認して、ページを再読み込みしてください。'
-  },
-  authErr_domain: {
-    en: 'This site\'s address ({domain}) is not allowed to sign in yet. In the Firebase console, add it under Authentication → Settings → Authorized domains.',
-    ko: '이 사이트 주소({domain})는 아직 로그인이 허용되지 않았습니다. Firebase 콘솔의 Authentication → 설정 → 승인된 도메인에 추가하세요.',
-    zh: '此網站的網址（{domain}）尚未獲准登入。請在 Firebase 主控台的 Authentication → 設定 → 已授權網域中新增。',
-    ja: 'このサイトのアドレス（{domain}）はまだログインが許可されていません。Firebase コンソールの Authentication → 設定 → 承認済みドメインに追加してください。'
-  },
-  authErr_provider: {
-    en: 'Google sign-in is not turned on yet. In the Firebase console, enable Google under Authentication → Sign-in method.',
-    ko: 'Google 로그인이 아직 켜져 있지 않습니다. Firebase 콘솔의 Authentication → 로그인 방법에서 Google을 사용 설정하세요.',
-    zh: 'Google 登入尚未啟用。請在 Firebase 主控台的 Authentication → 登入方式中啟用 Google。',
-    ja: 'Googleログインがまだ有効になっていません。Firebase コンソールの Authentication → ログイン方法で Google を有効にしてください。'
-  },
-  authErr_network: {
-    en: 'The connection failed. Check your internet connection and try again.',
-    ko: '연결에 실패했습니다. 인터넷 연결을 확인하고 다시 시도하세요.',
-    zh: '連線失敗。請確認網路連線後再試一次。',
-    ja: '通信に失敗しました。インターネット接続を確認して、もう一度お試しください。'
-  },
-  authError: { en: 'Sign-in failed. Please try again.', ko: '로그인에 실패했습니다. 다시 시도해 주세요.', zh: '登入失敗，請再試一次。', ja: 'ログインに失敗しました。もう一度お試しください。' },
   myTrips: { en: 'My trips', ko: '내 여행', zh: '我的行程', ja: '保存した旅程' },
   saveTrip: { en: '☆ Save this plan', ko: '☆ 이 일정 저장', zh: '☆ 儲存此行程', ja: '☆ この旅程を保存' },
   savedTrip: { en: '★ Saved', ko: '★ 저장됨', zh: '★ 已儲存', ja: '★ 保存済み' },
