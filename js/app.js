@@ -115,7 +115,7 @@ function header(showBack) {
 }
 
 // ---------- デモ広告 ----------
-var AD_URL = 'https://kdt26aie40012-byte.github.io/kesiki-ryokou/';
+var AD_URL = 'https://kdt26aie40012-byte.github.io/ViewFirst/';
 var AD_EVERY = 5; // 景色カード5枚ごとに広告を1枚はさむ
 
 // 広告の夕暮れの湖と山のイラスト（ViewFirst 広告.html と同じ絵）
@@ -156,7 +156,7 @@ function adCard() {
     '<h3>' + esc(t('adHeadline')) + '</h3>' +
     '<p class="ad-lead">' + esc(t('adLead')) + '</p>' +
     '<span class="ad-cta">' + esc(t('adCta')) + ' →</span></div>' +
-    '<img class="ad-qr" src="assets/ad-qr.png" alt="' + esc(t('adQr')) + '" width="72" height="72" loading="lazy">' +
+    '<img class="ad-qr" src="assets/ad-qr.png" alt="' + esc(t('adQr')) + '" width="80" height="80" loading="lazy">' +
     '</div></a>'
   );
 }
