@@ -2,7 +2,7 @@
 // 同じサイトのファイルはネット優先で取得し、つながらないときだけ保存済みのものを返す
 // （更新がすぐ反映され、圏外の山間部でも一度開いた画面は表示できる）
 // 景色の写真は数が多いので最初には保存せず、一度表示したものだけ保存する
-var CACHE = 'viewfirst-v4';
+var CACHE = 'viewfirst-v5';
 var SHELL = [
   './',
   'index.html',
@@ -11,6 +11,7 @@ var SHELL = [
   'assets/unkai.jpg',
   'assets/icon-512.png',
   'assets/icon.svg',
+  'assets/ad-qr.png',
   'js/i18n.js',
   'js/data/common.js',
   'js/data/hokkaido.js',

@@ -24,6 +24,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 600 },
     dest: '渦の道',
+    official: { url: 'https://www.uzunomichi.jp/', name: { en: 'Uzu-no-Michi (Onaruto Bridge Walkway)', ko: '우즈노미치 (오나루토 대교 산책로)', zh: '渦之道（大鳴門橋步道）', ja: '大鳴門橋遊歩道 渦の道' } },
     name: { en: 'Naruto Whirlpools', ko: '나루토 소용돌이', zh: '鳴門漩渦', ja: '鳴門の渦潮' },
     area: { en: 'Naruto', ko: '나루토시', zh: '鳴門市', ja: '鳴門市' },
     summary: {
@@ -85,6 +86,7 @@ SPOTS.push(
     best: [4, 5, 10, 11],
     timing: { ref: 'fixed', at: 600 },
     dest: '祖谷のかずら橋',
+    official: { url: 'https://miyoshi-tourism.jp/spot/46/', name: { en: 'Oboke Iya Navi (Miyoshi City Official Tourism Site)', ko: '오보케 이야 내비 (미요시시 공식 관광 사이트)', zh: '大步危祖谷導覽（三好市官方觀光網站）', ja: '大歩危祖谷ナビ（三好市公式観光サイト）' } },
     name: { en: 'Iya Valley Vine Bridge', ko: '이야 계곡의 덩굴 다리 가즈라바시', zh: '祖谷溪谷的藤蔓橋', ja: '祖谷のかずら橋' },
     area: { en: 'Miyoshi · Iya', ko: '미요시 · 이야', zh: '三好市・祖谷', ja: '三好市・西祖谷' },
     summary: {
@@ -147,6 +149,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'sunset', offset: -30 },
     dest: '父母ヶ浜',
+    official: { url: 'https://www.mitoyo-kanko.com/chichibugahama/', name: { en: 'Mitoyo City Tourism Bureau', ko: '미토요시 관광교류국', zh: '三豐市觀光交流局', ja: '三豊市観光交流局' } },
     name: { en: 'Sunset Mirror of Chichibugahama', ko: '지치부가하마의 석양 거울', zh: '父母濱的夕陽天空之鏡', ja: '父母ヶ浜の夕景リフレクション' },
     area: { en: 'Mitoyo', ko: '미토요시', zh: '三豐市', ja: '三豊市' },
     summary: {
@@ -215,6 +218,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'sunset', offset: 30 },
     dest: '道後温泉本館',
+    official: { url: 'https://dogo.jp/onsen/honkan', name: { en: 'Dogo Onsen Official Site (Dogo Onsen Ryokan Association)', ko: '도고 온천 공식 사이트 (도고 온천 료칸 협동조합)', zh: '道後溫泉官方網站（道後溫泉旅館協同組合）', ja: '道後温泉公式サイト（道後温泉旅館協同組合）' } },
     name: { en: 'Dogo Onsen Honkan at Dusk', ko: '해 질 녘의 도고 온천 본관', zh: '黃昏的道後溫泉本館', ja: '夕暮れの道後温泉本館' },
     area: { en: 'Matsuyama · Dogo', ko: '마쓰야마시 · 도고', zh: '松山市・道後', ja: '松山市・道後' },
     summary: {
@@ -277,6 +281,7 @@ SPOTS.push(
     best: [3, 4, 5, 10, 11],
     timing: { ref: 'fixed', at: 600 },
     dest: '亀老山展望公園',
+    official: { url: 'https://shimanami-cycle.or.jp/', name: { en: 'Shimanami Japan', ko: '시마나미 재팬', zh: '島波日本（SHIMANAMI JAPAN）', ja: 'しまなみジャパン' } },
     name: { en: 'Cycling the Shimanami Kaido Bridges', ko: '자전거로 달리는 시마나미 해도', zh: '騎單車橫越島波海道', ja: '自転車で渡るしまなみ海道' },
     area: { en: 'Imabari · Oshima', ko: '이마바리시 · 오시마', zh: '今治市・大島', ja: '今治市・大島' },
     summary: {
@@ -338,6 +343,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 600 },
     dest: '桂浜',
+    official: { url: 'https://katsurahama-park.com/', name: { en: 'Katsurahama Park (official site)', ko: '가쓰라하마 공원 (공식 사이트)', zh: '桂濱公園（官方網站）', ja: '桂浜公園 公式サイト' } },
     name: { en: 'Katsurahama Beach and the Pacific', ko: '태평양을 마주한 가쓰라하마', zh: '面向太平洋的桂濱', ja: '太平洋を望む桂浜' },
     area: { en: 'Kochi', ko: '고치시', zh: '高知市', ja: '高知市' },
     summary: {
@@ -398,6 +404,7 @@ SPOTS.push(
     best: [4, 5, 6, 7, 8, 9, 10],
     timing: { ref: 'fixed', at: 600 },
     dest: '佐田沈下橋',
+    official: { url: 'https://www.shimanto-kankou.com/kanko/shimanto-river/shimantoriver.html', name: { en: 'Shimanto City Tourism Association', ko: '시만토시 관광협회', zh: '四萬十市觀光協會', ja: '四万十市観光協会' } },
     name: { en: 'Shimanto River\'s Low-Water Bridges', ko: '시만토강의 잠수교', zh: '四萬十川的沉下橋', ja: '四万十川の沈下橋' },
     area: { en: 'Shimanto', ko: '시만토시', zh: '四萬十市', ja: '四万十市' },
     summary: {
@@ -458,6 +465,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 540 },
     dest: '栗林公園',
+    official: { url: 'https://www.my-kagawa.jp/ritsuringarden/', name: { en: 'Kagawa Prefecture Tourism Association', ko: '가가와현 관광협회', zh: '香川縣觀光協會', ja: '香川県観光協会' } },
     name: { en: 'Ritsurin Garden', ko: '리쓰린 공원', zh: '栗林公園', ja: '栗林公園' },
     area: { en: 'Takamatsu', ko: '다카마쓰시', zh: '高松市', ja: '高松市' },
     summary: {
@@ -512,6 +520,7 @@ SPOTS.push(
     best: [3, 4, 5, 6, 9, 10, 11],
     timing: { ref: 'fixed', at: 600 },
     dest: '直島 南瓜',
+    official: { url: 'https://naoshima.net/ja/', name: { en: 'Naoshima Tourism Association', ko: '나오시마정 관광협회', zh: '直島町觀光協會', ja: '直島町観光協会' } },
     name: { en: 'Naoshima Art Island and the Yellow Pumpkin', ko: '예술의 섬 나오시마와 노란 호박', zh: '藝術之島直島與黃南瓜', ja: 'アートの島・直島と黄色いかぼちゃ' },
     area: { en: 'Naoshima', ko: '나오시마정', zh: '直島町', ja: '直島町' },
     summary: {
@@ -567,11 +576,12 @@ SPOTS.push(
     photo: {"file": "assets/photos/kotohira.jpg", "title": "Kotohira-gu07n4500", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Kotohira-gu07n4500.jpg"},
     scene: 'town',
     lat: 34.184, lng: 133.809,
-    kinds: ['history', 'nature'],
+    kinds: ['history'],
     time: 'day',
     best: [3, 4, 5, 10, 11],
     timing: { ref: 'fixed', at: 540 },
     dest: '金刀比羅宮',
+    official: { url: 'https://www.konpira.or.jp/', name: { en: 'Kotohira-gu Shrine', ko: '고토히라구', zh: '金刀比羅宮', ja: '金刀比羅宮' } },
     name: { en: 'Kotohira-gu (Konpira-san)', ko: '고토히라구 (곤피라상)', zh: '金刀比羅宮（金毘羅山）', ja: '金刀比羅宮（こんぴらさん）' },
     area: { en: 'Kotohira', ko: '고토히라정', zh: '琴平町', ja: '琴平町' },
     summary: {
@@ -612,5 +622,67 @@ SPOTS.push(
       { name: { en: 'Honetsuki-dori', ko: '호네쓰키도리', zh: '帶骨雞腿', ja: '骨付鳥' }, months: ALL_MONTHS, desc: { en: 'A whole chicken leg roasted on the bone with garlic and spices. Born in nearby Marugame.', ko: '뼈째 구운 닭다리. 마늘과 향신료로 맛을 내며, 가까운 마루가메가 원조입니다.', zh: '整隻帶骨雞腿以大蒜和香料烤製，發源於鄰近的丸龜。', ja: 'にんにくとスパイスで焼き上げる骨付きの鶏もも肉。近くの丸亀が発祥。' } }
     ],
     foodArea: '琴平町'
+  },
+  {
+    id: 'shiudeyama',
+    region: 'shikoku',
+    pref: SHIKOKU_KAGAWA,
+    kids: {
+      level: 'ok',
+      note: {
+        en: 'The summit paths are short, but there are few toilets on the mountain and slots are timed in cherry season. Go to the toilet before heading up.',
+        ko: '산꼭대기 산책로는 짧지만 산에는 화장실이 적고, 벚꽃 철에는 체류 시간이 정해져 있습니다. 올라가기 전에 화장실을 다녀오세요.',
+        zh: '山頂步道不長，但山上廁所很少，賞櫻期間停留時間也有限制。上山前請先上好廁所。',
+        ja: '山頂の遊歩道は短いですが、山の上はトイレが少なく、桜の時期は滞在時間も決まっています。登る前にトイレを済ませておきましょう。'
+      }
+    },
+    photo: {"file": "assets/photos/shiudeyama.jpg", "title": "Siundeyama 20200407 01", "author": "Dokudami", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Siundeyama_20200407_01.jpg"},
+    scene: 'sea',
+    lat: 34.245, lng: 133.596,
+    kinds: ['flowers', 'sea'],
+    time: 'day',
+    best: [4],
+    timing: { ref: 'fixed', at: 540 },
+    dest: '紫雲出山',
+    official: { url: 'https://www.mitoyo-kanko.com/mt-shiude/', name: { en: 'Mitoyo City Tourism Bureau', ko: '미토요시 관광교류국', zh: '三豐市觀光交流局', ja: '三豊市観光交流局' } },
+    name: { en: 'Cherry Blossoms of Mt. Shiude over the Seto Inland Sea', ko: '세토 내해를 내려다보는 시우데산의 벚꽃', zh: '俯瞰瀨戶內海的紫雲出山櫻花', ja: '紫雲出山の桜と瀬戸内海' },
+    area: { en: 'Mitoyo · Shonai Peninsula', ko: '미토요시 · 쇼나이 반도', zh: '三豐市・莊內半島', ja: '三豊市・荘内半島' },
+    summary: {
+      en: 'A 352 m peak at the tip of the Shonai Peninsula, where a thousand cherry trees bloom around the summit and frame a calm sea dotted with islands. In June, hydrangeas take over.',
+      ko: '쇼나이 반도 끝자락에 솟은 해발 352m의 산. 정상 주변에 약 1,000그루의 벚꽃이 피어, 섬들이 떠 있는 잔잔한 바다를 액자처럼 감쌉니다. 6월에는 수국이 뒤를 잇습니다.',
+      zh: '位於莊內半島前端、海拔352公尺的山。山頂周圍約有千棵櫻花樹，花團錦簇地框住點綴著島嶼的平靜海面。到了6月則換繡球花登場。',
+      ja: '荘内半島の先にそびえる標高352mの山。山頂一帯に約1000本の桜が咲き、島々が浮かぶ穏やかな海を花が縁取ります。6月にはアジサイが山を彩ります。'
+    },
+    bestText: {
+      en: 'Usually late March to mid-April, with full bloom often in early April. Hydrangeas usually bloom in June.',
+      ko: '보통 3월 하순~4월 중순, 만개는 4월 초순인 경우가 많습니다. 수국은 보통 6월에 핍니다.',
+      zh: '通常為3月下旬至4月中旬，滿開多在4月上旬。繡球花通常在6月盛開。',
+      ja: '例年3月下旬〜4月中旬で、満開は4月上旬になることが多いです。アジサイは例年6月。'
+    },
+    viewpoint: { en: 'No. 3 Observatory near the summit', ko: '정상 부근 제3전망대', zh: '山頂附近的第3展望台', ja: '山頂近くの第3展望台' },
+    warnings: [
+      {
+        en: 'In cherry season, cars (including rental cars and taxis) can usually drive up only with an advance-booked, timed ticket, and large buses are banned. Dates, prices and rules change yearly — check official info before you go.',
+        ko: '벚꽃 철에는 보통 사전 예약한 시간제 티켓이 있어야 차(렌터카·택시 포함)로 올라갈 수 있고, 대형 버스는 통행이 금지됩니다. 기간과 요금, 규칙은 해마다 바뀌니 공식 정보를 확인하세요.',
+        zh: '賞櫻期間，汽車（含租車與計程車）通常須事先預約分時段票券才能上山，大型巴士禁止通行。期間、費用與規定每年不同，出發前請確認官方資訊。',
+        ja: '桜の時期は、車（レンタカー・タクシーを含む）は事前予約制の時間指定チケットがないと山頂へ上れないのが通例で、大型バスは通行できません。期間や料金、ルールは年ごとに変わるので公式情報を確認してください。'
+      },
+      {
+        en: 'The mountain road is narrow, and buses are few. Walking up from Ohama port takes about 90 minutes; seasonal shuttles run from JR Takuma Station.',
+        ko: '산길은 좁고 버스는 편수가 적습니다. 오하마 어항에서 걸어 오르면 약 90분 걸리며, 시즌 한정 셔틀이 JR 다쿠마역에서 운행됩니다.',
+        zh: '山路狹窄，公車班次也很少。從大濱漁港步行上山約需90分鐘，季節限定接駁車由JR詫間站發車。',
+        ja: '山道は狭く、バスの本数も少なめです。大浜漁港から歩いて登ると片道約90分。季節限定のシャトルがJR詫間駅から運行されます。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Takuma', ko: '다쿠마', zh: '詫間', ja: '詫間' }, mins: 25, mode: 'taxi', query: '詫間 宿泊' },
+      { name: { en: 'Kan-onji', ko: '간온지', zh: '觀音寺', ja: '観音寺' }, mins: 45, mode: 'taxi', query: '観音寺駅 ホテル' },
+      { name: { en: 'Takamatsu', ko: '다카마쓰', zh: '高松', ja: '高松' }, mins: 100, mode: 'train', query: '高松駅 ホテル' }
+    ],
+    foods: [
+      { name: { en: 'Sanuki udon', ko: '사누키 우동', zh: '讚岐烏龍麵', ja: '讃岐うどん' }, months: ALL_MONTHS, desc: { en: 'Kagawa\'s famously firm, chewy wheat noodles. Contains wheat.', ko: '쫄깃한 식감으로 유명한 가가와의 밀가루 국수. 밀이 들어 있습니다.', zh: '以Q彈嚼勁聞名的香川烏龍麵，含小麥。', ja: 'コシの強さで知られる香川のうどん。小麦を使用。' } },
+      { name: { en: 'Sawara (Spanish mackerel)', ko: '삼치', zh: '土魠魚（鰆魚）', ja: '鰆（さわら）' }, months: [4, 5], desc: { en: 'Kagawa\'s herald of spring from the Seto Inland Sea, eaten as sashimi or in pressed sushi.', ko: '세토 내해에서 봄을 알리는 가가와의 생선. 회나 눌러 만든 초밥으로 즐깁니다.', zh: '來自瀨戶內海、宣告香川春天到來的魚，可做生魚片或押壽司。', ja: '瀬戸内海で春を告げる香川の魚。刺身や押し抜きずしで味わいます。' } }
+    ],
+    foodArea: '三豊市 詫間'
   }
 );

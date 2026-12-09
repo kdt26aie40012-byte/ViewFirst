@@ -23,6 +23,7 @@ SPOTS.push(
     best: [9, 10, 11],
     timing: { ref: 'sunrise', offset: -30 },
     dest: '立雲峡',
+    official: { url: 'https://www.city.asago.hyogo.jp/site/takeda/', name: { en: 'Takeda Castle Ruins Official Site (Asago City)', ko: '다케다성터 공식 사이트 (아사고시)', zh: '竹田城跡官方網站（朝來市）', ja: '竹田城跡公式ホームページ（朝来市）' } },
     name: { en: 'Takeda Castle in the Clouds', ko: '구름 위의 다케다성', zh: '雲海中的竹田城', ja: '雲海に浮かぶ竹田城跡' },
     area: { en: 'Asago', ko: '아사고시', zh: '朝來市', ja: '朝来市' },
     summary: {
@@ -90,6 +91,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'sunset', offset: -30 },
     dest: '余部鉄橋 空の駅',
+    official: { url: 'https://sanin-geo.jp/geosites/amarube/', name: { en: 'San\'in Kaigan UNESCO Global Geopark', ko: '산인카이간 유네스코 세계지질공원', zh: '山陰海岸聯合國教科文組織世界地質公園', ja: '山陰海岸ユネスコ世界ジオパーク' } },
     name: { en: 'Amarube Viaduct at Sunset', ko: '아마루베 철교의 석양', zh: '餘部鐵橋的夕陽', ja: '余部橋梁の夕景' },
     area: { en: 'Kami', ko: '가미초', zh: '香美町', ja: '香美町' },
     summary: {
@@ -137,11 +139,12 @@ SPOTS.push(
     photo: {"file": "assets/photos/kinosaki.jpg", "title": "161029 Kinosaki Onsen Toyooka Hyogo pref Japan01s", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:161029_Kinosaki_Onsen_Toyooka_Hyogo_pref_Japan01s.jpg"},
     scene: 'onsen',
     lat: 35.626, lng: 134.812,
-    kinds: ['onsen', 'history'],
+    kinds: ['onsen', 'history', 'night'],
     time: 'evening',
     best: ALL_MONTHS,
     timing: { ref: 'sunset', offset: 30 },
     dest: '城崎温泉',
+    official: { url: 'https://kinosaki-spa.gr.jp/', name: { en: 'Kinosaki Onsen Tourism Association', ko: '기노사키 온천 관광협회', zh: '城崎溫泉觀光協會', ja: '城崎温泉観光協会' } },
     name: { en: 'Kinosaki Onsen by Lantern Light', ko: '등불이 켜진 기노사키 온천', zh: '燈火中的城崎溫泉', ja: '灯りがともる城崎温泉' },
     area: { en: 'Toyooka', ko: '도요오카시', zh: '豐岡市', ja: '豊岡市' },
     summary: {
@@ -202,6 +205,7 @@ SPOTS.push(
     best: [10, 11],
     timing: { ref: 'sunset', offset: -60 },
     dest: '砥峰高原',
+    official: { url: 'https://www.kamikawa-navi.jp/', name: { en: 'Kamikawa Town Official Tourism Site', ko: '가미카와초 공식 관광 사이트', zh: '神河町官方觀光網站', ja: 'かみかわ観光ナビ（神河町公式観光サイト）' } },
     name: { en: 'Silver Grass of Tonomine', ko: '도노미네 고원의 억새', zh: '砥峰高原的芒草', ja: '砥峰高原のススキ' },
     area: { en: 'Kamikawa', ko: '가미카와초', zh: '神河町', ja: '神河町' },
     summary: {
@@ -253,6 +257,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 540 },
     dest: '出石 辰鼓楼',
+    official: { url: 'https://www.izushi.co.jp/', name: { en: 'Tajima Izushi Tourism Association', ko: '다지마 이즈시 관광협회', zh: '但馬國出石觀光協會', ja: '但馬國出石観光協会' } },
     name: { en: 'Izushi Castle Town', ko: '이즈시 성하마을', zh: '出石城下町', ja: '出石の城下町' },
     area: { en: 'Toyooka', ko: '도요오카시', zh: '豐岡市', ja: '豊岡市' },
     summary: {
@@ -306,6 +311,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 600 },
     dest: '玄武洞公園',
+    official: { url: 'https://sanin-geo.jp/geosites/genbudo/', name: { en: 'San\'in Kaigan UNESCO Global Geopark', ko: '산인카이간 유네스코 세계지질공원', zh: '山陰海岸聯合國教科文組織世界地質公園', ja: '山陰海岸ユネスコ世界ジオパーク' } },
     name: { en: 'Basalt Columns of Genbudo', ko: '겐부도의 주상절리', zh: '玄武洞的柱狀節理', ja: '玄武洞の柱状節理' },
     area: { en: 'Toyooka', ko: '도요오카시', zh: '豐岡市', ja: '豊岡市' },
     summary: {
@@ -366,6 +372,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'sunset', offset: 40 },
     dest: '掬星台',
+    official: { url: 'https://koberope.jp/maya/', name: { en: 'Maya View Line (Maya Cable & Ropeway)', ko: '마야 뷰 라인 (마야 케이블카·로프웨이)', zh: '摩耶View Line（摩耶纜車・空中纜車）', ja: 'まやビューライン（摩耶ケーブル・ロープウェー）' } },
     name: { en: 'Kobe Night View from Kikuseidai', ko: '기쿠세이다이에서 보는 고베 야경', zh: '掬星台的神戶夜景', ja: '掬星台から見る神戸の夜景' },
     area: { en: 'Kobe · Mt. Maya', ko: '고베 · 마야산', zh: '神戶・摩耶山', ja: '神戸・摩耶山' },
     summary: {
@@ -426,6 +433,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'sunset', offset: 20 },
     dest: 'メリケンパーク',
+    official: { url: 'https://www.feel-kobe.jp/area-guide/meriken-harbor/', name: { en: 'Feel KOBE (Kobe Official Tourism Site)', ko: 'Feel KOBE (고베 공식 관광 사이트)', zh: 'Feel KOBE（神戶官方觀光網站）', ja: 'Feel KOBE 神戸公式観光サイト' } },
     name: { en: 'Kobe Port at Night', ko: '고베항의 밤', zh: '夜晚的神戶港', ja: '夜のメリケンパーク' },
     area: { en: 'Kobe · Waterfront', ko: '고베 · 항구', zh: '神戶・港區', ja: '神戸・ウォーターフロント' },
     summary: {
@@ -480,6 +488,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 600 },
     dest: '布引の滝 雄滝',
+    official: { url: 'https://www.feel-kobe.jp/area-guide/kitano-shinkobe/', name: { en: 'Feel KOBE (Kobe Official Tourism Site)', ko: 'Feel KOBE (고베 공식 관광 사이트)', zh: 'Feel KOBE（神戶官方觀光網站）', ja: 'Feel KOBE 神戸公式観光サイト' } },
     name: { en: 'Nunobiki Falls', ko: '누노비키 폭포', zh: '布引瀑布', ja: '布引の滝' },
     area: { en: 'Kobe · Shin-Kobe', ko: '고베 · 신고베', zh: '神戶・新神戶', ja: '神戸・新神戸' },
     summary: {
@@ -523,6 +532,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 600 },
     dest: '風見鶏の館',
+    official: { url: 'https://www.feel-kobe.jp/area-guide/kitano-shinkobe/', name: { en: 'Feel KOBE (Kobe Official Tourism Site)', ko: 'Feel KOBE (고베 공식 관광 사이트)', zh: 'Feel KOBE（神戶官方觀光網站）', ja: 'Feel KOBE 神戸公式観光サイト' } },
     name: { en: 'Kitano Western Houses', ko: '기타노 이진칸 거리', zh: '北野異人館街', ja: '北野異人館街' },
     area: { en: 'Kobe · Kitano', ko: '고베 · 기타노', zh: '神戶・北野', ja: '神戸・北野' },
     summary: {
@@ -574,6 +584,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'sunset', offset: 20 },
     dest: '有馬温泉 金の湯',
+    official: { url: 'https://www.arima-onsen.com/', name: { en: 'Arima Hot Springs Tourism Association', ko: '아리마 온천 관광협회', zh: '有馬溫泉觀光協會', ja: '有馬温泉観光協会' } },
     name: { en: 'Arima Onsen at Dusk', ko: '해질녘의 아리마 온천', zh: '黃昏的有馬溫泉', ja: '夕暮れの有馬温泉' },
     area: { en: 'Kobe · Arima', ko: '고베 · 아리마', zh: '神戶・有馬', ja: '神戸・有馬' },
     summary: {
@@ -606,5 +617,136 @@ SPOTS.push(
       KOBE_BEEF
     ],
     foodArea: '有馬温泉'
+  }
+);
+
+// ---------- 大阪・奈良 ----------
+var OSAKA_PREF = { en: 'Osaka', ko: '오사카부', zh: '大阪府', ja: '大阪府' };
+var NARA_PREF = { en: 'Nara', ko: '나라현', zh: '奈良縣', ja: '奈良県' };
+
+SPOTS.push(
+  {
+    id: 'dotonbori-night',
+    region: 'kinki',
+    pref: OSAKA_PREF,
+    kids: {
+      level: 'ok',
+      note: {
+        en: 'The bridge and canal walkways get packed in the evening. Hold small children\'s hands and keep them away from the water\'s edge.',
+        ko: '저녁에는 다리와 운하 산책로가 매우 붐빕니다. 어린아이의 손을 잡고 물가에서 떨어지게 하세요.',
+        zh: '傍晚時橋上和運河步道非常擁擠，請牽好年幼孩子的手，並遠離水邊。',
+        ja: '夕方以降は橋や川沿いの遊歩道がとても混み合います。小さな子どもとは手をつなぎ、水辺から離れて歩きましょう。'
+      }
+    },
+    photo: {"file": "assets/photos/dotonbori-night.jpg", "title": "Glico Man Neon Sign and Ebisubashi Bridge at night", "author": "そらみみ", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Glico_Man_Neon_Sign_and_Ebisubashi_Bridge_at_night.jpg"},
+    scene: 'night',
+    lat: 34.669, lng: 135.501,
+    kinds: ['night'],
+    time: 'evening',
+    best: ALL_MONTHS,
+    timing: { ref: 'sunset', offset: 30 },
+    dest: '戎橋',
+    official: { url: 'https://www.dotonbori.or.jp/ja/', name: { en: 'Dotonbori Shopping Street Association', ko: '도톤보리 상점회', zh: '道頓堀商店會', ja: '道頓堀商店会' } },
+    name: { en: 'Dotonbori Neon at Night', ko: '밤의 도톤보리 네온', zh: '夜晚的道頓堀霓虹', ja: '夜の道頓堀のネオン' },
+    area: { en: 'Osaka · Namba', ko: '오사카 · 난바', zh: '大阪・難波', ja: '大阪・なんば' },
+    summary: {
+      en: 'Giant neon signs, including the famous Glico running man, glow over the Dotonbori canal. Ebisubashi Bridge is the classic place to take it all in.',
+      ko: '유명한 글리코 러닝맨을 비롯한 거대한 네온사인이 도톤보리 운하 위로 빛납니다. 에비스바시 다리에서 보는 풍경이 대표적입니다.',
+      zh: '以著名的固力果跑跑人為首的巨大霓虹招牌，在道頓堀運河上閃耀。戎橋是欣賞這片景色的經典地點。',
+      ja: '有名なグリコの看板をはじめ、巨大なネオンが道頓堀川を照らします。戎橋からの眺めが定番です。'
+    },
+    bestText: {
+      en: 'All year. Come just after sunset, when the sky is still deep blue behind the lights.',
+      ko: '연중. 하늘이 아직 짙은 파란색일 때인 해 질 직후가 좋습니다.',
+      zh: '全年皆可。日落後不久，天空仍是深藍色時最美。',
+      ja: '通年。空がまだ青く残る日没直後がおすすめ。'
+    },
+    viewpoint: { en: 'Ebisubashi Bridge', ko: '에비스바시 다리', zh: '戎橋', ja: '戎橋' },
+    warnings: [
+      {
+        en: 'Ebisubashi is one of Osaka\'s busiest spots at night. Watch your bag and phone, and don\'t block the bridge while taking photos.',
+        ko: '에비스바시는 밤에 오사카에서 가장 붐비는 곳 중 하나입니다. 가방과 휴대폰을 조심하고, 사진을 찍을 때 다리 통행을 막지 마세요.',
+        zh: '戎橋是大阪夜晚最熱鬧的地方之一。請注意包包和手機，拍照時不要擋住橋上的通行。',
+        ja: '戎橋は夜の大阪でも特に混雑する場所です。荷物やスマートフォンに注意し、撮影で橋の通行をふさがないようにしましょう。'
+      },
+      {
+        en: 'Never jump into the canal — it is dangerous and not allowed.',
+        ko: '운하에 절대 뛰어들지 마세요. 위험하며 금지되어 있습니다.',
+        zh: '絕對不要跳進運河，既危險也被禁止。',
+        ja: '川への飛び込みは危険で、禁止されています。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Namba', ko: '난바', zh: '難波', ja: 'なんば' }, mins: 5, mode: 'walk', query: 'なんば ホテル' },
+      { name: { en: 'Shinsaibashi', ko: '신사이바시', zh: '心齋橋', ja: '心斎橋' }, mins: 10, mode: 'walk', query: '心斎橋 ホテル' },
+      { name: { en: 'Umeda / Osaka Station', ko: '우메다 / 오사카역', zh: '梅田／大阪站', ja: '梅田・大阪駅' }, mins: 15, mode: 'train', query: '梅田 ホテル' }
+    ],
+    foods: [
+      { name: { en: 'Takoyaki', ko: '다코야키', zh: '章魚燒', ja: 'たこ焼き' }, months: ALL_MONTHS, desc: { en: 'Batter balls with octopus, cooked in special pans — Osaka\'s best-known street food. Very hot inside!', ko: '문어를 넣어 전용 틀에 구운 동그란 반죽. 오사카의 대표 길거리 음식이며 속이 아주 뜨겁습니다.', zh: '放入章魚、用專用烤盤烤成的麵糊球，是大阪最具代表性的小吃。裡面非常燙！', ja: 'タコを入れて専用の鉄板で焼く大阪名物。中はとても熱いので気をつけて。' } },
+      { name: { en: 'Kushikatsu', ko: '구시카쓰', zh: '炸串', ja: '串カツ' }, months: ALL_MONTHS, desc: { en: 'Deep-fried skewers of meat and vegetables. In shared sauce pots, dip only once.', ko: '고기와 채소를 꼬치에 꿰어 튀긴 요리. 공용 소스 통에는 한 번만 찍으세요.', zh: '把肉和蔬菜串起來油炸的料理。共用的醬汁只能沾一次。', ja: '肉や野菜を串に刺して揚げた料理。共用のソースは「二度づけ禁止」。' } }
+    ],
+    foodArea: '道頓堀'
+  },
+  {
+    id: 'yoshino-sakura',
+    region: 'kinki',
+    pref: NARA_PREF,
+    kids: {
+      level: 'caution',
+      note: {
+        en: 'The village road climbs steeply for several kilometers, and strollers are hard to use. Small children may need to be carried on the upper slopes.',
+        ko: '마을 길이 몇 킬로미터에 걸쳐 가파르게 이어져 유모차는 쓰기 어렵습니다. 위쪽 비탈에서는 어린아이를 안아야 할 수도 있습니다.',
+        zh: '村中道路連續數公里陡坡，嬰兒車不好推。到了上方的山坡，年幼孩子可能需要抱著走。',
+        ja: '集落の道は数キロにわたって急な上り坂が続き、ベビーカーは使いにくいです。上の方では小さな子どもを抱っこする場面もあります。'
+      }
+    },
+    photo: {"file": "assets/photos/yoshino-sakura.jpg", "title": "吉野山 上千本からの眺め 2013.4.09 - panoramio", "author": "Nankou Oronain (as365n2)", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%90%89%E9%87%8E%E5%B1%B1_%E4%B8%8A%E5%8D%83%E6%9C%AC%E3%81%8B%E3%82%89%E3%81%AE%E7%9C%BA%E3%82%81_2013.4.09_-_panoramio.jpg"},
+    scene: 'grass',
+    lat: 34.356, lng: 135.869,
+    kinds: ['flowers', 'history'],
+    time: 'day',
+    best: [4],
+    timing: { ref: 'fixed', at: 600 },
+    dest: '吉野山 花矢倉展望台',
+    official: { url: 'https://yoshinoyama-kankou.com/sakura/', name: { en: 'Yoshinoyama Tourism Association', ko: '요시노야마 관광협회', zh: '吉野山觀光協會', ja: '吉野山観光協会' } },
+    name: { en: 'Cherry Blossoms of Mt. Yoshino', ko: '요시노산의 벚꽃', zh: '吉野山的千本櫻', ja: '吉野山の千本桜' },
+    area: { en: 'Yoshino', ko: '요시노초', zh: '吉野町', ja: '吉野町' },
+    summary: {
+      en: 'Tens of thousands of cherry trees cover a sacred mountain that is part of a World Heritage site. From Hanayagura you look down over the blossoms to Kinpusen-ji temple.',
+      ko: '세계유산의 일부인 신성한 산을 수만 그루의 벚나무가 뒤덮습니다. 하나야구라에서는 벚꽃 너머로 긴푸센지 절이 내려다보입니다.',
+      zh: '數萬棵櫻花樹覆蓋這座列入世界遺產的靈山。從花矢倉可以越過花海俯瞰金峯山寺。',
+      ja: '世界遺産の霊山を、数万本の桜が埋めつくします。花矢倉からは、桜越しに金峯山寺の蔵王堂を見下ろせます。'
+    },
+    bestText: {
+      en: 'Usually early to late April. The bloom moves uphill from Shimo-senbon to Naka-, Kami- and Oku-senbon over about two weeks.',
+      ko: '보통 4월 초~하순. 시모센본에서 나카·가미·오쿠센본으로 약 2주에 걸쳐 산 위로 피어 올라갑니다.',
+      zh: '通常在4月上旬～下旬。花期從下千本往中千本、上千本、奧千本，約兩週間逐漸往山上推移。',
+      ja: '例年4月上旬〜下旬。下千本から中千本・上千本・奥千本へと、約2週間かけて山を上るように咲き進みます。'
+    },
+    viewpoint: { en: 'Hanayagura Observatory (Kami-senbon)', ko: '하나야구라 전망대 (가미센본)', zh: '花矢倉展望台（上千本）', ja: '花矢倉展望台（上千本）' },
+    warnings: [
+      {
+        en: 'Bloom dates change every year. Check the official cherry blossom report before you go.',
+        ko: '개화 시기는 해마다 다릅니다. 출발 전에 공식 벚꽃 정보를 확인하세요.',
+        zh: '每年花期都不同，出發前請查看官方的櫻花資訊。',
+        ja: '開花時期は毎年変わります。出かける前に公式の桜情報を確認してください。'
+      },
+      {
+        en: 'In peak season, private cars are restricted and the mountain is very crowded. Come by train and shuttle bus, and allow about an hour uphill on foot to Hanayagura.',
+        ko: '절정기에는 일반 차량 통행이 제한되고 매우 붐빕니다. 열차와 셔틀버스를 이용하고, 하나야구라까지는 오르막을 1시간 정도 걷는다고 생각하세요.',
+        zh: '旺季期間一般車輛會受到交通管制，而且非常擁擠。請搭電車和接駁巴士前往，到花矢倉需步行上坡約1小時。',
+        ja: '見ごろの時期は一般車の交通規制があり、たいへん混雑します。電車とシャトルバスを使い、花矢倉までは上り坂を1時間ほど歩くつもりで。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Yoshinoyama (ryokan / temple lodging)', ko: '요시노야마 (료칸 / 슈쿠보)', zh: '吉野山（旅館／宿坊）', ja: '吉野山（旅館・宿坊）' }, mins: 30, mode: 'walk', query: '吉野山 旅館' },
+      { name: { en: 'Kashihara (Kashiharajingu-mae Sta.)', ko: '가시하라 (가시하라진구마에역)', zh: '橿原（橿原神宮前站）', ja: '橿原（橿原神宮前駅）' }, mins: 75, mode: 'train', query: '橿原神宮前 ホテル' },
+      { name: { en: 'Osaka Abeno / Tennoji', ko: '오사카 아베노 / 덴노지', zh: '大阪阿倍野／天王寺', ja: '大阪・阿倍野／天王寺' }, mins: 120, mode: 'train', query: '天王寺 ホテル' }
+    ],
+    foods: [
+      { name: { en: 'Kakinoha-zushi', ko: '가키노하즈시', zh: '柿葉壽司', ja: '柿の葉寿司' }, months: ALL_MONTHS, desc: { en: 'Bite-size pressed sushi with mackerel or salmon, wrapped in persimmon leaves — a Nara specialty. Don\'t eat the leaf.', ko: '고등어나 연어를 올린 한입 크기 누름초밥을 감잎으로 싼 나라의 명물. 잎은 먹지 않습니다.', zh: '以鯖魚或鮭魚製成的一口大小押壽司，用柿葉包起來，是奈良名產。葉子不要吃。', ja: 'サバやサケの一口大の押し寿司を柿の葉で包んだ奈良名物。葉は食べずにはがします。' } },
+      { name: { en: 'Yoshino kuzu sweets', ko: '요시노 구즈 디저트', zh: '吉野葛甜點', ja: '吉野葛の菓子' }, months: ALL_MONTHS, desc: { en: 'Smooth, jelly-like kuzumochi and kuzukiri made from the famous kudzu starch of Yoshino.', ko: '요시노의 유명한 칡 전분으로 만든 매끄러운 구즈모치와 구즈키리.', zh: '用吉野著名的葛粉製成、口感滑順的葛餅和葛切。', ja: '吉野名産の葛粉で作る、つるりとした葛餅や葛切り。' } }
+    ],
+    foodArea: '吉野山'
   }
 );

@@ -23,6 +23,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'sunrise', offset: 0 },
     dest: '伏見稲荷大社 千本鳥居',
+    official: { url: 'https://inari.jp/', name: { en: 'Fushimi Inari Taisha', ko: '후시미 이나리 신사', zh: '伏見稻荷大社', ja: '伏見稲荷大社' } },
     name: { en: 'Fushimi Inari\'s Torii Tunnels at Dawn', ko: '이른 아침의 후시미 이나리 도리이 터널', zh: '清晨的伏見稻荷鳥居隧道', ja: '早朝の伏見稲荷・千本鳥居' },
     area: { en: 'Kyoto · Fushimi', ko: '교토 · 후시미', zh: '京都・伏見', ja: '京都・伏見' },
     summary: {
@@ -75,6 +76,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'sunrise', offset: 0 },
     dest: '竹林の小径 嵐山',
+    official: { url: 'https://www.arashiyamahoshokai.com/', name: { en: 'Arashiyama Hoshokai (Arashiyama Preservation Society)', ko: '아라시야마 보승회', zh: '嵐山保勝會', ja: '嵐山保勝会' } },
     name: { en: 'Arashiyama Bamboo Grove at Dawn', ko: '새벽의 아라시야마 대나무 숲', zh: '清晨的嵐山竹林', ja: '朝の嵐山・竹林の小径' },
     area: { en: 'Kyoto · Arashiyama', ko: '교토 · 아라시야마', zh: '京都・嵐山', ja: '京都・嵐山' },
     summary: {

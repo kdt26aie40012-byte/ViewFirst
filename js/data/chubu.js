@@ -20,11 +20,12 @@ SPOTS.push(
     photo: {"file": "assets/photos/chureito.jpg", "title": "12-Chureito-pagoda-and-Mount-Fuji-Japan (29677439878)", "author": "Dang Son", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:12-Chureito-pagoda-and-Mount-Fuji-Japan_(29677439878).jpg"},
     scene: 'town',
     lat: 35.501, lng: 138.801,
-    kinds: ['history', 'flowers'],
+    kinds: ['clouds', 'history', 'flowers'],
     time: 'dawn',
     best: [11, 12, 1, 2, 3, 4],
     timing: { ref: 'sunrise', offset: 30 },
     dest: '新倉山浅間公園 忠霊塔',
+    official: { url: 'https://fujiyoshida.net/spot/index.php?p=12', name: { en: 'Fujiyoshida Official Tourism Guide', ko: '후지요시다 공식 관광 가이드', zh: '富士吉田官方觀光指南', ja: '富士吉田観光ガイド（公式）' } },
     name: { en: 'Chureito Pagoda and Mt. Fuji', ko: '주레이토 오층탑과 후지산', zh: '忠靈塔與富士山', ja: '忠霊塔と富士山' },
     area: { en: 'Fujiyoshida', ko: '후지요시다시', zh: '富士吉田市', ja: '富士吉田市' },
     summary: {
@@ -85,6 +86,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 600 },
     dest: '白川郷 荻町城跡展望台',
+    official: { url: 'https://shirakawa-go.gr.jp/', name: { en: 'Shirakawa-go Tourist Association', ko: '시라카와고 관광협회', zh: '白川鄉觀光協會', ja: '白川郷観光協会' } },
     name: { en: 'Shirakawa-go Gassho Village', ko: '시라카와고 갓쇼 마을', zh: '白川鄉合掌村', ja: '白川郷の合掌造り集落' },
     area: { en: 'Shirakawa', ko: '시라카와무라', zh: '白川村', ja: '白川村' },
     summary: {
@@ -142,11 +144,12 @@ SPOTS.push(
     photo: {"file": "assets/photos/kamikochi.jpg", "title": "Kamikochi - Kamikochi6538", "author": "lumoplank", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Kamikochi_-_Kamikochi6538.jpg"},
     scene: 'grass',
     lat: 36.251, lng: 137.637,
-    kinds: ['nature'],
+    kinds: ['clouds', 'nature'],
     time: 'day',
     best: [5, 6, 7, 8, 9, 10],
     timing: { ref: 'fixed', at: 480 },
     dest: '上高地 河童橋',
+    official: { url: 'https://www.kamikochi.or.jp/', name: { en: 'Kamikochi Official Website (Kamikochi Inn Association)', ko: '가미코치 공식 웹사이트 (가미코치 관광여관조합)', zh: '上高地官方網站（上高地觀光旅館組合）', ja: '上高地公式ウェブサイト（上高地観光旅館組合）' } },
     name: { en: 'Kamikochi and Kappa Bridge', ko: '가미코치와 갓파바시', zh: '上高地與河童橋', ja: '上高地と河童橋' },
     area: { en: 'Matsumoto · Kamikochi', ko: '마쓰모토 · 가미코치', zh: '松本・上高地', ja: '松本・上高地' },
     summary: {
@@ -211,11 +214,12 @@ SPOTS.push(
     photo: {"file": "assets/photos/tateyama-snow-wall.jpg", "title": "室堂雪の大谷01", "author": "くろふね", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%AE%A4%E5%A0%82%E9%9B%AA%E3%81%AE%E5%A4%A7%E8%B0%B701.jpg"},
     scene: 'clouds',
     lat: 36.577, lng: 137.597,
-    kinds: ['snow', 'nature'],
+    kinds: ['snow', 'clouds', 'nature'],
     time: 'day',
     best: [4, 5, 6],
     timing: { ref: 'fixed', at: 600 },
     dest: '立山黒部アルペンルート 室堂ターミナル',
+    official: { url: 'https://www.alpen-route.com/index.php', name: { en: 'Tateyama Kurobe Alpine Route Official Site', ko: '다테야마 구로베 알펜루트 공식 사이트', zh: '立山黑部阿爾卑斯山脈路線官方網站', ja: '立山黒部アルペンルート公式サイト' } },
     name: { en: 'Tateyama Snow Corridor (Yuki-no-Otani)', ko: '다테야마 눈의 회랑 (유키노오타니)', zh: '立山雪之大谷', ja: '立山・雪の大谷' },
     area: { en: 'Tateyama · Murodo', ko: '다테야마 · 무로도', zh: '立山町・室堂', ja: '立山町・室堂' },
     summary: {
@@ -276,6 +280,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 480 },
     dest: '兼六園 徽軫灯籠',
+    official: { url: 'https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/', name: { en: 'Ishikawa Pref. Kanazawa Castle & Kenrokuen Management Office', ko: '이시카와현 가나자와성·겐로쿠엔 관리사무소', zh: '石川縣金澤城・兼六園管理事務所', ja: '石川県金沢城・兼六園管理事務所' } },
     name: { en: 'Kenrokuen Garden', ko: '겐로쿠엔 정원', zh: '兼六園', ja: '兼六園' },
     area: { en: 'Kanazawa', ko: '가나자와시', zh: '金澤市', ja: '金沢市' },
     summary: {
@@ -336,6 +341,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 540 },
     dest: '松本城',
+    official: { url: 'https://www.matsumoto-castle.jp/', name: { en: 'National Treasure Matsumoto Castle Official Site', ko: '국보 마쓰모토성 공식 사이트', zh: '國寶松本城官方網站', ja: '国宝松本城 公式ホームページ' } },
     name: { en: 'Matsumoto Castle', ko: '마쓰모토성', zh: '松本城', ja: '松本城' },
     area: { en: 'Matsumoto', ko: '마쓰모토시', zh: '松本市', ja: '松本市' },
     summary: {
@@ -397,6 +403,7 @@ SPOTS.push(
     best: [12, 1, 2],
     timing: { ref: 'fixed', at: 600 },
     dest: '地獄谷野猿公苑',
+    official: { url: 'https://jigokudani-yaenkoen.co.jp/', name: { en: 'Jigokudani Yaen-koen (Snow Monkey Park)', ko: '지고쿠다니 야생 원숭이 공원', zh: '地獄谷野猿公苑', ja: '地獄谷野猿公苑' } },
     name: { en: 'Jigokudani Snow Monkeys', ko: '지고쿠다니 원숭이 공원', zh: '地獄谷野猿公苑', ja: '地獄谷野猿公苑のスノーモンキー' },
     area: { en: 'Yamanouchi', ko: '야마노우치마치', zh: '山之內町', ja: '山ノ内町' },
     summary: {
@@ -458,6 +465,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 480 },
     dest: '飛騨高山 さんまち通り',
+    official: { url: 'https://www.hidatakayama.or.jp/', name: { en: 'Hida-Takayama Tourism & Convention Association', ko: '히다·다카야마 관광컨벤션협회', zh: '飛驒高山觀光會議協會', ja: '飛騨・高山観光コンベンション協会' } },
     name: { en: 'Takayama Old Town', ko: '다카야마 옛 거리', zh: '高山古街', ja: '飛騨高山の古い町並み' },
     area: { en: 'Takayama', ko: '다카야마시', zh: '高山市', ja: '高山市' },
     summary: {
@@ -514,11 +522,12 @@ SPOTS.push(
     photo: {"file": "assets/photos/kawaguchiko.jpg", "title": "Autumn leaf color and Mount Fuji from Lake Kawaguchi", "author": "Alpsdake", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Autumn_leaf_color_and_Mount_Fuji_from_Lake_Kawaguchi.jpg"},
     scene: 'grass',
     lat: 35.518, lng: 138.752,
-    kinds: ['nature', 'flowers'],
+    kinds: ['clouds', 'nature', 'flowers'],
     time: 'dawn',
     best: [11, 12, 1, 2, 4],
     timing: { ref: 'sunrise', offset: 0 },
     dest: '河口湖 もみじ回廊',
+    official: { url: 'https://fujisan.ne.jp/', name: { en: 'Fujikawaguchiko Tourism Federation', ko: '후지카와구치코마치 관광연맹', zh: '富士河口湖町觀光聯盟', ja: '富士河口湖町観光連盟' } },
     name: { en: 'Lake Kawaguchi and Mt. Fuji', ko: '가와구치코와 후지산', zh: '河口湖與富士山', ja: '河口湖と富士山' },
     area: { en: 'Fujikawaguchiko', ko: '후지카와구치코마치', zh: '富士河口湖町', ja: '富士河口湖町' },
     summary: {
@@ -575,11 +584,12 @@ SPOTS.push(
     photo: {"file": "assets/photos/miho-matsubara.jpg", "title": "Miho no Matsubara and Mount Fuji", "author": "Alpsdake", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Miho_no_Matsubara_and_Mount_Fuji.JPG"},
     scene: 'sea',
     lat: 34.999, lng: 138.524,
-    kinds: ['sea', 'nature'],
+    kinds: ['clouds', 'sea', 'nature'],
     time: 'dawn',
     best: [11, 12, 1, 2, 3],
     timing: { ref: 'sunrise', offset: 30 },
     dest: '三保の松原 羽衣の松',
+    official: { url: 'https://miho-no-matsubara.jp/', name: { en: 'Miho no Matsubara Cultural Center "Mihoshirube" (Shizuoka City)', ko: '미호노마쓰바라 문화창조센터 ‘미호시루베’ (시즈오카시)', zh: '三保松原文化創造中心「Mihoshirube」（靜岡市）', ja: '静岡市三保松原文化創造センター みほしるべ' } },
     name: { en: 'Miho no Matsubara and Mt. Fuji', ko: '미호노마쓰바라와 후지산', zh: '三保松原與富士山', ja: '三保の松原と富士山' },
     area: { en: 'Shimizu, Shizuoka City', ko: '시즈오카시 시미즈구', zh: '靜岡市清水區', ja: '静岡市清水区' },
     summary: {
@@ -619,5 +629,191 @@ SPOTS.push(
       { name: { en: 'Shizuoka oden', ko: '시즈오카 오뎅', zh: '靜岡關東煮', ja: '静岡おでん' }, months: ALL_MONTHS, desc: { en: 'Dark-broth oden on skewers, topped with dried fish powder and seaweed flakes.', ko: '진한 국물에 꼬치로 꽂은 오뎅에 생선 가루와 파래 가루를 뿌려 먹습니다.', zh: '用深色湯頭燉煮的串式關東煮，撒上魚粉和青海苔享用。', ja: '黒いだしで煮た串刺しのおでんに、だし粉と青のりをかけて食べます。' } }
     ],
     foodArea: '清水港'
+  },
+  {
+    id: 'gokayama-ainokura',
+    region: 'chubu',
+    pref: CHUBU_TOYAMA,
+    kids: {
+      level: 'ok',
+      note: {
+        en: 'The village is small and mostly flat, but lanes are packed with snow and ice in winter. Dress children warmly and keep them off the deep snowbanks.',
+        ko: '마을은 작고 대체로 평탄하지만 겨울에는 길이 눈과 얼음으로 덮입니다. 아이에게 따뜻한 옷을 입히고 깊이 쌓인 눈더미에 올라가지 않게 하세요.',
+        zh: '村落不大且大多平坦，但冬季道路覆蓋積雪與冰。請讓孩子穿暖，並別讓他們爬上深厚的雪堆。',
+        ja: '集落は小さくほぼ平らですが、冬は道が雪と氷で覆われます。子どもは暖かい服装にし、深い雪だまりに入らないよう気をつけましょう。'
+      }
+    },
+    photo: {"file": "assets/photos/gokayama-ainokura.jpg", "title": "View of Ainokura, Gokayama, Nanto, Toyama in a snowy day 1", "author": "そらみみ", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:View_of_Ainokura,_Gokayama,_Nanto,_Toyama_in_a_snowy_day_1.JPG"},
+    scene: 'town',
+    lat: 36.428, lng: 136.933,
+    kinds: ['snow', 'history'],
+    time: 'day',
+    best: [12, 1, 2],
+    timing: { ref: 'fixed', at: 600 },
+    dest: '五箇山 相倉合掌造り集落',
+    official: { url: 'https://gokayama-info.jp/', name: { en: 'Gokayama Official Tourism Site (Gokayama General Information Center)', ko: '고카야마 공식 관광 사이트 (고카야마 종합안내소)', zh: '五箇山官方觀光網站（五箇山綜合服務處）', ja: '世界遺産五箇山 観光情報サイト（五箇山総合案内所）' } },
+    name: { en: 'Gokayama Ainokura in Snow', ko: '눈 덮인 고카야마 아이노쿠라 마을', zh: '雪中的五箇山相倉合掌村', ja: '雪の五箇山・相倉合掌造り集落' },
+    area: { en: 'Nanto · Gokayama', ko: '난토시 · 고카야마', zh: '南礪市・五箇山', ja: '南砺市・五箇山' },
+    summary: {
+      en: 'About twenty steep thatched farmhouses buried in deep snow on a quiet mountain terrace — a World Heritage village that feels calmer and more lived-in than nearby Shirakawa-go.',
+      ko: '조용한 산간 대지에 약 20채의 가파른 초가집이 깊은 눈에 파묻혀 있습니다. 가까운 시라카와고보다 한적하고 생활의 정취가 느껴지는 세계유산 마을입니다.',
+      zh: '約二十棟陡峭的茅草屋靜靜埋在山間台地的深雪中，是比鄰近的白川鄉更寧靜、更有生活氣息的世界遺產村落。',
+      ja: '山あいの静かな台地に、約20棟の急な茅葺き屋根の家が深い雪に埋もれる世界遺産の集落。近くの白川郷より落ち着いた、暮らしの気配が残る里です。'
+    },
+    bestText: {
+      en: 'Snow usually covers the roofs from about late December to February. On a few winter evenings (usually in January–February) the village is lit up, sometimes with advance booking required.',
+      ko: '보통 12월 하순~2월경 지붕이 눈으로 덮입니다. 겨울의 며칠 저녁(보통 1~2월)에는 마을 라이트업이 열리며, 사전 예약이 필요한 경우도 있습니다.',
+      zh: '屋頂通常在12月下旬～2月左右覆雪。冬季有幾個晚上（通常在1～2月）會舉辦點燈，有時需事先預約。',
+      ja: '屋根が雪に覆われるのは例年12月下旬〜2月ごろ。冬の数日間（例年1〜2月）は夜のライトアップがあり、事前予約が必要な年もあります。'
+    },
+    viewpoint: { en: 'Hillside viewpoint above the village (Zenkei Spot)', ko: '마을 위쪽 언덕의 전망 포인트 (전경 포인트)', zh: '村落上方山坡的全景觀景點', ja: '集落上手の全景撮影ポイント' },
+    warnings: [
+      {
+        en: 'This is one of Japan\'s snowiest areas: roads can close or buses run late in heavy snow. Check road and bus information, and don\'t drive without winter tires and experience.',
+        ko: '일본에서도 손꼽히는 폭설 지대로, 큰 눈이 오면 도로가 통제되거나 버스가 늦을 수 있습니다. 도로와 버스 정보를 확인하고, 겨울용 타이어와 경험 없이 운전하지 마세요.',
+        zh: '這裡是日本數一數二的豪雪地帶，大雪時道路可能封閉或巴士誤點。請確認路況與巴士資訊，沒有雪胎與雪地駕駛經驗請勿開車前往。',
+        ja: '日本有数の豪雪地帯で、大雪の日は道路の通行止めやバスの遅れがあります。道路・バス情報を確認し、冬用タイヤと雪道の経験なしに車で行くのはやめましょう。'
+      },
+      {
+        en: 'Light-up dates and booking rules change every year, and the houses are private homes. Check the official site, and stay off private yards and fields.',
+        ko: '라이트업 일정과 예약 방법은 매년 달라지며, 집들은 실제 주민이 사는 민가입니다. 공식 사이트를 확인하고 마당이나 논밭에 들어가지 마세요.',
+        zh: '點燈日期與預約方式每年不同，房屋也都是居民的住家。請查看官方網站，不要進入私人庭院或田地。',
+        ja: 'ライトアップの日程や予約方法は毎年変わり、家々は住民の住まいです。公式サイトを確認し、庭や田畑には入らないでください。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Gassho farmhouse inn (Ainokura)', ko: '갓쇼즈쿠리 민박 (아이노쿠라)', zh: '合掌屋民宿（相倉）', ja: '合掌造りの民宿（相倉）' }, mins: 5, mode: 'walk', query: '五箇山 相倉 民宿' },
+      { name: { en: 'Shirakawa-go', ko: '시라카와고', zh: '白川鄉', ja: '白川郷' }, mins: 45, mode: 'bus', query: '白川郷 民宿' },
+      { name: { en: 'Takaoka', ko: '다카오카', zh: '高岡', ja: '高岡' }, mins: 90, mode: 'bus', query: '高岡駅 ホテル' }
+    ],
+    foods: [
+      { name: { en: 'Gokayama tofu', ko: '고카야마 두부', zh: '五箇山豆腐', ja: '五箇山豆腐' }, months: ALL_MONTHS, desc: { en: 'Extra-firm tofu so dense it is said you can tie it with rope — grilled, simmered or eaten as sashimi.', ko: '밧줄로 묶을 수 있다고 할 만큼 단단한 두부. 굽거나 조리거나 회처럼 먹습니다.', zh: '據說硬到可以用繩子綁起來的結實豆腐，可烤、可燉，也能像生魚片一樣吃。', ja: '縄で縛っても崩れないといわれる固い豆腐。焼いても煮ても、刺身でも味わえます。' } },
+      { name: { en: 'Gokayama sake', ko: '고카야마 사케', zh: '五箇山日本酒', ja: '五箇山の地酒' }, months: ALL_MONTHS, alcohol: true, desc: { en: 'Sake brewed in the snowy valley with clear mountain water — a warming cup on a winter night.', ko: '눈 많은 골짜기에서 맑은 산의 물로 빚은 사케. 겨울밤 몸을 데워 주는 한 잔입니다.', zh: '在雪國山谷中以清澈山泉水釀造的日本酒，是冬夜暖身的一杯。', ja: '雪深い谷で清らかな山の水を使って仕込む地酒。冬の夜に体が温まる一杯。' } }
+    ],
+    foodArea: '五箇山'
+  },
+  {
+    id: 'shibu-onsen',
+    region: 'chubu',
+    pref: CHUBU_NAGANO,
+    kids: {
+      level: 'caution',
+      note: {
+        en: 'The public baths are small and the water is very hot — test it first and cool it down for children. The stone lanes are narrow, slope gently and get icy in winter.',
+        ko: '공동탕은 작고 물이 매우 뜨겁습니다. 먼저 온도를 확인하고 아이를 위해 물을 식혀 주세요. 돌길은 좁고 완만한 경사가 있으며 겨울에는 얼 수 있습니다.',
+        zh: '公共浴池很小，泉水非常燙，請先試水溫並為孩子調涼。石板巷道狹窄、略有坡度，冬季可能結冰。',
+        ja: '共同浴場は小さく、お湯がとても熱いです。先に湯温を確かめ、子どもには水でうめてあげましょう。石畳の路地は狭く緩い坂で、冬は凍ることもあります。'
+      }
+    },
+    photo: {"file": "assets/photos/shibu-onsen.jpg", "title": "Japan A Night in Shibu Onsen (14012826572)", "author": "Yiannis Theologos Michellis", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Japan_A_Night_in_Shibu_Onsen_(14012826572).jpg"},
+    scene: 'onsen',
+    lat: 36.735, lng: 138.425,
+    kinds: ['onsen', 'night', 'history'],
+    time: 'evening',
+    best: ALL_MONTHS,
+    timing: { ref: 'sunset', offset: 30 },
+    dest: '渋温泉',
+    official: { url: 'https://www.info-yamanouchi.net/area/yuda/', name: { en: 'Yamanouchi Town Official Tourism Site (Yudanaka-Shibu Onsen)', ko: '야마노우치마치 공식 관광 사이트 (유다나카·시부 온천)', zh: '山之內町官方觀光網站（湯田中澀溫泉鄉）', ja: '山ノ内町オフィシャルサイト（湯田中渋温泉郷）' } },
+    name: { en: 'Shibu Onsen', ko: '시부 온천', zh: '澀溫泉', ja: '渋温泉' },
+    area: { en: 'Yamanouchi', ko: '야마노우치마치', zh: '山之內町', ja: '山ノ内町' },
+    summary: {
+      en: 'A narrow stone-paved lane lined with old wooden inns, glowing under lanterns at night as guests in yukata stroll between nine little public bathhouses.',
+      ko: '오래된 목조 료칸이 늘어선 좁은 돌길. 밤이면 등불이 켜지고, 유카타 차림의 손님들이 아홉 곳의 작은 공동탕을 돌아다닙니다.',
+      zh: '狹窄的石板路兩旁是古老的木造旅館，夜晚燈籠亮起，穿著浴衣的旅客在九座小巧的公共浴場間漫步。',
+      ja: '古い木造の旅館が並ぶ細い石畳の路地。夜は灯りがともり、浴衣姿の客が九つの小さな外湯をめぐり歩きます。'
+    },
+    bestText: {
+      en: 'All year; the lanes look best after dark. Winter adds snow on the roofs and pairs well with a morning trip to the snow monkeys nearby.',
+      ko: '연중. 거리는 해가 진 뒤가 가장 아름답습니다. 겨울에는 지붕에 눈이 쌓이고, 아침에 근처 원숭이 온천을 함께 둘러보기 좋습니다.',
+      zh: '全年皆宜，天黑後的街景最美。冬季屋頂積雪，還能隔天早上順道去附近看泡湯的雪猴。',
+      ja: '通年。路地は日が暮れてからが最も風情があります。冬は屋根に雪が積もり、近くのスノーモンキーと組み合わせるのもおすすめ。'
+    },
+    viewpoint: { en: 'Main stone-paved lane of the onsen town', ko: '온천 마을의 돌길 중심가', zh: '溫泉街的石板主巷', ja: '温泉街の石畳の通り' },
+    warnings: [
+      {
+        en: 'The nine public baths are mainly for guests staying at Shibu Onsen inns, who borrow a key from their inn. Day visitors have very limited access, so stay the night to go bath-hopping.',
+        ko: '아홉 곳의 공동탕은 주로 시부 온천 숙소에 묵는 손님이 숙소에서 열쇠를 빌려 이용합니다. 당일 방문객은 이용이 매우 제한되니, 온천 순례를 하려면 숙박하세요.',
+        zh: '九座公共浴場主要供入住澀溫泉旅館的客人使用，需向旅館借鑰匙。當日來回的遊客幾乎無法使用，想泡湯巡禮請住一晚。',
+        ja: '九つの外湯は主に渋温泉の宿泊客向けで、宿で鍵を借りて入ります。日帰り客が入れる場所はごく限られるので、外湯めぐりは泊まって楽しみましょう。'
+      },
+      {
+        en: 'Most of the lane is a quiet residential area at night. Keep voices down, and don\'t photograph other bathers or step inside inns uninvited.',
+        ko: '밤의 골목은 대부분 조용한 생활 공간입니다. 목소리를 낮추고, 다른 입욕객을 촬영하거나 허락 없이 료칸에 들어가지 마세요.',
+        zh: '夜晚的巷弄大多是安靜的生活區域，請放低音量，不要拍攝其他泡湯客，也別擅自進入旅館。',
+        ja: '夜の路地は静かな生活の場でもあります。大声を控え、ほかの入浴客を撮影したり、無断で旅館に入ったりしないでください。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Shibu Onsen inns', ko: '시부 온천 료칸', zh: '澀溫泉旅館', ja: '渋温泉の旅館' }, mins: 3, mode: 'walk', query: '渋温泉 旅館' },
+      { name: { en: 'Yudanaka Onsen', ko: '유다나카 온천', zh: '湯田中溫泉', ja: '湯田中温泉' }, mins: 10, mode: 'bus', query: '湯田中温泉 旅館' },
+      { name: { en: 'Nagano', ko: '나가노', zh: '長野', ja: '長野' }, mins: 60, mode: 'train', query: '長野駅 ホテル' }
+    ],
+    foods: [
+      { name: { en: 'Shinshu apples', ko: '신슈 사과', zh: '信州蘋果', ja: '信州りんご' }, months: [9, 10, 11, 12], desc: { en: 'Crisp, sweet apples from the orchards around Yamanouchi, fresh from the autumn harvest.', ko: '야마노우치 주변 과수원에서 가을에 갓 수확한 아삭하고 달콤한 사과.', zh: '山之內町周邊果園秋季現採、清脆香甜的蘋果。', ja: '山ノ内町周辺の果樹園でとれる、秋の収穫したての甘くて歯ごたえのあるりんご。' } },
+      { name: { en: 'Shiga Kogen craft beer', ko: '시가코겐 크래프트 맥주', zh: '志賀高原精釀啤酒', ja: '志賀高原ビール' }, months: ALL_MONTHS, alcohol: true, desc: { en: 'Craft beer from an old sake brewery in the onsen town — a good match after a hot bath.', ko: '온천 마을의 오래된 양조장에서 만드는 크래프트 맥주. 뜨거운 온천 뒤에 잘 어울립니다.', zh: '溫泉街老字號酒廠釀造的精釀啤酒，泡完溫泉後來一杯正好。', ja: '温泉街の老舗酒蔵がつくるクラフトビール。湯上がりの一杯にぴったり。' } }
+    ],
+    foodArea: '渋温泉'
+  },
+  {
+    id: 'kawazu-sakura',
+    region: 'chubu',
+    pref: CHUBU_SHIZUOKA,
+    kids: {
+      level: 'ok',
+      note: {
+        en: 'The riverside path is flat and easy, but it gets very crowded at festival time and the riverbank has no fences. Hold small children\'s hands.',
+        ko: '강변 산책로는 평탄해 걷기 쉽지만 축제 기간에는 매우 붐비고 강둑에 울타리가 없습니다. 어린아이의 손을 잡아 주세요.',
+        zh: '河畔步道平坦好走，但祭典期間非常擁擠，河岸也沒有圍欄，請牽好小孩的手。',
+        ja: '川沿いの道は平らで歩きやすいですが、まつりの時期は大変混雑し、河原に柵はありません。小さな子とは手をつなぎましょう。'
+      }
+    },
+    photo: {"file": "assets/photos/kawazu-sakura.jpg", "title": "Kawazu river with its famous cherry blossoms - Flickr - odako1", "author": "Koichi Oda", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "page": "https://commons.wikimedia.org/wiki/File:Kawazu_river_with_its_famous_cherry_blossoms_-_Flickr_-_odako1.jpg"},
+    scene: 'grass',
+    lat: 34.758, lng: 138.985,
+    kinds: ['flowers'],
+    time: 'day',
+    best: [2, 3],
+    timing: { ref: 'fixed', at: 540 },
+    dest: '河津桜並木 河津川',
+    official: { url: 'https://www.kawazu-onsen.com/sakura/', name: { en: 'Kawazu Town Tourist Association', ko: '가와즈초 관광협회', zh: '河津町觀光協會', ja: '伊豆・河津町観光協会' } },
+    name: { en: 'Kawazu Cherry Blossoms', ko: '가와즈 벚꽃', zh: '河津櫻', ja: '河津桜' },
+    area: { en: 'Kawazu, Izu', ko: '이즈 · 가와즈초', zh: '伊豆・河津町', ja: '伊豆・河津町' },
+    summary: {
+      en: 'Deep-pink early cherry blossoms lining the Kawazu River for about 4 km, with yellow rapeseed flowers below — spring arrives here weeks before the rest of Japan.',
+      ko: '가와즈강을 따라 약 4km에 걸쳐 진분홍 이른 벚꽃이 이어지고, 그 아래로 노란 유채꽃이 핍니다. 일본 다른 곳보다 몇 주 먼저 봄이 찾아옵니다.',
+      zh: '濃粉色的早開櫻花沿著河津川綿延約4公里，樹下開滿黃色油菜花，春天比日本其他地方早了好幾週。',
+      ja: '河津川沿い約4kmに濃いピンクの早咲きの桜が続き、足元には黄色い菜の花。日本のほかの地より数週間早く春が訪れます。'
+    },
+    bestText: {
+      en: 'Usually early February to early March, peaking around mid-to-late February. The Kawazu Cherry Blossom Festival is usually held in February, with evening light-ups along the river.',
+      ko: '보통 2월 초~3월 초, 절정은 2월 중·하순경입니다. 가와즈 벚꽃 축제는 보통 2월에 열리며, 강변에서 야간 라이트업도 진행됩니다.',
+      zh: '通常為2月上旬～3月上旬，2月中下旬最盛。河津櫻祭通常在2月舉行，河畔還有夜間點燈。',
+      ja: '例年2月上旬〜3月上旬で、見ごろは2月中〜下旬ごろ。河津桜まつりは例年2月に開かれ、川沿いの夜桜ライトアップもあります。'
+    },
+    viewpoint: { en: 'Riverside path from Kawazu Station toward the river mouth', ko: '가와즈역에서 하구 쪽으로 이어지는 강변 산책로', zh: '從河津站往河口方向的河畔步道', ja: '河津駅から河口方面へ続く川沿いの遊歩道' },
+    warnings: [
+      {
+        en: 'Bloom timing shifts with the weather each year, and festival dates change too. Check the official bloom report before you go.',
+        ko: '개화 시기는 해마다 날씨에 따라 달라지고 축제 일정도 바뀝니다. 출발 전 공식 개화 정보를 확인하세요.',
+        zh: '花期每年會隨天氣變動，祭典日期也不固定，出發前請查看官方開花資訊。',
+        ja: '開花時期はその年の天候で前後し、まつりの日程も変わります。出かける前に公式の開花情報を確認してください。'
+      },
+      {
+        en: 'Roads to Kawazu jam badly on festival weekends. Take the train (Izukyu Line to Kawazu Station) and go on a weekday morning if you can.',
+        ko: '축제 기간 주말에는 가와즈로 가는 도로가 심하게 막힙니다. 열차(이즈큐선 가와즈역)를 이용하고, 가능하면 평일 오전에 가세요.',
+        zh: '祭典期間的週末，前往河津的道路嚴重塞車。請搭電車（伊豆急行線河津站），盡量選平日上午前往。',
+        ja: 'まつり期間の週末は河津へ向かう道路がひどく渋滞します。電車（伊豆急行線・河津駅）を使い、できれば平日の午前中に行きましょう。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Kawazu & Imaihama Onsen', ko: '가와즈 · 이마이하마 온천', zh: '河津・今井濱溫泉', ja: '河津・今井浜温泉' }, mins: 10, mode: 'walk', query: '河津 旅館' },
+      { name: { en: 'Atagawa Onsen', ko: '아타가와 온천', zh: '熱川溫泉', ja: '熱川温泉' }, mins: 15, mode: 'train', query: '熱川温泉 旅館' },
+      { name: { en: 'Shimoda', ko: '시모다', zh: '下田', ja: '下田' }, mins: 25, mode: 'train', query: '伊豆急下田駅 ホテル' }
+    ],
+    foods: [
+      { name: { en: 'Kinmedai (golden-eye snapper)', ko: '긴메다이 (금눈돔)', zh: '金目鯛', ja: '金目鯛' }, months: ALL_MONTHS, desc: { en: 'A red deep-sea fish landed on the Izu coast, best simmered sweet-savory in soy sauce.', ko: '이즈 연안에서 잡히는 붉은 심해어. 달짝지근한 간장 조림이 별미입니다.', zh: '伊豆沿岸捕獲的紅色深海魚，用醬油甜鹹燉煮最美味。', ja: '伊豆の沿岸で水揚げされる赤い深海魚。甘辛い煮付けが絶品。' } },
+      { name: { en: 'Wasabi rice bowl', ko: '와사비 덮밥', zh: '山葵蓋飯', ja: 'わさび丼' }, months: ALL_MONTHS, desc: { en: 'Hot rice with bonito flakes and freshly grated local wasabi — simple, fragrant and not as fiery as you\'d think.', ko: '따뜻한 밥에 가쓰오부시를 얹고 갓 간 현지 와사비를 올린 덮밥. 단순하고 향긋하며 생각보다 맵지 않습니다.', zh: '熱白飯鋪上柴魚片，再放上現磨的在地山葵，簡單清香，辣度比想像中溫和。', ja: '温かいごはんにかつお節と、すりおろしたての地元のわさびをのせた丼。香りがよく、意外と辛くありません。' } }
+    ],
+    foodArea: '河津'
   }
 );

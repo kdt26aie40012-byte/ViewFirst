@@ -423,6 +423,73 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .card-image p { margin: 0 0 10px; }
 .card-image img { display: block; width: 100%; border-radius: 8px; -webkit-touch-callout: default; }
 
+/* デモ広告: ヘッダー（ロゴと「保存した旅程」の間） */
+.ad-bar {
+  flex: 0 1 520px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto;
+  padding: 5px 6px 5px 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 184, 114, 0.35);
+  background: rgba(15, 28, 40, 0.6);
+  color: var(--paper);
+  text-decoration: none;
+  font-size: 0.82rem;
+  transition: border-color 0.15s, background 0.15s;
+}
+.ad-bar:hover { border-color: rgba(242, 184, 114, 0.8); background: rgba(15, 28, 40, 0.85); }
+.ad-thumb { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; }
+.ad-thumb svg, .ad-card .art svg { display: block; width: 100%; height: 100%; }
+.ad-tag {
+  flex: 0 0 auto;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(246, 243, 236, 0.45);
+  opacity: 0.85;
+}
+.ad-text { flex: 1 1 auto; min-width: 0; font-family: var(--serif); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ad-cta {
+  flex: 0 0 auto;
+  display: inline-block;
+  background: #F2B872;
+  color: var(--night);
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.ad-bar:hover .ad-cta, .ad-card:hover .ad-cta { background: #FFD08A; }
+
+/* デモ広告: 景色カード5枚ごとに入るカード */
+.ad-card { background: #0F1C28; color: #F4EFE6; outline: 1px solid rgba(242, 184, 114, 0.35); outline-offset: -1px; }
+.ad-badge { background: rgba(15, 28, 40, 0.75); color: #F4EFE6; border: 1px solid rgba(246, 243, 236, 0.5); }
+.ad-brand {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  color: #F4EFE6;
+}
+.ad-body { display: flex; align-items: flex-end; gap: 12px; }
+.ad-copy { flex: 1 1 auto; min-width: 0; }
+.ad-body h3 { color: #F4EFE6; }
+.ad-lead { margin: 6px 0 12px; font-size: 0.8rem; line-height: 1.6; color: #C9D3DD; }
+.ad-card .ad-cta { font-size: 0.85rem; padding: 6px 14px; }
+.ad-site { margin: 0 0 4px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: #F2B872; }
+.ad-host { margin: 10px 0 0; font-size: 0.72rem; color: #9FB0C0; overflow-wrap: anywhere; }
+.site-ad .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 28, 40, 0) 55%, rgba(15, 28, 40, 0.6) 100%); }
+.ad-qr { flex: 0 0 auto; width: 72px; height: 72px; padding: 5px; background: #fff; border-radius: 8px; image-rendering: pixelated; }
+
 /* 画面がとても狭い端末（iPhone SE など）ではロゴを少し小さくして1行に収める */
 @media (max-width: 360px) {
   .logo { font-size: 1.1rem; letter-spacing: 0.02em; }
@@ -445,4 +512,14 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   .tabs::-webkit-scrollbar { display: none; }
   .tab { flex: 0 0 auto; }
   .trip { flex-wrap: wrap; }
+  /* ヘッダー広告はスマホでは絵と「広告」ラベルだけにする */
+  /* ヘッダー広告はスマホでは丸い絵に「広告」ラベルを重ねた小さな形にする */
+  .ad-bar { position: relative; flex: 0 0 auto; padding: 0; border: none; background: none; }
+  .ad-bar:hover { background: none; }
+  .ad-thumb { width: 36px; height: 36px; border: 1px solid rgba(242, 184, 114, 0.6); }
+  .ad-tag { position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%); font-size: 0.56rem; letter-spacing: 0; padding: 0 4px; line-height: 1.4; background: var(--night); opacity: 1; }
+  .ad-text, .ad-bar .ad-cta { display: none; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .ad-bar .ad-cta { display: none; }
 }

@@ -25,6 +25,7 @@ SPOTS.push(
     best: [4, 5],
     timing: { ref: 'fixed', at: 570 },
     dest: '国営ひたち海浜公園 みはらしの丘',
+    official: { url: 'https://www.hitachikaihin.jp/', name: { en: 'Hitachi Seaside Park', ko: '국영 히타치 해변공원', zh: '國營常陸海濱公園', ja: '国営ひたち海浜公園' } },
     name: { en: 'Blue Nemophila Hill', ko: '파란 네모필라 언덕', zh: '藍色粉蝶花之丘', ja: 'ネモフィラの青い丘' },
     area: { en: 'Hitachinaka', ko: '히타치나카시', zh: '常陸那珂市', ja: 'ひたちなか市' },
     summary: {
@@ -85,6 +86,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 540 },
     dest: '日光東照宮',
+    official: { url: 'https://toshogu.jp/', name: { en: 'Nikko Toshogu Shrine', ko: '닛코 도쇼구', zh: '日光東照宮', ja: '日光東照宮' } },
     name: { en: 'Nikko Toshogu Shrine', ko: '닛코 도쇼구', zh: '日光東照宮', ja: '日光東照宮' },
     area: { en: 'Nikko', ko: '닛코시', zh: '日光市', ja: '日光市' },
     summary: {
@@ -146,6 +148,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 480 },
     dest: '箱根神社 平和の鳥居',
+    official: { url: 'https://hakonejinja.or.jp/', name: { en: 'Hakone Shrine', ko: '하코네 신사', zh: '箱根神社', ja: '箱根神社' } },
     name: { en: 'Lake Ashi and the Lakeside Torii', ko: '아시노호와 물가의 도리이', zh: '蘆之湖與湖畔鳥居', ja: '芦ノ湖と湖畔の鳥居' },
     area: { en: 'Hakone', ko: '하코네마치', zh: '箱根町', ja: '箱根町' },
     summary: {
@@ -214,6 +217,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 480 },
     dest: '高徳院 鎌倉大仏',
+    official: { url: 'https://www.kotoku-in.jp/', name: { en: 'Kotoku-in Temple (Great Buddha of Kamakura)', ko: '고토쿠인 (가마쿠라 대불)', zh: '高德院（鎌倉大佛）', ja: '鎌倉大仏殿高徳院' } },
     name: { en: 'Great Buddha of Kamakura', ko: '가마쿠라 대불', zh: '鎌倉大佛', ja: '鎌倉大仏' },
     area: { en: 'Kamakura', ko: '가마쿠라시', zh: '鎌倉市', ja: '鎌倉市' },
     summary: {
@@ -274,6 +278,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'sunset', offset: 30 },
     dest: '浅草寺',
+    official: { url: 'https://www.senso-ji.jp/', name: { en: 'Senso-ji Temple', ko: '센소지', zh: '淺草寺', ja: '浅草寺' } },
     name: { en: 'Senso-ji Temple, Asakusa', ko: '아사쿠사 센소지', zh: '淺草寺', ja: '浅草寺' },
     area: { en: 'Asakusa, Taito', ko: '다이토구 아사쿠사', zh: '台東區淺草', ja: '台東区浅草' },
     summary: {
@@ -330,11 +335,12 @@ SPOTS.push(
     photo: {"file": "assets/photos/takao.jpg", "title": "Gazing at Mount Fuji from Mount Takao, Minami-Asakawamachi, Hachiōji, Tokyo, Japan, 2024 May", "author": "Ximonic (Simo Räsänen)", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Gazing_at_Mount_Fuji_from_Mount_Takao,_Minami-Asakawamachi,_Hachi%C5%8Dji,_Tokyo,_Japan,_2024_May.jpg"},
     scene: 'grass',
     lat: 35.625, lng: 139.244,
-    kinds: ['nature'],
+    kinds: ['clouds', 'nature'],
     time: 'day',
     best: [5, 11, 12, 1, 2],
     timing: { ref: 'fixed', at: 600 },
     dest: '高尾山 山頂',
+    official: { url: 'https://www.takaosan.or.jp/', name: { en: 'Takaosan Yakuoin Temple', ko: '다카오산 야쿠오인', zh: '高尾山藥王院', ja: '高尾山薬王院' } },
     name: { en: 'Mt. Takao Summit', ko: '다카오산 정상', zh: '高尾山山頂', ja: '高尾山 山頂' },
     area: { en: 'Hachioji', ko: '하치오지시', zh: '八王子市', ja: '八王子市' },
     summary: {
@@ -395,6 +401,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 600 },
     dest: '時の鐘 川越',
+    official: { url: 'https://koedo.or.jp/', name: { en: 'Koedo Kawagoe Tourism Association', ko: '고에도 가와고에 관광협회', zh: '小江戶川越觀光協會', ja: '小江戸川越観光協会' } },
     name: { en: 'Kawagoe Warehouse Street and Bell Tower', ko: '가와고에 창고 거리와 종탑', zh: '川越藏造老街與時之鐘', ja: '川越 蔵造りの町並みと時の鐘' },
     area: { en: 'Kawagoe', ko: '가와고에시', zh: '川越市', ja: '川越市' },
     summary: {
@@ -455,6 +462,7 @@ SPOTS.push(
     best: [4, 5],
     timing: { ref: 'sunset', offset: 30 },
     dest: 'あしかがフラワーパーク',
+    official: { url: 'https://www.ashikaga.co.jp/', name: { en: 'Ashikaga Flower Park', ko: '아시카가 플라워파크', zh: '足利花卉公園', ja: 'あしかがフラワーパーク' } },
     name: { en: 'Great Wisteria of Ashikaga', ko: '아시카가 대등나무', zh: '足利大藤', ja: 'あしかがの大藤' },
     area: { en: 'Ashikaga', ko: '아시카가시', zh: '足利市', ja: '足利市' },
     summary: {
@@ -515,6 +523,7 @@ SPOTS.push(
     best: [5, 6, 10, 11],
     timing: { ref: 'fixed', at: 540 },
     dest: '華厳滝',
+    official: { url: 'https://www.kegon.jp/', name: { en: 'Kegon Falls Elevator', ko: '게곤 폭포 엘리베이터', zh: '華嚴瀑布電梯', ja: '華厳滝エレベーター' } },
     name: { en: 'Kegon Falls', ko: '게곤 폭포', zh: '華嚴瀑布', ja: '華厳滝' },
     area: { en: 'Okunikko, Nikko', ko: '닛코시 오쿠닛코', zh: '日光市奧日光', ja: '日光市 奥日光' },
     summary: {
@@ -571,11 +580,12 @@ SPOTS.push(
     photo: {"file": "assets/photos/kusatsu.jpg", "title": "Yubatake (Kusatsu Onsen)", "author": "おにく", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Yubatake_(Kusatsu_Onsen).jpg"},
     scene: 'onsen',
     lat: 36.623, lng: 138.596,
-    kinds: ['onsen', 'night', 'snow'],
+    kinds: ['onsen', 'night'],
     time: 'evening',
     best: ALL_MONTHS,
     timing: { ref: 'sunset', offset: 30 },
     dest: '草津温泉 湯畑',
+    official: { url: 'https://www.kusatsu-onsen.ne.jp/portal/', name: { en: 'Kusatsu Onsen Tourism Association', ko: '구사쓰 온천 관광협회', zh: '草津溫泉觀光協會', ja: '草津温泉観光協会' } },
     name: { en: 'Kusatsu Onsen Yubatake', ko: '구사쓰 온천 유바타케', zh: '草津溫泉湯畑', ja: '草津温泉 湯畑' },
     area: { en: 'Kusatsu', ko: '구사쓰마치', zh: '草津町', ja: '草津町' },
     summary: {
@@ -614,5 +624,252 @@ SPOTS.push(
       { name: { en: 'Hanamame (sweet runner beans)', ko: '하나마메 (달게 조린 강낭콩)', zh: '甜煮花豆', ja: '花豆' }, months: ALL_MONTHS, desc: { en: 'Large purple beans from the Gunma highlands, simmered sweet.', ko: '군마 고원에서 나는 커다란 보랏빛 콩을 달콤하게 조린 것.', zh: '群馬高原產的大顆紫色豆子，以糖慢煮而成。', ja: '群馬の高原で採れる大粒の豆を甘く煮たもの。' } }
     ],
     foodArea: '草津温泉'
+  },
+  {
+    id: 'yokohama-minatomirai',
+    region: 'kanto',
+    pref: KANTO_KANAGAWA,
+    kids: {
+      level: 'ok',
+      note: {
+        en: 'The pier and waterfront promenades are flat and stroller-friendly, but it gets windy and cold by the water at night. Keep children away from the pier edges.',
+        ko: '부두와 해안 산책로는 평탄해 유모차로도 다니기 쉽지만, 밤에는 물가에 바람이 강하고 춥습니다. 아이가 부두 가장자리에 가지 않도록 해 주세요.',
+        zh: '碼頭與海濱步道平坦，推嬰兒車也方便，但夜晚海邊風大又冷。請別讓孩子靠近碼頭邊緣。',
+        ja: '桟橋や海沿いの遊歩道は平らでベビーカーでも歩きやすいですが、夜の水辺は風が強く冷えます。桟橋の端には近づかないようにしましょう。'
+      }
+    },
+    photo: {"file": "assets/photos/yokohama-minatomirai.jpg", "title": "Views of Minato Mirai 21 from Osanbashi Pier at night 20221211", "author": "Suicasmo", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Views_of_Minato_Mirai_21_from_Osanbashi_Pier_at_night_20221211.jpg"},
+    scene: 'port',
+    lat: 35.452, lng: 139.648,
+    kinds: ['night', 'sea'],
+    time: 'evening',
+    best: ALL_MONTHS,
+    timing: { ref: 'sunset', offset: 30 },
+    dest: '横浜港大さん橋国際客船ターミナル',
+    official: { url: 'https://minatomirai21.com/', name: { en: 'Yokohama Minato Mirai 21 (official site)', ko: '요코하마 미나토미라이 21 공식 사이트', zh: '橫濱港未來21官方網站', ja: '横浜みなとみらい21公式ウェブサイト' } },
+    name: { en: 'Yokohama Minato Mirai Night View', ko: '요코하마 미나토미라이 야경', zh: '橫濱港未來夜景', ja: '横浜みなとみらいの夜景' },
+    area: { en: 'Naka / Nishi, Yokohama', ko: '요코하마시 나카구·니시구', zh: '橫濱市中區・西區', ja: '横浜市 中区・西区' },
+    summary: {
+      en: 'Across the harbor, the Landmark Tower, the giant Ferris wheel and the sail-shaped hotel light up over the water, with the red brick warehouses glowing in front.',
+      ko: '항구 건너편으로 랜드마크 타워와 거대한 관람차, 돛 모양 호텔이 물 위에 빛나고, 그 앞에는 붉은 벽돌 창고가 은은하게 빛납니다.',
+      zh: '隔著港灣，地標塔、巨型摩天輪與帆船造型飯店倒映在水面上，前方的紅磚倉庫也亮起溫暖燈光。',
+      ja: '港の向こうにランドマークタワーや大観覧車、帆の形のホテルが水面に輝き、手前には赤レンガ倉庫が灯ります。'
+    },
+    bestText: {
+      en: 'All year, from just after sunset. Winter evenings are crisp and clear, and the Red Brick Warehouse hosts a Christmas market around December.',
+      ko: '연중. 해 진 직후부터가 좋습니다. 겨울 저녁은 공기가 맑고, 12월 무렵에는 아카렌가 창고에서 크리스마스 마켓이 열립니다.',
+      zh: '全年皆可，日落後不久最美。冬季傍晚空氣清澈，12月前後紅磚倉庫還會舉辦聖誕市集。',
+      ja: '通年。日没直後からがおすすめ。冬の夕方は空気が澄み、12月ごろは赤レンガ倉庫でクリスマスマーケットが開かれます。'
+    },
+    viewpoint: { en: 'Osanbashi Pier rooftop deck', ko: '오산바시 부두 옥상 광장', zh: '大棧橋屋頂廣場', ja: '大さん橋 屋上広場' },
+    warnings: [
+      {
+        en: 'The pier rooftop is open at night, but the terminal building has its own hours. Check the official information if you plan to go late.',
+        ko: '부두 옥상은 밤에도 개방되지만 터미널 건물은 운영 시간이 따로 있습니다. 늦은 시간에 갈 예정이라면 공식 정보를 확인하세요.',
+        zh: '碼頭屋頂夜間也開放，但客運大樓另有營業時間。若打算很晚前往，請先確認官方資訊。',
+        ja: '屋上広場は夜も開いていますが、ターミナル館内には営業時間があります。遅い時間に行くなら公式情報を確認してください。'
+      },
+      {
+        en: 'It can be much windier and colder on the waterfront than in town. Bring a warm layer, especially from late autumn to early spring.',
+        ko: '해안은 시내보다 바람이 훨씬 강하고 춥습니다. 특히 늦가을부터 초봄까지는 따뜻한 겉옷을 챙기세요.',
+        zh: '海邊的風比市區強得多、也更冷，尤其晚秋到初春請多帶一件保暖外套。',
+        ja: '海沿いは街中よりずっと風が強く寒くなります。特に晩秋〜早春は暖かい上着を持っていきましょう。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Kannai / Yamashita Park', ko: '간나이 / 야마시타 공원', zh: '關內／山下公園', ja: '関内・山下公園周辺' }, mins: 10, mode: 'walk', query: '関内 ホテル' },
+      { name: { en: 'Minato Mirai', ko: '미나토미라이', zh: '港未來', ja: 'みなとみらい' }, mins: 20, mode: 'walk', query: 'みなとみらい ホテル' },
+      { name: { en: 'Yokohama Station', ko: '요코하마역', zh: '橫濱站', ja: '横浜駅周辺' }, mins: 15, mode: 'train', query: '横浜駅 ホテル' }
+    ],
+    foods: [
+      { name: { en: 'Chinatown nikuman (steamed pork buns)', ko: '차이나타운 니쿠만 (고기 찐빵)', zh: '中華街肉包', ja: '中華街の肉まん' }, months: ALL_MONTHS, desc: { en: 'Big, juicy pork buns sold steaming hot along the streets of Yokohama Chinatown.', ko: '요코하마 차이나타운 거리에서 갓 쪄서 파는 큼직하고 육즙 가득한 고기 찐빵.', zh: '在橫濱中華街街頭現蒸販售、肉汁飽滿的大肉包。', ja: '横浜中華街の店先で蒸したてが買える、大ぶりでジューシーな肉まん。' } },
+      { name: { en: 'Sanma-men', ko: '산마멘', zh: '生碼麵', ja: 'サンマーメン' }, months: ALL_MONTHS, desc: { en: 'Yokohama\'s own ramen: a light soup topped with a thick, savory sauce of stir-fried vegetables.', ko: '요코하마에서 탄생한 라멘. 담백한 국물 위에 볶은 채소를 걸쭉하게 얹었습니다.', zh: '橫濱發祥的拉麵，清爽湯頭上淋滿勾芡的炒蔬菜。', ja: '横浜生まれのご当地麺。あっさりスープに野菜炒めのとろみあんをのせます。' } }
+    ],
+    foodArea: '横浜 中華街'
+  },
+  {
+    id: 'hitsujiyama-shibazakura',
+    region: 'kanto',
+    pref: KANTO_SAITAMA,
+    kids: {
+      level: 'ok',
+      note: {
+        en: 'The hill has gentle slopes and some unpaved paths. Strollers are manageable, but stay on the paths and do not step on the flowers.',
+        ko: '언덕은 완만한 경사와 비포장 길이 있습니다. 유모차도 다닐 수 있지만, 길을 벗어나 꽃을 밟지 않도록 해 주세요.',
+        zh: '山丘坡度和緩，也有未鋪面的小路。嬰兒車還算可行，但請走在步道上，不要踩到花。',
+        ja: '丘はゆるやかな坂で、舗装されていない道もあります。ベビーカーでも回れますが、通路から出て花を踏まないようにしましょう。'
+      }
+    },
+    photo: {"file": "assets/photos/hitsujiyama-shibazakura.jpg", "title": "Saitama Chichibu shibazakura m", "author": "9689tatsuya", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Saitama_Chichibu_shibazakura_m.jpg"},
+    scene: 'grass',
+    lat: 35.983, lng: 139.089,
+    kinds: ['flowers'],
+    time: 'day',
+    best: [4, 5],
+    timing: { ref: 'fixed', at: 510 },
+    dest: '羊山公園 芝桜の丘',
+    official: { url: 'https://www.chichibuji.gr.jp/event/shibazakura/', name: { en: 'Chichibu Tourism Association', ko: '지치부 관광협회', zh: '秩父觀光協會', ja: '秩父観光協会' } },
+    name: { en: 'Hitsujiyama Park Moss Phlox Hill', ko: '히쓰지야마 공원 꽃잔디 언덕', zh: '羊山公園芝櫻之丘', ja: '羊山公園 芝桜の丘' },
+    area: { en: 'Chichibu', ko: '지치부시', zh: '秩父市', ja: '秩父市' },
+    summary: {
+      en: 'Over 400,000 moss phlox plants paint a hillside in stripes of pink, purple and white, with the rugged peak of Mt. Buko rising behind.',
+      ko: '40만 주가 넘는 꽃잔디가 언덕을 분홍·보라·흰색 줄무늬로 물들이고, 그 뒤로 바위투성이 부코산이 솟아 있습니다.',
+      zh: '超過40萬株芝櫻將山坡染成粉紅、紫與白色的條紋，後方聳立著稜角分明的武甲山。',
+      ja: '40万株以上の芝桜が丘をピンク・紫・白の縞模様に染め、背後には武甲山の荒々しい山容がそびえます。'
+    },
+    bestText: {
+      en: 'Usually mid-April to early May, around the Golden Week holidays, during the Shibazakura Festival.',
+      ko: '보통 4월 중순~5월 초, 골든위크 전후의 시바자쿠라 축제 기간이 절정입니다.',
+      zh: '通常為4月中旬～5月上旬，黃金週前後的芝櫻祭期間最美。',
+      ja: '例年4月中旬〜5月上旬、ゴールデンウィーク前後の芝桜まつりの時期が見頃。'
+    },
+    viewpoint: { en: 'Upper path of the Shibazakura Hill, facing Mt. Buko', ko: '꽃잔디 언덕 위쪽 길에서 부코산 방향', zh: '芝櫻之丘上方步道，面向武甲山', ja: '芝桜の丘の上側から武甲山を望む' },
+    warnings: [
+      {
+        en: 'An admission fee is charged during the festival, and bloom timing changes every year. Check the official bloom report and festival dates before you go.',
+        ko: '축제 기간에는 입장료가 있으며, 개화 시기는 해마다 달라집니다. 출발 전 공식 개화 정보와 축제 일정을 확인하세요.',
+        zh: '芝櫻祭期間需購票入園，花期每年也不同。出發前請確認官方花況與活動日期。',
+        ja: 'まつり期間中は入園料がかかり、見頃は年によって変わります。公式の開花情報と開催期間を確認してください。'
+      },
+      {
+        en: 'Peak weekends and Golden Week bring long traffic jams and full parking lots. Take the Seibu Limited Express to Seibu-Chichibu Station and walk about 20 minutes.',
+        ko: '절정기 주말과 골든위크에는 정체가 심하고 주차장이 꽉 찹니다. 세이부 특급으로 세이부치치부역까지 가서 20분 정도 걸어가세요.',
+        zh: '花季週末與黃金週塞車嚴重、停車場也會客滿。建議搭西武特急到西武秩父站，再步行約20分鐘。',
+        ja: '見頃の週末やゴールデンウィークは渋滞し、駐車場も満車になります。西武線の特急で西武秩父駅へ行き、徒歩約20分です。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Chichibu (near Seibu-Chichibu Sta.)', ko: '지치부 (세이부치치부역 주변)', zh: '秩父（西武秩父站周邊）', ja: '秩父（西武秩父駅周辺）' }, mins: 20, mode: 'walk', query: '西武秩父駅 ホテル' },
+      { name: { en: 'Nagatoro', ko: '나가토로', zh: '長瀞', ja: '長瀞' }, mins: 40, mode: 'train', query: '長瀞 旅館' }
+    ],
+    foods: [
+      { name: { en: 'Buta-miso-don (miso pork rice bowl)', ko: '부타미소동 (된장 돼지고기 덮밥)', zh: '味噌豬肉蓋飯', ja: '豚みそ丼' }, months: ALL_MONTHS, desc: { en: 'Pork marinated in sweet miso and grilled over charcoal, served over rice — a Chichibu favorite.', ko: '달콤한 된장에 재운 돼지고기를 숯불에 구워 밥에 올린 지치부의 명물.', zh: '以甜味噌醃漬後炭烤的豬肉鋪在白飯上，是秩父的代表美食。', ja: '甘めの味噌に漬けた豚肉を炭火で焼いてご飯にのせた、秩父名物。' } },
+      { name: { en: 'Chichibu soba', ko: '지치부 소바', zh: '秩父蕎麥麵', ja: '秩父そば' }, months: ALL_MONTHS, desc: { en: 'Fragrant buckwheat noodles from the cool Chichibu mountains, best eaten cold with dipping sauce.', ko: '서늘한 지치부 산간에서 자란 메밀로 만든 향긋한 국수. 차갑게 쓰유에 찍어 먹는 것이 좋습니다.', zh: '以秩父涼爽山區產的蕎麥製成的香氣蕎麥麵，冷食沾醬最美味。', ja: '冷涼な秩父の山あいで育ったそばを使った香り高いそば。ざるで味わうのがおすすめ。' } }
+    ],
+    foodArea: '西武秩父'
+  },
+  {
+    id: 'ikaho-ishidan',
+    region: 'kanto',
+    pref: KANTO_GUNMA,
+    kids: {
+      level: 'caution',
+      note: {
+        en: 'The street is a long flight of 365 stone steps with no way to use a stroller. Steps can be slippery in rain or snow.',
+        ko: '365개의 돌계단이 길게 이어져 유모차는 사용할 수 없습니다. 비나 눈이 오면 계단이 미끄러울 수 있습니다.',
+        zh: '石段街是一整段365級的石階，無法使用嬰兒車。下雨或下雪時石階容易濕滑。',
+        ja: '365段の石段が続くため、ベビーカーは使えません。雨や雪の日は段が滑りやすくなります。'
+      }
+    },
+    photo: {"file": "assets/photos/ikaho-ishidan.jpg", "title": "Ikaho Onsen Stone Steps", "author": "Qurren", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Ikaho_Onsen_Stone_Steps.jpg"},
+    scene: 'onsen',
+    lat: 36.495, lng: 138.917,
+    kinds: ['onsen', 'history', 'night'],
+    time: 'evening',
+    best: ALL_MONTHS,
+    timing: { ref: 'sunset', offset: 30 },
+    dest: '伊香保温泉 石段街',
+    official: { url: 'https://www.ikaho-kankou.com/', name: { en: 'Shibukawa Ikaho Onsen Tourism Association', ko: '시부카와 이카호 온천 관광협회', zh: '澀川伊香保溫泉觀光協會', ja: '渋川伊香保温泉観光協会' } },
+    name: { en: 'Ikaho Onsen Stone Steps', ko: '이카호 온천 돌계단 거리', zh: '伊香保溫泉石段街', ja: '伊香保温泉 石段街' },
+    area: { en: 'Shibukawa', ko: '시부카와시', zh: '澀川市', ja: '渋川市' },
+    summary: {
+      en: 'A 400-year-old hot-spring town built along 365 stone steps, lined with inns, souvenir shops and old game parlors, and softly lit by lanterns after dark.',
+      ko: '365개의 돌계단을 따라 들어선 400년 역사의 온천 마을. 료칸과 기념품 가게, 옛 놀이 가게가 늘어서고 밤에는 등불이 은은하게 비춥니다.',
+      zh: '沿著365級石階發展的400年溫泉鄉，兩旁旅館、伴手禮店與懷舊遊戲店林立，入夜後燈籠柔和亮起。',
+      ja: '365段の石段に沿って開けた約400年の歴史をもつ温泉街。旅館や土産物店、昔ながらの射的屋が並び、夜は灯りがやさしくともります。'
+    },
+    bestText: {
+      en: 'All year, best around dusk when the lanterns come on. Autumn leaves at nearby Kajika Bridge peak around late October to early November.',
+      ko: '연중. 등불이 켜지는 해 질 녘이 가장 좋습니다. 근처 가지카바시 다리의 단풍은 10월 하순~11월 초가 절정입니다.',
+      zh: '全年皆可，燈籠亮起的傍晚最有氣氛。附近河鹿橋的紅葉約在10月下旬至11月上旬最美。',
+      ja: '通年。灯りがともる夕暮れどきがおすすめ。近くの河鹿橋の紅葉は10月下旬〜11月上旬が見頃。'
+    },
+    viewpoint: { en: 'Looking up the steps toward Ikaho Shrine', ko: '돌계단 아래에서 이카호 신사 방향', zh: '從石階下方仰望伊香保神社', ja: '石段の下から伊香保神社方向を見上げる' },
+    warnings: [
+      {
+        en: 'Many shops along the steps close in the early evening. Come before dark if you want to shop, then stay on for the lantern-lit night view.',
+        ko: '돌계단의 상점 상당수는 이른 저녁에 문을 닫습니다. 쇼핑을 하려면 해 지기 전에 와서 등불이 켜진 밤 풍경까지 즐기세요.',
+        zh: '石段街上不少店家傍晚就打烊。想逛街請在天黑前抵達，再留下來欣賞燈籠點亮的夜景。',
+        ja: '石段沿いの店の多くは夕方に閉まります。買い物をするなら明るいうちに着き、そのまま灯りのともる夜景を楽しみましょう。'
+      },
+      {
+        en: 'Ikaho sits on a mountainside at about 700 m, and winter brings snow and ice on the steps and roads. Wear shoes with good grip.',
+        ko: '이카호는 해발 약 700m의 산 중턱에 있어 겨울에는 계단과 도로에 눈과 얼음이 생깁니다. 미끄럼에 강한 신발을 신으세요.',
+        zh: '伊香保位於海拔約700公尺的山腰，冬季石階與道路會積雪結冰，請穿防滑的鞋子。',
+        ja: '伊香保は標高約700mの山の中腹にあり、冬は石段や道路に雪や氷が残ります。滑りにくい靴で出かけましょう。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Ikaho Onsen (along the steps)', ko: '이카호 온천 (돌계단 주변)', zh: '伊香保溫泉（石段街周邊）', ja: '伊香保温泉（石段街周辺）' }, mins: 5, mode: 'walk', query: '伊香保温泉 旅館' },
+      { name: { en: 'Shibukawa (near JR Shibukawa Sta.)', ko: '시부카와 (JR 시부카와역 주변)', zh: '澀川（JR澀川站周邊）', ja: '渋川（JR渋川駅周辺）' }, mins: 25, mode: 'bus', query: '渋川駅 ホテル' },
+      { name: { en: 'Takasaki', ko: '다카사키', zh: '高崎', ja: '高崎' }, mins: 70, mode: 'bus', query: '高崎駅 ホテル' }
+    ],
+    foods: [
+      { name: { en: 'Mizusawa udon', ko: '미즈사와 우동', zh: '水澤烏龍麵', ja: '水沢うどん' }, months: ALL_MONTHS, desc: { en: 'Thick, glossy, chewy udon from the temple town just below Ikaho, served cold with dipping sauce.', ko: '이카호 바로 아래 사찰 마을의 굵고 윤기 나는 쫄깃한 우동. 차갑게 쓰유에 찍어 먹습니다.', zh: '伊香保下方寺町的名物，粗而晶亮、口感Q彈的烏龍麵，冷食沾醬享用。', ja: '伊香保のふもと、水澤観音の門前で親しまれる、太くてつややかでコシの強いうどん。ざるで味わいます。' } },
+      { name: { en: 'Yu-no-hana manju', ko: '유노하나 만주', zh: '湯之花饅頭', ja: '湯乃花まんじゅう' }, months: ALL_MONTHS, desc: { en: 'Brown-sugar buns filled with sweet bean paste, said to be the original onsen manju, colored after Ikaho\'s rust-brown spring water.', ko: '흑설탕 반죽에 팥소를 넣은 만주. 이카호의 갈색 온천수 색을 본뜬, 온천 만주의 원조로 알려져 있습니다.', zh: '以黑糖麵皮包紅豆餡的饅頭，仿照伊香保褐色溫泉的顏色，據說是溫泉饅頭的始祖。', ja: '黒糖の皮であんを包んだまんじゅう。伊香保の茶褐色の湯をかたどった、温泉まんじゅうの元祖といわれます。' } }
+    ],
+    foodArea: '伊香保温泉'
+  },
+  {
+    id: 'yunishigawa-kamakura',
+    region: 'kanto',
+    pref: KANTO_TOCHIGI,
+    kids: {
+      level: 'caution',
+      note: {
+        en: 'Paths are snowy and icy, and the riverbed is dark between the lights. Dress children very warmly, use snow boots, and keep them away from the candles.',
+        ko: '길이 눈과 얼음으로 덮여 있고, 강변은 불빛 사이가 어둡습니다. 아이에게 옷을 아주 따뜻하게 입히고 방한화를 신기며, 촛불 가까이 가지 않게 해 주세요.',
+        zh: '道路積雪結冰，河灘在燈光之間很暗。請讓孩子穿得非常保暖、穿上雪靴，並遠離燭火。',
+        ja: '道は雪や氷に覆われ、河川敷は灯りの間が暗いです。子どもには暖かい服とスノーブーツを。ろうそくの火に近づかないようにしましょう。'
+      }
+    },
+    photo: {"file": "assets/photos/yunishigawa-kamakura.jpg", "title": "Yunishigawa Kamakura Festival 2023, Sawaguchi Riverbed", "author": "Miyuki Meinaka", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Yunishigawa_Kamakura_Festival_2023,_Sawaguchi_Riverbed.jpg"},
+    scene: 'night',
+    lat: 36.963, lng: 139.589,
+    kinds: ['snow', 'onsen', 'night'],
+    time: 'evening',
+    best: [1, 2],
+    timing: { ref: 'fixed', at: 1080 },
+    dest: '湯西川温泉 沢口河川敷',
+    official: { url: 'https://www.nikko-kankou.org/event/1210', name: { en: 'Nikko City Tourism Association (Nikko Tabi Navi)', ko: '닛코시 관광협회 (닛코 다비나비)', zh: '日光市觀光協會（日光旅遊導覽）', ja: '日光市観光協会（日光旅ナビ）' } },
+    name: { en: 'Yunishigawa Onsen Kamakura Festival', ko: '유니시가와 온천 가마쿠라 축제', zh: '湯西川溫泉雪屋祭', ja: '湯西川温泉かまくら祭' },
+    area: { en: 'Yunishigawa, Nikko', ko: '닛코시 유니시가와', zh: '日光市湯西川', ja: '日光市 湯西川' },
+    summary: {
+      en: 'Hundreds of tiny snow huts, each holding a candle, glow along the snowy riverbed of a remote hot-spring village said to be a hideaway of the Heike clan.',
+      ko: '헤이케 일족이 숨어 살았다고 전해지는 산골 온천 마을. 눈 덮인 강변에 촛불을 품은 수백 개의 작은 눈집이 빛납니다.',
+      zh: '相傳平家落難武士隱居的深山溫泉鄉，雪白河灘上數百座點著燭光的迷你雪屋閃閃發亮。',
+      ja: '平家の落人が隠れ住んだと伝わる山あいの温泉郷。雪の河川敷に、ろうそくを灯した数百のミニかまくらが浮かび上がります。'
+    },
+    bestText: {
+      en: 'Usually late January to late February. The riverbed mini-kamakura are lit only on Friday to Sunday evenings; Heike no Sato is lit nightly during the festival.',
+      ko: '보통 1월 하순~2월 하순. 강변의 미니 가마쿠라는 금~일요일 저녁에만 불을 밝히고, 헤이케노사토는 축제 기간 매일 밤 조명이 켜집니다.',
+      zh: '通常為1月下旬～2月下旬。河灘的迷你雪屋只在週五至週日晚上點燈，平家之里則在活動期間每晚點燈。',
+      ja: '例年1月下旬〜2月下旬。沢口河川敷のミニかまくらは金〜日曜の夜のみ点灯、平家の里は期間中毎晩ライトアップされます。'
+    },
+    viewpoint: { en: 'Sawaguchi riverbed', ko: '사와구치 강변', zh: '澤口河灘', ja: '沢口河川敷' },
+    warnings: [
+      {
+        en: 'Dates, lighting days and hours change every year. Check the official festival information before you go.',
+        ko: '개최 기간, 점등 요일과 시간은 매년 바뀝니다. 출발 전 공식 축제 정보를 확인하세요.',
+        zh: '活動日期、點燈日與時間每年都會調整，出發前請確認官方活動資訊。',
+        ja: '開催期間や点灯日・時間は毎年変わります。出発前に公式の開催情報を確認してください。'
+      },
+      {
+        en: 'The village is deep in the mountains with snowy, icy roads. Use the bus from Yunishigawa-Onsen Station rather than driving, and check the last bus times.',
+        ko: '마을은 깊은 산속에 있어 도로가 눈과 얼음으로 덮입니다. 자동차 대신 유니시가와온센역에서 버스를 이용하고, 막차 시간을 확인하세요.',
+        zh: '村落位於深山，道路積雪結冰。建議不要開車，從湯西川溫泉站搭巴士前往，並確認末班車時間。',
+        ja: '山深い集落で、道路は雪や氷に覆われます。車ではなく湯西川温泉駅からのバスを使い、最終バスの時刻を確認しましょう。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Yunishigawa Onsen', ko: '유니시가와 온천', zh: '湯西川溫泉', ja: '湯西川温泉' }, mins: 10, mode: 'walk', query: '湯西川温泉 旅館' },
+      { name: { en: 'Kawaji Onsen', ko: '가와지 온천', zh: '川治溫泉', ja: '川治温泉' }, mins: 45, mode: 'bus', query: '川治温泉 旅館' },
+      { name: { en: 'Kinugawa Onsen', ko: '기누가와 온천', zh: '鬼怒川溫泉', ja: '鬼怒川温泉' }, mins: 70, mode: 'bus', query: '鬼怒川温泉 旅館' }
+    ],
+    foods: [
+      { name: { en: 'Heike cuisine', ko: '헤이케 요리', zh: '平家料理', ja: '平家料理' }, months: ALL_MONTHS, desc: { en: 'Mountain fare such as river fish, venison and mochi skewered and grilled around an irori hearth, as the hidden Heike warriors are said to have eaten.', ko: '민물고기, 사슴고기, 떡 등을 꼬치에 꽂아 이로리 화로에 굽는 산골 요리. 숨어 살던 헤이케 무사들의 식사로 전해집니다.', zh: '將河魚、鹿肉、年糕等串起，圍著地爐炭火燒烤的山野料理，相傳是隱居的平家武士所吃的飯菜。', ja: '川魚や鹿肉、餅などを串に刺して囲炉裏で焼く山里の料理。落人たちの食事に由来すると伝わります。' } },
+      { name: { en: 'Tochigi strawberries', ko: '도치기 딸기', zh: '栃木草莓', ja: '栃木のいちご' }, months: [12, 1, 2, 3, 4, 5], desc: { en: 'Winter is strawberry season in Tochigi, Japan\'s leading strawberry-growing prefecture.', ko: '일본 최대의 딸기 산지 도치기현에서는 겨울이 딸기 제철입니다.', zh: '栃木縣是日本草莓產量最多的縣，冬季正是草莓季節。', ja: 'いちご生産量日本一の栃木県では、冬がいちごの旬です。' } }
+    ],
+    foodArea: '湯西川温泉'
   }
 );

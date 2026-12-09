@@ -105,12 +105,96 @@ function header(showBack) {
     '<header class="bar">' +
     (showBack ? '<a class="back" href="#/">' + t('back') + '</a>'
       : '<a class="brand" href="#/"><span class="logo">' + esc(t('appName')) + '</span><span class="sub">' + esc(t('appSub')) + '</span></a>') +
+    headerAd() +
     '<nav>' +
     navLink('#/trips', '★', t('myTrips')) +
     navLink('#/food', '🍽', t('dietNav')) +
     '<button class="langbtn" type="button" data-action="lang" aria-label="' + t('langButton') + '">🌐 ' + esc(currentLang().short) + '</button>' +
     '</nav></header>'
   );
+}
+
+// ---------- デモ広告 ----------
+var AD_URL = 'https://kdt26aie40012-byte.github.io/kesiki-ryokou/';
+var AD_EVERY = 5; // 景色カード5枚ごとに広告を1枚はさむ
+
+// 広告の夕暮れの湖と山のイラスト（ViewFirst 広告.html と同じ絵）
+var AD_SCENE =
+  '<svg viewBox="0 0 1080 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+  '<defs><linearGradient id="ad-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1C28"/><stop offset="0.45" stop-color="#2B3F55"/><stop offset="0.78" stop-color="#C98B5E"/><stop offset="1" stop-color="#F2B872"/></linearGradient>' +
+  '<linearGradient id="ad-lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4C5E"/><stop offset="1" stop-color="#0F1C28"/></linearGradient></defs>' +
+  '<rect width="1080" height="560" fill="url(#ad-sky)"/>' +
+  '<circle cx="700" cy="470" r="70" fill="#FFE3B3" opacity="0.95"/><circle cx="700" cy="470" r="120" fill="#FFE3B3" opacity="0.15"/>' +
+  '<path d="M0 470 L120 400 L230 440 L360 330 L470 420 L560 380 L690 450 L820 360 L940 420 L1080 380 L1080 560 L0 560 Z" fill="#6F7F92" opacity="0.75"/>' +
+  '<path d="M0 520 L90 470 L200 500 L300 420 L380 380 L430 400 L520 470 L640 500 L760 450 L880 480 L1000 430 L1080 460 L1080 560 L0 560 Z" fill="#33475B"/>' +
+  '<path d="M380 380 L405 395 L392 402 L410 418 L370 400 L355 392 Z" fill="#F4EFE6" opacity="0.85"/>' +
+  '<rect y="560" width="1080" height="220" fill="url(#ad-lake)"/>' +
+  '<rect x="640" y="580" width="120" height="4" rx="2" fill="#FFE3B3" opacity="0.6"/><rect x="610" y="606" width="180" height="3" rx="1.5" fill="#FFE3B3" opacity="0.35"/>' +
+  '<rect x="660" y="632" width="80" height="3" rx="1.5" fill="#FFE3B3" opacity="0.25"/><rect x="590" y="660" width="220" height="2" rx="1" fill="#FFE3B3" opacity="0.15"/>' +
+  '</svg>';
+
+// ヘッダー（ロゴと「保存した旅程」の間）に置く横長の広告
+function headerAd() {
+  return (
+    '<a class="ad-bar" href="' + AD_URL + '" target="_blank" rel="noopener sponsored" aria-label="' + esc(t('adLabel') + ': ' + t('adHeadline')) + '">' +
+    '<span class="ad-thumb">' + AD_SCENE + '</span>' +
+    '<span class="ad-tag">' + t('adLabel') + '</span>' +
+    '<span class="ad-text">' + esc(t('adHeadline')) + '</span>' +
+    '<span class="ad-cta">' + esc(t('adCta')) + ' →</span>' +
+    '</a>'
+  );
+}
+
+// 景色カードと同じ大きさの広告カード
+function adCard() {
+  return (
+    '<a class="card ad-card" href="' + AD_URL + '" target="_blank" rel="noopener sponsored">' +
+    '<div class="art">' + AD_SCENE +
+    '<div class="badges"><span class="badge ad-badge">' + t('adLabel') + '</span></div>' +
+    '<span class="ad-brand">ViewFirst</span></div>' +
+    '<div class="card-body ad-body"><div class="ad-copy">' +
+    '<h3>' + esc(t('adHeadline')) + '</h3>' +
+    '<p class="ad-lead">' + esc(t('adLead')) + '</p>' +
+    '<span class="ad-cta">' + esc(t('adCta')) + ' →</span></div>' +
+    '<img class="ad-qr" src="assets/ad-qr.png" alt="' + esc(t('adQr')) + '" width="72" height="72" loading="lazy">' +
+    '</div></a>'
+  );
+}
+
+// おすすめした景色の公式サイト（観光協会・施設）の広告カード
+function siteAdCard(spot) {
+  var o = spot.official;
+  var host = o.url.replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '');
+  return (
+    '<a class="card ad-card site-ad" href="' + esc(o.url) + '" target="_blank" rel="noopener sponsored">' +
+    '<div class="art">' + spotImage(spot) +
+    '<div class="badges"><span class="badge ad-badge">' + t('adLabel') + '</span></div></div>' +
+    '<div class="card-body ad-body"><div class="ad-copy">' +
+    '<p class="ad-site">' + esc(L(o.name)) + '</p>' +
+    '<h3>' + esc(t('adSiteHeadline', { name: L(spot.name) })) + '</h3>' +
+    '<p class="ad-lead">' + esc(t('adSiteLead')) + '</p>' +
+    '<span class="ad-cta">' + esc(t('adSiteCta')) + ' ↗</span>' +
+    '<p class="ad-host">' + esc(host) + '</p></div>' +
+    '</div></a>'
+  );
+}
+
+// 景色の並びに AD_EVERY 枚ごとに広告をはさむ
+// 広告には直前の AD_EVERY 枚の景色の公式サイトを使い、同じサイトは一覧の中で繰り返さない
+// 公式サイトのある景色がなければ ViewFirst の広告にする
+function withAds(spots, render) {
+  var out = [];
+  var used = {};
+  spots.forEach(function (spot, i) {
+    out.push(render(spot, i));
+    if ((i + 1) % AD_EVERY !== 0) return;
+    var nth = (i + 1) / AD_EVERY;
+    var recent = spots.slice(i + 1 - AD_EVERY, i + 1).filter(function (s) { return s.official && !used[s.official.url]; });
+    var pick = recent.length ? recent[nth % recent.length] : null;
+    if (pick) used[pick.official.url] = true;
+    out.push(pick ? siteAdCard(pick) : adCard());
+  });
+  return out.join('');
 }
 
 function navLink(href, icon, label) {
@@ -250,7 +334,7 @@ function renderHome() {
       return '<button type="button" role="tab" aria-selected="' + on + '" class="tab' + (on ? ' active' : '') + '" data-action="category" data-value="' + id + '">' + esc(label(id)) + ' <span class="count">' + count + '</span></button>';
     }).join('') + '</div>' +
     (list.length
-      ? '<div class="grid">' + list.map(function (s) { return spotCard(s); }).join('') + '</div>'
+      ? '<div class="grid">' + withAds(list, function (s) { return spotCard(s); }) + '</div>'
       : '<p class="panel muted">' + t('noMatches') + '</p>') +
     footer() +
     '</main>';
@@ -385,7 +469,7 @@ function renderChat() {
   if (c.step >= steps.length) {
     var result = rankSpots();
     html += bot(t(result.fallback ? 'chatNoMatch' : 'chatResult'));
-    html += '<div class="grid">' + result.items.map(function (r) { return spotCard(r.spot, r.reasons); }).join('') + '</div>';
+    html += '<div class="grid">' + withAds(result.items.map(function (r) { return r.spot; }), function (s, i) { return spotCard(s, result.items[i].reasons); }) + '</div>';
     html += '<button type="button" class="ghost" data-action="restart">↺ ' + t('restart') + '</button>';
   }
   app.innerHTML = html + '</main>';

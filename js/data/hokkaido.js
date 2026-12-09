@@ -23,6 +23,7 @@ SPOTS.push(
     best: [5, 6, 7, 8, 9, 10],
     timing: { ref: 'fixed', at: 600 },
     dest: '白金青い池',
+    official: { url: 'https://www.biei-hokkaido.jp/ja/shirogane-blue-pond', name: { en: 'Biei Tourism Association', ko: '비에이초 관광협회', zh: '美瑛町觀光協會', ja: '美瑛町観光協会' } },
     name: { en: 'Shirogane Blue Pond', ko: '시로가네 푸른 연못', zh: '白金青池', ja: '白金青い池' },
     area: { en: 'Biei', ko: '비에이초', zh: '美瑛町', ja: '美瑛町' },
     summary: {
@@ -76,6 +77,7 @@ SPOTS.push(
     best: [7],
     timing: { ref: 'fixed', at: 510 },
     dest: 'ファーム富田',
+    official: { url: 'https://www.farm-tomita.co.jp/', name: { en: 'Farm Tomita', ko: '팜 도미타', zh: '富田農場', ja: 'ファーム富田' } },
     name: { en: 'Lavender Fields of Farm Tomita', ko: '팜 도미타의 라벤더 밭', zh: '富田農場的薰衣草田', ja: 'ファーム富田のラベンダー畑' },
     area: { en: 'Nakafurano', ko: '나카후라노초', zh: '中富良野町', ja: '中富良野町' },
     summary: {
@@ -138,6 +140,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'sunset', offset: 20 },
     dest: '小樽運河 浅草橋',
+    official: { url: 'https://otaru.gr.jp/shop/otarucanal', name: { en: 'Otaru Tourism Association', ko: '오타루 관광협회', zh: '小樽觀光協會', ja: '小樽観光協会' } },
     name: { en: 'Otaru Canal at Dusk', ko: '해 질 녘의 오타루 운하', zh: '黃昏的小樽運河', ja: '夕暮れの小樽運河' },
     area: { en: 'Otaru', ko: '오타루시', zh: '小樽市', ja: '小樽市' },
     summary: {
@@ -198,11 +201,12 @@ SPOTS.push(
     photo: {"file": "assets/photos/mashu.jpg", "title": "Hokkaido, Japan, Lake Mashū, 2008", "author": "Miya.m", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Hokkaido,_Japan,_Lake_Mash%C5%AB,_2008.jpg"},
     scene: 'sea',
     lat: 43.567, lng: 144.515,
-    kinds: ['nature'],
+    kinds: ['nature', 'clouds'],
     time: 'day',
     best: [5, 6, 7, 8, 9, 10],
     timing: { ref: 'fixed', at: 540 },
     dest: '摩周湖第一展望台',
+    official: { url: 'https://www.masyuko.or.jp/', name: { en: 'Lake Mashu Tourism Association', ko: '마슈호 관광협회', zh: '摩周湖觀光協會', ja: '摩周湖観光協会' } },
     name: { en: 'Lake Mashu', ko: '마슈호', zh: '摩周湖', ja: '摩周湖' },
     area: { en: 'Teshikaga', ko: '데시카가초', zh: '弟子屈町', ja: '弟子屈町' },
     summary: {
@@ -259,11 +263,12 @@ SPOTS.push(
     photo: {"file": "assets/photos/shiretoko-goko.jpg", "title": "140829 Ichiko of Shiretoko Goko Lakes Hokkaido Japan01s5", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:140829_Ichiko_of_Shiretoko_Goko_Lakes_Hokkaido_Japan01s5.jpg"},
     scene: 'grass',
     lat: 44.121, lng: 145.084,
-    kinds: ['nature'],
+    kinds: ['nature', 'clouds'],
     time: 'day',
     best: [6, 7, 8, 9, 10],
     timing: { ref: 'fixed', at: 540 },
     dest: '知床五湖フィールドハウス',
+    official: { url: 'https://www.goko.go.jp/', name: { en: 'Shiretoko Five Lakes (Ministry of the Environment)', ko: '시레토코 고코 (환경성)', zh: '知床五湖（環境省）', ja: '知床五湖（環境省）' } },
     name: { en: 'Shiretoko Five Lakes', ko: '시레토코 고코 (다섯 호수)', zh: '知床五湖', ja: '知床五湖' },
     area: { en: 'Shari', ko: '샤리초', zh: '斜里町', ja: '斜里町' },
     summary: {
@@ -324,6 +329,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'sunset', offset: 20 },
     dest: '函館山山頂展望台',
+    official: { url: 'https://334.co.jp/', name: { en: 'Mt. Hakodate Ropeway', ko: '하코다테산 로프웨이', zh: '函館山纜車', ja: '函館山ロープウェイ' } },
     name: { en: 'Hakodate Night View from Mt. Hakodate', ko: '하코다테산에서 본 하코다테 야경', zh: '函館山夜景', ja: '函館山からの夜景' },
     area: { en: 'Hakodate', ko: '하코다테시', zh: '函館市', ja: '函館市' },
     summary: {
@@ -378,6 +384,7 @@ SPOTS.push(
     best: [6, 7, 8, 9],
     timing: { ref: 'fixed', at: 540 },
     dest: '展望花畑 四季彩の丘',
+    official: { url: 'https://shikisainooka.jp/', name: { en: 'Shikisai-no-oka', ko: '시키사이노오카', zh: '四季彩之丘', ja: '展望花畑 四季彩の丘' } },
     name: { en: 'Shikisai-no-oka Flower Fields', ko: '시키사이노오카 꽃밭', zh: '四季彩之丘花田', ja: '四季彩の丘' },
     area: { en: 'Biei', ko: '비에이초', zh: '美瑛町', ja: '美瑛町' },
     summary: {
@@ -434,11 +441,12 @@ SPOTS.push(
     photo: {"file": "assets/photos/toya.jpg", "title": "Hokkaido-Toya Lake-xl", "author": "洞爺湖町", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Hokkaido-Toya_Lake-xl.jpg"},
     scene: 'sea',
     lat: 42.566, lng: 140.818,
-    kinds: ['nature', 'onsen', 'snow'],
+    kinds: ['nature', 'onsen'],
     time: 'day',
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 600 },
     dest: '洞爺湖温泉',
+    official: { url: 'https://www.laketoya.com/', name: { en: 'Toyako Onsen Tourism Association', ko: '도야코 온천 관광협회', zh: '洞爺湖溫泉觀光協會', ja: '洞爺湖温泉観光協会' } },
     name: { en: 'Lake Toya', ko: '도야호', zh: '洞爺湖', ja: '洞爺湖' },
     area: { en: 'Toyako', ko: '도야코초', zh: '洞爺湖町', ja: '洞爺湖町' },
     summary: {
@@ -500,6 +508,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 600 },
     dest: '登別地獄谷',
+    official: { url: 'https://noboribetsu-spa.jp/', name: { en: 'Noboribetsu International Tourism and Convention Association', ko: '노보리베쓰 국제관광컨벤션협회', zh: '登別國際觀光會議協會', ja: '登別国際観光コンベンション協会' } },
     name: { en: 'Noboribetsu Jigokudani (Hell Valley)', ko: '노보리베쓰 지옥계곡 (지고쿠다니)', zh: '登別地獄谷', ja: '登別地獄谷' },
     area: { en: 'Noboribetsu', ko: '노보리베쓰시', zh: '登別市', ja: '登別市' },
     summary: {
@@ -561,6 +570,7 @@ SPOTS.push(
     best: [5, 6, 7, 8, 9, 10],
     timing: { ref: 'sunrise', offset: 30 },
     dest: '雲海テラス トマム',
+    official: { url: 'https://www.snowtomamu.jp/summer/unkai/', name: { en: 'Hoshino Resorts Tomamu', ko: '호시노 리조트 토마무', zh: '星野度假村TOMAMU', ja: '星野リゾート トマム' } },
     name: { en: 'Unkai Terrace, Tomamu', ko: '도마무 운카이 테라스', zh: '星野TOMAMU雲海平台', ja: 'トマムの雲海テラス' },
     area: { en: 'Shimukappu', ko: '시무캇푸무라', zh: '占冠村', ja: '占冠村' },
     summary: {
@@ -599,5 +609,129 @@ SPOTS.push(
       { name: { en: 'Jingisukan (grilled lamb)', ko: '징기스칸 (양고기 구이)', zh: '成吉思汗烤羊肉', ja: 'ジンギスカン' }, months: ALL_MONTHS, desc: { en: 'Lamb and vegetables grilled on a domed pan — Hokkaido\'s classic barbecue.', ko: '볼록한 철판에 양고기와 채소를 구워 먹는 홋카이도의 대표 요리.', zh: '在中間隆起的鐵鍋上烤羊肉與蔬菜，是北海道的經典燒烤。', ja: '山型の鍋でラム肉と野菜を焼く、北海道の定番料理。' } }
     ],
     foodArea: 'トマム'
+  },
+  {
+    id: 'sapporo-snow-festival',
+    region: 'hokkaido',
+    pref: HOKKAIDO_PREF,
+    kids: {
+      level: 'ok',
+      note: {
+        en: 'The park gets very crowded in the evening and the paths are icy. Hold small children\'s hands, dress them warmly and take breaks indoors.',
+        ko: '저녁에는 공원이 매우 붐비고 길이 얼어 있습니다. 어린아이의 손을 잡고 따뜻하게 입힌 뒤, 중간중간 실내에서 쉬어 가세요.',
+        zh: '傍晚公園人潮擁擠，路面結冰。請牽好年幼孩子的手，穿得暖和，並不時到室內休息。',
+        ja: '夕方以降は会場がとても混み、足元も凍っています。小さな子どもとは手をつなぎ、しっかり防寒して、ときどき屋内で休みましょう。'
+      }
+    },
+    photo: {"file": "assets/photos/sapporo-snow-festival.jpg", "title": "SapporoFestival8", "author": "Materialscientist", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:SapporoFestival8.JPG"},
+    scene: 'night',
+    lat: 43.060, lng: 141.351,
+    kinds: ['snow', 'night'],
+    time: 'evening',
+    best: [2],
+    timing: { ref: 'sunset', offset: 30 },
+    dest: '大通公園',
+    official: { url: 'https://www.snowfes.com/sites/odori/', name: { en: 'Sapporo Snow Festival Executive Committee', ko: '삿포로 눈축제 실행위원회', zh: '札幌雪祭執行委員會', ja: 'さっぽろ雪まつり実行委員会' } },
+    name: { en: 'Sapporo Snow Festival (Odori Site)', ko: '삿포로 눈축제 (오도리 회장)', zh: '札幌雪祭（大通會場）', ja: 'さっぽろ雪まつり 大通会場' },
+    area: { en: 'Sapporo', ko: '삿포로시', zh: '札幌市', ja: '札幌市' },
+    summary: {
+      en: 'Giant snow sculptures and clear ice carvings line the long Odori Park in central Sapporo, with the lit-up TV Tower at the east end.',
+      ko: '삿포로 도심의 길게 뻗은 오도리 공원에 거대한 눈 조각과 투명한 얼음 조각이 늘어서고, 동쪽 끝에는 불을 밝힌 TV 타워가 서 있습니다.',
+      zh: '札幌市中心狹長的大通公園裡，巨大的雪雕與晶瑩的冰雕一字排開，東端是點燈的電視塔。',
+      ja: '札幌の街なかに細長く続く大通公園に、巨大な雪像や透きとおった氷像が並びます。東の端にはライトアップされたテレビ塔。'
+    },
+    bestText: {
+      en: 'Usually for about a week in early February. Come after dark, when the sculptures are lit up and some have projection-mapping shows.',
+      ko: '보통 2월 초순 약 일주일간. 조각에 조명이 들어오고 프로젝션 매핑 쇼도 열리는 해 진 뒤가 좋습니다.',
+      zh: '通常在2月上旬舉辦約一週。建議天黑後前往，雪雕點燈，部分還有光雕投影秀。',
+      ja: '例年2月上旬の約1週間。雪像がライトアップされ、プロジェクションマッピングも行われる日没後がおすすめ。'
+    },
+    viewpoint: { en: 'Sapporo TV Tower observation deck and the park paths', ko: '삿포로 TV 타워 전망대와 공원 산책로', zh: '札幌電視塔展望台與公園步道', ja: 'さっぽろテレビ塔の展望台と会場内の通路' },
+    warnings: [
+      {
+        en: 'Festival dates change every year. Check the official site, and book hotels in Sapporo early — they fill up fast for the festival week.',
+        ko: '축제 일정은 해마다 바뀝니다. 공식 사이트를 확인하고, 축제 기간에는 삿포로 숙소가 금방 차니 일찍 예약하세요.',
+        zh: '活動日期每年不同，請查看官方網站。雪祭期間札幌住宿很快就滿，請提早預訂。',
+        ja: '開催日程は毎年変わります。公式サイトを確認し、期間中は札幌の宿がすぐ埋まるので早めに予約しましょう。'
+      },
+      {
+        en: 'Evenings are often well below freezing and the ground is icy. Wear warm layers, gloves and shoes with good grip.',
+        ko: '저녁에는 영하로 크게 떨어지는 날이 많고 바닥이 얼어 있습니다. 옷을 여러 겹 입고 장갑과 미끄럼 방지 신발을 준비하세요.',
+        zh: '傍晚氣溫常遠低於零度，地面結冰。請多層保暖，戴手套並穿防滑鞋。',
+        ja: '夜は氷点下を大きく下回る日も多く、路面は凍結しています。重ね着と手袋、滑りにくい靴で出かけましょう。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Odori & Susukino', ko: '오도리·스스키노', zh: '大通・薄野', ja: '大通・すすきの' }, mins: 5, mode: 'walk', query: '大通 すすきの ホテル' },
+      { name: { en: 'Sapporo Station area', ko: '삿포로역 주변', zh: '札幌站周邊', ja: '札幌駅周辺' }, mins: 15, mode: 'walk', query: '札幌駅 ホテル' },
+      { name: { en: 'Jozankei Onsen', ko: '조잔케이 온천', zh: '定山溪溫泉', ja: '定山渓温泉' }, mins: 60, mode: 'bus', query: '定山渓温泉 宿泊' }
+    ],
+    foods: [
+      { name: { en: 'Sapporo miso ramen', ko: '삿포로 미소 라멘', zh: '札幌味噌拉麵', ja: '札幌味噌ラーメン' }, months: ALL_MONTHS, desc: { en: 'Rich miso broth with curly noodles — the warm-up of choice on a snowy night.', ko: '진한 된장 육수에 꼬불꼬불한 면. 눈 내리는 밤에 몸을 녹이기 좋습니다.', zh: '濃郁的味噌湯頭配上捲曲麵條，是下雪夜晚暖身的首選。', ja: '濃厚な味噌スープに縮れ麺。雪の夜に体が温まる一杯。' } },
+      { name: { en: 'Sapporo beer', ko: '삿포로 맥주', zh: '札幌啤酒', ja: 'サッポロビール' }, months: ALL_MONTHS, alcohol: true, desc: { en: 'Beer from the city that gave it its name, often paired with jingisukan grilled lamb.', ko: '이름의 유래가 된 도시에서 마시는 맥주. 징기스칸(양고기 구이)과 함께 즐기곤 합니다.', zh: '在啤酒名稱由來的城市暢飲，常搭配成吉思汗烤羊肉。', ja: '名前の由来の街で飲むビール。ジンギスカンと合わせるのが定番。' } }
+    ],
+    foodArea: '大通 すすきの'
+  },
+  {
+    id: 'shikotsu-hyoto',
+    region: 'hokkaido',
+    pref: HOKKAIDO_PREF,
+    kids: {
+      level: 'ok',
+      note: {
+        en: 'It is very cold by the lake after dark and the paths are slippery. Dress children warmly and hold their hands on the ice slides and stairs.',
+        ko: '해가 지면 호숫가는 매우 춥고 길이 미끄럽습니다. 아이에게 따뜻한 옷을 입히고, 얼음 미끄럼틀과 계단에서는 손을 잡아 주세요.',
+        zh: '入夜後湖畔非常寒冷，步道濕滑。請讓孩子穿得暖和，在冰滑梯與階梯處牽好手。',
+        ja: '日が暮れると湖畔はとても寒く、足元も滑ります。子どもはしっかり防寒し、氷のすべり台や階段では手をつなぎましょう。'
+      }
+    },
+    photo: {"file": "assets/photos/shikotsu-hyoto.jpg", "title": "千歳・支笏湖氷濤まつり2015（Lake Shikotsu Ice Festival 2015） - panoramio (3)", "author": "t-konno", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A2015%EF%BC%88Lake_Shikotsu_Ice_Festival_2015%EF%BC%89_-_panoramio_(3).jpg"},
+    scene: 'night',
+    lat: 42.775, lng: 141.404,
+    kinds: ['snow', 'night', 'nature'],
+    time: 'evening',
+    best: [1, 2],
+    timing: { ref: 'sunset', offset: 30 },
+    dest: '支笏湖温泉',
+    official: { url: 'https://hyoutou-special.asia/', name: { en: 'Chitose-Lake Shikotsu Ice Festival (official site)', ko: '지토세·시코쓰호 효토 축제 공식 사이트', zh: '千歲・支笏湖冰濤祭官方網站', ja: '千歳・支笏湖氷濤まつり 公式サイト' } },
+    name: { en: 'Lake Shikotsu Ice Festival', ko: '시코쓰호 효토 축제 (얼음 축제)', zh: '支笏湖冰濤祭', ja: '支笏湖氷濤まつり' },
+    area: { en: 'Chitose', ko: '지토세시', zh: '千歲市', ja: '千歳市' },
+    summary: {
+      en: 'Towers and caves of ice, made by spraying lake water onto frames all winter. The ice has a natural "Shikotsu blue" tint by day and glows in colour after dark.',
+      ko: '겨울 내내 호수 물을 뿌려 만든 얼음 탑과 동굴. 낮에는 자연스러운 \'시코쓰 블루\' 빛을 띠고, 해가 지면 형형색색으로 빛납니다.',
+      zh: '整個冬天把湖水噴灑在骨架上凍結而成的冰塔與冰洞。白天透出天然的「支笏湖藍」，入夜後則亮起繽紛燈光。',
+      ja: '湖の水をひと冬かけて吹きつけて作る氷の塔や洞窟。昼は天然の「支笏湖ブルー」に、夜は色とりどりの光に輝きます。'
+    },
+    bestText: {
+      en: 'Usually from late January to mid or late February. Arrive before sunset to see the blue ice, then stay for the evening light-up.',
+      ko: '보통 1월 하순부터 2월 중하순까지. 해 지기 전에 도착해 푸른 얼음을 보고, 저녁 라이트업까지 머무세요.',
+      zh: '通常從1月下旬到2月中下旬。建議日落前抵達欣賞藍色冰柱，再留下來看傍晚的點燈。',
+      ja: '例年1月下旬〜2月中・下旬。日没前に着いて青い氷を見てから、夕方のライトアップまで楽しむのがおすすめ。'
+    },
+    viewpoint: { en: 'Festival grounds by the lakeshore at Shikotsu Kohan', ko: '시코쓰코한 호숫가의 축제 회장', zh: '支笏湖畔的祭典會場', ja: '支笏湖畔の会場' },
+    warnings: [
+      {
+        en: 'Dates, hours and admission (higher on weekends) change every year, and a warm spell can close parts of the site. Check the official site before you go.',
+        ko: '일정·시간·입장료(주말은 더 비쌈)는 해마다 바뀌며, 날씨가 따뜻하면 일부 구역이 닫힐 수 있습니다. 출발 전 공식 사이트를 확인하세요.',
+        zh: '日期、時間與門票（週末較貴）每年不同，氣溫回暖時部分區域可能關閉。出發前請查看官方網站。',
+        ja: '日程・時間・入場料（週末は高め）は毎年変わり、暖かい日が続くと一部が閉鎖されることもあります。公式サイトを確認してください。'
+      },
+      {
+        en: 'Buses from JR Chitose Station take about 45 minutes and the last one back leaves early in the evening. Check the timetable, and expect temperatures well below freezing.',
+        ko: 'JR 지토세역에서 버스로 약 45분이며, 돌아오는 막차가 저녁 일찍 끊깁니다. 시간표를 확인하고 영하의 추위에 대비하세요.',
+        zh: '從JR千歲站搭巴士約45分鐘，回程末班車在傍晚就發車。請確認時刻表，並做好零度以下的防寒準備。',
+        ja: 'JR千歳駅からバスで約45分。帰りの最終便は夕方早めです。時刻表を確認し、氷点下の寒さに備えましょう。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Shikotsu Kohan (lakeside onsen)', ko: '시코쓰코한 (호숫가 온천)', zh: '支笏湖畔（湖畔溫泉）', ja: '支笏湖畔（支笏湖温泉）' }, mins: 5, mode: 'walk', query: '支笏湖温泉 宿泊' },
+      { name: { en: 'Chitose (near JR Chitose Sta.)', ko: '지토세 (JR 지토세역 주변)', zh: '千歲（JR千歲站周邊）', ja: '千歳（JR千歳駅周辺）' }, mins: 45, mode: 'bus', query: '千歳駅 ホテル' },
+      { name: { en: 'Sapporo', ko: '삿포로', zh: '札幌', ja: '札幌' }, mins: 80, mode: 'taxi', query: '札幌駅 ホテル' }
+    ],
+    foods: [
+      { name: { en: 'Himemasu (Lake Shikotsu kokanee)', ko: '히메마스 (시코쓰호 홍송어)', zh: '姬鱒（支笏湖紅鮭）', ja: '支笏湖のチップ（ヒメマス）' }, months: [6, 7, 8], desc: { en: 'Lake Shikotsu\'s prized landlocked salmon, eaten as sashimi or grilled in summer.', ko: '시코쓰호의 귀한 육봉형 연어. 여름에 회나 구이로 먹습니다.', zh: '支笏湖珍貴的陸封型鮭魚，夏季做成生魚片或鹽烤。', ja: '支笏湖名物の陸封型サケ「チップ」。夏に刺身や塩焼きで。' } },
+      { name: { en: 'Jingisukan (grilled lamb)', ko: '징기스칸 (양고기 구이)', zh: '成吉思汗烤羊肉', ja: 'ジンギスカン' }, months: ALL_MONTHS, desc: { en: 'Lamb and vegetables grilled on a domed pan — Hokkaido\'s classic barbecue.', ko: '볼록한 철판에 양고기와 채소를 구워 먹는 홋카이도의 대표 요리.', zh: '在中間隆起的鐵鍋上烤羊肉與蔬菜，是北海道的經典燒烤。', ja: '山型の鍋でラム肉と野菜を焼く、北海道の定番料理。' } }
+    ],
+    foodArea: '支笏湖 千歳'
   }
 );

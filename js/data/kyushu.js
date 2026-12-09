@@ -26,6 +26,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 540 },
     dest: '高千穂峡 真名井の滝',
+    official: { url: 'https://takachiho-kanko.info/sightseeing/18/', name: { en: 'Takachiho Tourism Association', ko: '다카치호초 관광협회', zh: '高千穗町觀光協會', ja: '高千穂町観光協会' } },
     name: { en: 'Takachiho Gorge and Manai Falls', ko: '다카치호 협곡과 마나이 폭포', zh: '高千穗峽與真名井瀑布', ja: '高千穂峡と真名井の滝' },
     area: { en: 'Takachiho', ko: '다카치호초', zh: '高千穗町', ja: '高千穂町' },
     summary: {
@@ -87,6 +88,7 @@ SPOTS.push(
     best: [9, 10, 11],
     timing: { ref: 'sunrise', offset: -30 },
     dest: '大観峰',
+    official: { url: 'https://www.asocity-kanko.jp/spot/daikanbou/', name: { en: 'Aso City Tourism Association', ko: '아소시 관광협회', zh: '阿蘇市觀光協會', ja: '阿蘇市観光協会' } },
     name: { en: 'Sea of Clouds at Daikanbo', ko: '다이칸보의 운해', zh: '大觀峰的雲海', ja: '大観峰の雲海' },
     area: { en: 'Aso', ko: '아소시', zh: '阿蘇市', ja: '阿蘇市' },
     summary: {
@@ -143,11 +145,12 @@ SPOTS.push(
     photo: {"file": "assets/photos/kinrinko.jpg", "title": "Lake Kinrin with Morning fog", "author": "Tzu-hsun, Hsu", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Lake_Kinrin_with_Morning_fog.jpg"},
     scene: 'onsen',
     lat: 33.266, lng: 131.370,
-    kinds: ['nature', 'onsen'],
+    kinds: ['clouds', 'onsen', 'nature'],
     time: 'dawn',
     best: [10, 11, 12, 1, 2],
     timing: { ref: 'sunrise', offset: -15 },
     dest: '金鱗湖',
+    official: { url: 'https://yufuin.gr.jp/spot/spot-1268/', name: { en: 'YUFUINFO (Yufu City official tourism guide)', ko: 'YUFUINFO (유후시 공식 관광 사이트)', zh: 'YUFUINFO（由布市官方觀光網站）', ja: 'YUFUINFO（由布市公式観光サイト）' } },
     name: { en: 'Morning Mist on Lake Kinrin', ko: '긴린코 호수의 아침 안개', zh: '金鱗湖的晨霧', ja: '金鱗湖の朝霧' },
     area: { en: 'Yufuin', ko: '유후인', zh: '由布院', ja: '由布市湯布院町' },
     summary: {
@@ -209,6 +212,7 @@ SPOTS.push(
     best: [4, 5, 6, 7, 8, 9, 10],
     timing: { ref: 'fixed', at: 660 },
     dest: '川平湾',
+    official: { url: 'https://yaeyama.or.jp/', name: { en: 'Ishigaki City Tourism Association', ko: '이시가키시 관광교류협회', zh: '石垣市觀光交流協會', ja: '石垣市観光交流協会' } },
     name: { en: 'Kabira Bay', ko: '가비라만', zh: '川平灣', ja: '川平湾' },
     area: { en: 'Ishigaki Island', ko: '이시가키섬', zh: '石垣島', ja: '石垣島' },
     summary: {
@@ -278,6 +282,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 600 },
     dest: '海地獄',
+    official: { url: 'https://www.beppu-jigoku.com/', name: { en: 'Beppu Jigoku Meguri official site (Beppu Jigoku Association)', ko: '벳푸 지옥 순례 공식 사이트 (벳푸 지옥 조합)', zh: '別府地獄巡禮官方網站（別府地獄組合）', ja: '別府地獄めぐり公式サイト（別府地獄組合）' } },
     name: { en: 'The "Hells" of Beppu', ko: '벳푸 지옥 순례', zh: '別府地獄巡禮', ja: '別府の地獄めぐり' },
     area: { en: 'Kannawa, Beppu', ko: '벳푸 간나와', zh: '別府鐵輪', ja: '別府市鉄輪' },
     summary: {
@@ -340,6 +345,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'sunset', offset: 30 },
     dest: '稲佐山山頂展望台',
+    official: { url: 'https://www.at-nagasaki.jp/spot/115', name: { en: 'Nagasaki City official tourism site "travel nagasaki"', ko: '나가사키시 공식 관광 사이트 ‘travel nagasaki’', zh: '長崎市官方觀光網站「travel nagasaki」', ja: '長崎市公式観光サイト「travel nagasaki」' } },
     name: { en: 'Nagasaki Night View from Mt. Inasa', ko: '이나사산에서 본 나가사키 야경', zh: '稻佐山的長崎夜景', ja: '稲佐山から見る長崎の夜景' },
     area: { en: 'Nagasaki City', ko: '나가사키시', zh: '長崎市', ja: '長崎市' },
     summary: {
@@ -401,6 +407,7 @@ SPOTS.push(
     best: [3, 4, 5, 6, 9, 10, 11],
     timing: { ref: 'fixed', at: 540 },
     dest: '白谷雲水峡',
+    official: { url: 'https://yakukan.jp/spot/6985.html', name: { en: 'Yakushima Tourism Association', ko: '야쿠시마 관광협회', zh: '屋久島觀光協會', ja: '屋久島観光協会' } },
     name: { en: 'Moss Forest of Shiratani Unsuikyo', ko: '시라타니운스이쿄의 이끼 숲', zh: '白谷雲水峽的青苔森林', ja: '白谷雲水峡の苔むす森' },
     area: { en: 'Yakushima', ko: '야쿠시마', zh: '屋久島', ja: '屋久島' },
     summary: {
@@ -457,11 +464,12 @@ SPOTS.push(
     photo: {"file": "assets/photos/sakurajima.jpg", "title": "View of Kagoshima and Sakurajima from Shiroyama", "author": "Christophe95", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:View_of_Kagoshima_and_Sakurajima_from_Shiroyama.jpg"},
     scene: 'town',
     lat: 31.597, lng: 130.552,
-    kinds: ['nature'],
+    kinds: ['clouds', 'nature'],
     time: 'day',
     best: [10, 11, 12, 1, 2, 3],
     timing: { ref: 'fixed', at: 600 },
     dest: '城山展望所',
+    official: { url: 'https://www.kagoshima-yokanavi.jp/spot/10002', name: { en: 'Kagoshima City official tourism site (Kagoshima Convention & Visitors Bureau)', ko: '가고시마시 공식 관광 사이트 (가고시마 컨벤션 뷰로)', zh: '鹿兒島市官方觀光網站（鹿兒島會議觀光局）', ja: 'かごしま市観光ナビ（鹿児島観光コンベンション協会）' } },
     name: { en: 'Sakurajima from Shiroyama', ko: '시로야마에서 본 사쿠라지마', zh: '從城山眺望櫻島', ja: '城山から望む桜島' },
     area: { en: 'Kagoshima City', ko: '가고시마시', zh: '鹿兒島市', ja: '鹿児島市' },
     summary: {
@@ -523,6 +531,7 @@ SPOTS.push(
     best: [2, 3],
     timing: { ref: 'fixed', at: 540 },
     dest: '太宰府天満宮',
+    official: { url: 'https://www.dazaifutenmangu.or.jp/', name: { en: 'Dazaifu Tenmangu', ko: '다자이후 덴만구', zh: '太宰府天滿宮', ja: '太宰府天満宮' } },
     name: { en: 'Plum Blossoms at Dazaifu Tenmangu', ko: '다자이후 덴만구의 매화', zh: '太宰府天滿宮的梅花', ja: '太宰府天満宮の梅' },
     area: { en: 'Dazaifu', ko: '다자이후시', zh: '太宰府市', ja: '太宰府市' },
     summary: {
@@ -585,6 +594,7 @@ SPOTS.push(
     best: [4, 5, 6, 7, 8, 9, 10],
     timing: { ref: 'fixed', at: 660 },
     dest: '古宇利大橋',
+    official: { url: 'https://www.nakijinson.jp/', name: { en: 'Nakijin Village Tourism Association', ko: '나키진손 관광협회', zh: '今歸仁村觀光協會', ja: '今帰仁村観光協会' } },
     name: { en: 'Kouri Bridge and Kouri Island', ko: '고우리 대교와 고우리섬', zh: '古宇利大橋與古宇利島', ja: '古宇利大橋と古宇利島' },
     area: { en: 'Nakijin (northern Okinawa)', ko: '나키진손 (오키나와 북부)', zh: '今歸仁村（沖繩北部）', ja: '今帰仁村（沖縄本島北部）' },
     summary: {
@@ -625,5 +635,129 @@ SPOTS.push(
       { name: { en: 'Awamori', ko: '아와모리', zh: '泡盛', ja: '泡盛' }, months: ALL_MONTHS, alcohol: true, desc: { en: 'Okinawa\'s traditional distilled rice spirit.', ko: '쌀로 빚은 오키나와 전통 증류주.', zh: '以米釀製的沖繩傳統蒸餾酒。', ja: '米からつくる沖縄の伝統的な蒸留酒。' } }
     ],
     foodArea: '古宇利島'
+  },
+  {
+    id: 'sarakurayama',
+    region: 'kyushu',
+    pref: KYUSHU_FUKUOKA,
+    kids: {
+      level: 'ok',
+      note: {
+        en: 'The summit is dark and windy at night and colder than the city. Bring a jacket for children and hold hands on the deck stairs.',
+        ko: '밤의 정상은 어둡고 바람이 강하며 시내보다 춥습니다. 아이에게 겉옷을 챙기고 전망대 계단에서는 손을 잡아 주세요.',
+        zh: '夜晚的山頂又暗風又大，也比市區冷。請幫孩子準備外套，在展望台階梯上牽好手。',
+        ja: '夜の山頂は暗く風が強く、街より冷えます。子どもには上着を用意し、展望台の階段では手をつなぎましょう。'
+      }
+    },
+    photo: {"file": "assets/photos/sarakurayama.jpg", "title": "Night Views from Mount Sarakura 20170527-7", "author": "Suicasmo", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Night_Views_from_Mount_Sarakura_20170527-7.jpg"},
+    scene: 'night',
+    lat: 33.847, lng: 130.797,
+    kinds: ['night'],
+    time: 'evening',
+    best: ALL_MONTHS,
+    timing: { ref: 'sunset', offset: 30 },
+    dest: '皿倉山展望台',
+    official: { url: 'https://www.sarakurayama-cablecar.co.jp/', name: { en: 'Sarakurayama Cable Car (Sarakura Tozan Railway)', ko: '사라쿠라야마 케이블카 (사라쿠라 등산철도)', zh: '皿倉山纜車（皿倉登山鐵道）', ja: '皿倉山ケーブルカー（皿倉登山鉄道）' } },
+    name: { en: 'Kitakyushu Night View from Mt. Sarakura', ko: '사라쿠라야마에서 본 기타큐슈 야경', zh: '皿倉山的北九州夜景', ja: '皿倉山から見る北九州の夜景' },
+    area: { en: 'Yahatahigashi, Kitakyushu', ko: '기타큐슈시 야하타히가시구', zh: '北九州市八幡東區', ja: '北九州市八幡東区' },
+    summary: {
+      en: 'From the 622 m summit, the lights of Kitakyushu\'s factories, harbors and Dokai Bay spread out below. Ride a cable car and then a slope car to the top. Counted among the "new three major night views of Japan".',
+      ko: '해발 622m 정상에서 기타큐슈의 공장과 항구, 도카이만의 불빛이 발아래 펼쳐집니다. 케이블카와 슬로프카를 갈아타고 올라갑니다. \'신 일본 3대 야경\' 중 하나로 꼽힙니다.',
+      zh: '從海拔622公尺的山頂，俯瞰北九州的工廠、港口與洞海灣燈火。搭乘纜車再轉斜坡車即可登頂。名列「新日本三大夜景」。',
+      ja: '標高622mの山頂から、北九州の工場や港、洞海湾の灯りが眼下に広がります。ケーブルカーとスロープカーを乗り継いで山頂へ。「新日本三大夜景」のひとつ。'
+    },
+    bestText: {
+      en: 'All year. Arrive before sunset to see the sky fade and the city light up; the air is clearest in winter.',
+      ko: '연중. 해 지기 전에 도착하면 하늘이 물들고 도시에 불이 켜지는 모습을 볼 수 있습니다. 겨울에 공기가 가장 맑습니다.',
+      zh: '全年皆可。日落前抵達，就能看到天色漸暗、城市亮起燈火。冬季空氣最清澈。',
+      ja: '通年。日没前に着けば、空の色の移り変わりと街に灯りがともる様子を見られます。空気が澄むのは冬。'
+    },
+    viewpoint: { en: 'Summit observation deck', ko: '정상 전망대', zh: '山頂展望台', ja: '山頂展望台' },
+    warnings: [
+      {
+        en: 'The cable car and slope car usually do not run on Tuesdays (except public holidays) and also stop on some maintenance days. The last trip up is usually earlier in Nov–Mar than in Apr–Oct — check the official timetable.',
+        ko: '케이블카와 슬로프카는 보통 화요일(공휴일 제외)에 운휴하며, 점검으로 쉬는 날도 있습니다. 상행 마지막 편은 보통 4~10월보다 11~3월이 이르니 공식 시간표를 확인하세요.',
+        zh: '纜車與斜坡車通常週二（國定假日除外）停駛，也會因檢修停駛。上山末班車在11～3月通常比4～10月早，請確認官方時刻表。',
+        ja: 'ケーブルカーとスロープカーは通常火曜日（祝日を除く）が運休で、点検による運休日もあります。上りの最終便は4〜10月より11〜3月のほうが早いので、公式の時刻表を確認してください。'
+      },
+      {
+        en: 'Clouds or fog can hide the view completely. The operator runs a live camera on its website — check it before you go up.',
+        ko: '구름이나 안개로 경치가 전혀 보이지 않을 때도 있습니다. 운영사 웹사이트의 라이브 카메라로 미리 확인하세요.',
+        zh: '雲霧有時會完全遮住景色。營運公司官網有即時影像，上山前請先確認。',
+        ja: '雲や霧で何も見えないこともあります。運営会社のサイトにライブカメラがあるので、上る前に確認しましょう。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Yahata Station area', ko: '야하타역 주변', zh: '八幡站周邊', ja: '八幡駅周辺' }, mins: 25, mode: 'cable', query: '八幡駅 ホテル' },
+      { name: { en: 'Kokura', ko: '고쿠라', zh: '小倉', ja: '小倉' }, mins: 45, mode: 'train', query: '小倉駅 ホテル' },
+      { name: { en: 'Hakata Station area', ko: '하카타역 주변', zh: '博多站周邊', ja: '博多駅周辺' }, mins: 75, mode: 'train', query: '博多駅 ホテル' }
+    ],
+    foods: [
+      { name: { en: 'Yaki curry', ko: '야키 카레', zh: '焗烤咖哩', ja: '焼きカレー' }, months: ALL_MONTHS, desc: { en: 'Curry rice topped with cheese and egg and baked in the oven — a Kitakyushu favorite born in Mojiko.', ko: '카레라이스에 치즈와 달걀을 얹어 오븐에 구운 요리. 모지코에서 생겨난 기타큐슈의 명물입니다.', zh: '咖哩飯鋪上起司與雞蛋後送進烤箱焗烤，是發源於門司港的北九州名物。', ja: 'カレーライスにチーズや卵をのせてオーブンで焼いた、門司港生まれの北九州名物。' } },
+      { name: { en: 'Nukadaki', ko: '누카다키', zh: '米糠燉魚', ja: 'ぬかだき' }, months: ALL_MONTHS, desc: { en: 'Sardines or mackerel simmered with nukamiso (fermented rice bran) — a home-style dish of Kokura.', ko: '정어리나 고등어를 쌀겨 된장(누카미소)과 함께 조린 고쿠라의 가정 요리.', zh: '以米糠醬燉煮沙丁魚或鯖魚，是小倉的家常菜。', ja: 'イワシやサバをぬか床（ぬかみそ）で炊いた、小倉の家庭の味。' } }
+    ],
+    foodArea: '北九州 小倉'
+  },
+  {
+    id: 'kurokawa-onsen',
+    region: 'kyushu',
+    pref: KYUSHU_KUMAMOTO,
+    kids: {
+      level: 'ok',
+      note: {
+        en: 'Some baths are very hot and the stone paths are slippery. A cheaper children\'s pass is sold; check each inn\'s rules for small children.',
+        ko: '일부 탕은 매우 뜨겁고 돌길은 미끄럽습니다. 어린이용 입탕 데가타가 더 저렴하게 판매되며, 어린아이 입욕 규칙은 각 료칸에 확인하세요.',
+        zh: '部分浴池水溫很高，石板路也很滑。另有價格較便宜的兒童入湯手形，幼童能否入浴請向各旅館確認。',
+        ja: '熱いお湯や滑りやすい石の道があります。こども用の入湯手形もあります。小さな子どもの入浴ルールは各旅館に確認しましょう。'
+      }
+    },
+    photo: {"file": "assets/photos/kurokawa-onsen.jpg", "title": "Street in Kurokawa Onsen", "author": "Tzu-hsun, Hsu", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Street_in_Kurokawa_Onsen.jpg"},
+    scene: 'onsen',
+    lat: 33.078, lng: 131.140,
+    kinds: ['onsen', 'nature'],
+    time: 'day',
+    best: ALL_MONTHS,
+    timing: { ref: 'fixed', at: 600 },
+    dest: '黒川温泉',
+    official: { url: 'https://www.kurokawaonsen.or.jp/', name: { en: 'Kurokawa Onsen Ryokan Association', ko: '구로카와 온천 관광여관협동조합', zh: '黑川溫泉觀光旅館協同組合', ja: '黒川温泉観光旅館協同組合' } },
+    name: { en: 'Kurokawa Onsen', ko: '구로카와 온천', zh: '黑川溫泉', ja: '黒川温泉' },
+    area: { en: 'Minamioguni (Aso area)', ko: '미나미오구니마치 (아소 지역)', zh: '南小國町（阿蘇地區）', ja: '南小国町（阿蘇地域）' },
+    summary: {
+      en: 'About 30 inns line a small river in a wooded valley. Buy a wooden "nyuto tegata" pass and hop between the outdoor baths of different inns.',
+      ko: '숲에 둘러싸인 계곡의 작은 강을 따라 약 30곳의 료칸이 늘어서 있습니다. 나무로 된 \'입탕 데가타\'를 사서 여러 료칸의 노천탕을 돌아봅니다.',
+      zh: '約30間旅館沿著森林山谷中的小河而建。買一塊木製的「入湯手形」，就能到不同旅館巡遊露天浴池。',
+      ja: '森に囲まれた谷の小さな川沿いに、約30軒の旅館が並びます。木の「入湯手形」を買って、旅館の露天風呂をめぐりましょう。'
+    },
+    bestText: {
+      en: 'All year. Fresh green in May–Jun and autumn leaves in November. In winter the riverside is usually lit with bamboo lanterns in the evenings.',
+      ko: '연중. 5~6월에는 신록, 11월에는 단풍. 겨울 저녁에는 보통 강가에 대나무 등불이 밝혀집니다.',
+      zh: '全年皆可。5～6月新綠、11月紅葉。冬季傍晚河岸通常會點亮竹燈籠。',
+      ja: '通年。5〜6月は新緑、11月は紅葉。冬の夜は例年、川沿いに竹の灯りがともります。'
+    },
+    viewpoint: { en: 'Riverside streets and the inns\' outdoor baths', ko: '강가 거리와 료칸 노천탕', zh: '河畔街道與各旅館露天浴池', ja: '川沿いの温泉街・旅館の露天風呂' },
+    warnings: [
+      {
+        en: 'The pass (usually 1,500 yen for 3 baths, valid 6 months) is for day visits. Bathing hours differ by inn and some baths close on certain days — check the official day-bath status before you go.',
+        ko: '입탕 데가타(보통 1,500엔에 3곳, 6개월 유효)는 당일 입욕용입니다. 입욕 시간은 료칸마다 다르고 쉬는 날이 있는 탕도 있으니, 방문 전에 공식 당일 입욕 정보를 확인하세요.',
+        zh: '入湯手形（通常1,500日圓可泡3處，效期6個月）用於純泡湯。入浴時間各旅館不同，部分浴池也有公休日，出發前請確認官方的純泡湯資訊。',
+        ja: '入湯手形（通常1,500円で3か所、有効期限6か月）は日帰り入浴用です。入浴時間は旅館ごとに異なり、休みの日がある露天風呂もあるので、出かける前に公式の日帰り入浴状況を確認してください。'
+      },
+      {
+        en: 'Kurokawa is deep in the mountains and buses are few — mainly highway buses from Fukuoka or Kumamoto and the Kyushu Odan bus. Book seats in advance, or rent a car.',
+        ko: '구로카와는 깊은 산속에 있어 버스가 적습니다. 주로 후쿠오카나 구마모토에서 오는 고속버스와 규슈 횡단 버스를 이용하니 좌석을 미리 예약하거나 렌터카를 이용하세요.',
+        zh: '黑川位於深山之中，巴士班次很少，主要是從福岡或熊本出發的高速巴士及九州橫斷巴士。請事先訂位或租車前往。',
+        ja: '黒川は山深く、バスの本数は少ないです。主に福岡や熊本からの高速バスや九州横断バスを利用するので、座席は事前に予約するか、レンタカーで訪れましょう。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Kurokawa Onsen (ryokan)', ko: '구로카와 온천 (료칸)', zh: '黑川溫泉（旅館）', ja: '黒川温泉（旅館）' }, mins: 5, mode: 'walk', query: '黒川温泉 旅館' },
+      { name: { en: 'Uchinomaki Onsen', ko: '우치노마키 온천', zh: '內牧溫泉', ja: '内牧温泉' }, mins: 40, mode: 'taxi', query: '内牧温泉 旅館' },
+      { name: { en: 'Yufuin', ko: '유후인', zh: '由布院', ja: '由布院' }, mins: 100, mode: 'bus', query: '由布院温泉 旅館' }
+    ],
+    foods: [
+      { name: { en: 'Aso akaushi beef', ko: '아소 아카우시', zh: '阿蘇赤牛', ja: '阿蘇のあか牛' }, months: ALL_MONTHS, desc: { en: 'Lean, tender beef from brown cattle grazed on Aso\'s grasslands, often served at Kurokawa\'s inns.', ko: '아소 초원에서 방목한 갈색 소의 담백하고 부드러운 고기. 구로카와의 료칸에서도 자주 나옵니다.', zh: '在阿蘇草原放牧的褐毛牛，肉質精瘦軟嫩，黑川的旅館也常端上桌。', ja: '阿蘇の草原で放牧される褐毛の牛。赤身がやわらかく、黒川の宿でもよく出されます。' } },
+      { name: { en: 'Basashi', ko: '바사시', zh: '馬肉生魚片', ja: '馬刺し' }, months: ALL_MONTHS, desc: { en: 'Kumamoto\'s famous raw horse meat, eaten with sweet soy sauce, ginger and garlic.', ko: '단 간장과 생강, 마늘을 곁들여 먹는 구마모토 명물 말고기 회.', zh: '熊本名產生馬肉片，搭配甜醬油、薑和大蒜食用。', ja: '甘口の醤油にしょうがやにんにくを添えて食べる、熊本名物の馬肉の刺身。' } }
+    ],
+    foodArea: '黒川温泉'
   }
 );

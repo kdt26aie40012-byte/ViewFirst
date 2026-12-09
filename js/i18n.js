@@ -21,6 +21,35 @@ var STRINGS = {
     ja: '言語を選択してください'
   },
   langButton: { en: 'Language', ko: '언어', zh: '語言', ja: '言語' },
+  // デモ広告
+  adLabel: { en: 'Ad', ko: '광고', zh: '廣告', ja: '広告' },
+  adHeadline: {
+    en: 'Start your trip from the view you want to see.',
+    ko: '보고 싶은 풍경에서 여행을 시작하세요.',
+    zh: '從想看的風景，開始你的旅程。',
+    ja: '見たい景色から、旅をはじめよう。'
+  },
+  adLead: {
+    en: 'Pick a view, and we plan your stay, food and timing backwards from it.',
+    ko: '풍경만 고르면 숙소·식사·시간 배분까지 거꾸로 계획합니다.',
+    zh: '只要選風景，住宿、餐食與時間分配都幫你倒推規劃。',
+    ja: '景色を選ぶだけで、泊まる場所・食事・時間配分まで逆算してプランニング。'
+  },
+  adCta: { en: 'Pick a view', ko: '풍경 고르기', zh: '選選看風景', ja: '景色を選んでみる' },
+  adSiteHeadline: {
+    en: 'Plan your visit to {name}',
+    ko: '{name} 여행 정보',
+    zh: '{name}的旅遊資訊',
+    ja: '{name}の旅の情報'
+  },
+  adSiteLead: {
+    en: 'Latest seasons, events and access on the official site.',
+    ko: '최신 볼거리·행사·교통 정보는 공식 사이트에서.',
+    zh: '最新花期、活動與交通資訊，請見官方網站。',
+    ja: '見頃・イベント・アクセスの最新情報は公式サイトで。'
+  },
+  adSiteCta: { en: 'Visit official site', ko: '공식 사이트 보기', zh: '前往官方網站', ja: '公式サイトを見る' },
+  adQr: { en: 'QR code to the site', ko: '사이트 QR 코드', zh: '網站 QR 碼', ja: 'サイトへのQRコード' },
   tagline: {
     en: 'Pick the view you want to see. We work back from it to plan your stay, food and timing.',
     ko: '보고 싶은 풍경을 고르세요. 숙소·음식·시간은 풍경에서 거꾸로 계산해 드립니다.',

@@ -24,6 +24,7 @@ SPOTS.push(
     best: [12, 1, 2],
     timing: { ref: 'sunset', offset: 30 },
     dest: '銀山温泉',
+    official: { url: 'https://www.ginzanonsen.jp/', name: { en: 'Ginzan Onsen Official Site', ko: '긴잔 온천 공식 사이트', zh: '銀山溫泉官方網站', ja: '銀山温泉公式サイト' } },
     name: { en: 'Ginzan Onsen on a Snowy Evening', ko: '눈 내리는 저녁의 긴잔 온천', zh: '雪夜的銀山溫泉', ja: '雪の夜の銀山温泉' },
     area: { en: 'Obanazawa', ko: '오바나자와시', zh: '尾花澤市', ja: '尾花沢市' },
     summary: {
@@ -86,6 +87,7 @@ SPOTS.push(
     best: [5, 6, 10],
     timing: { ref: 'fixed', at: 540 },
     dest: '奥入瀬渓流 石ヶ戸',
+    official: { url: 'https://towadako.or.jp/towadako-oirase/', name: { en: 'Towadako National Park Association', ko: '도와다호 국립공원협회', zh: '十和田湖國立公園協會', ja: '十和田湖国立公園協会' } },
     name: { en: 'Oirase Gorge', ko: '오이라세 계류', zh: '奧入瀨溪流', ja: '奥入瀬渓流' },
     area: { en: 'Towada', ko: '도와다시', zh: '十和田市', ja: '十和田市' },
     summary: {
@@ -142,11 +144,12 @@ SPOTS.push(
     photo: {"file": "assets/photos/zao-juhyo.jpg", "title": "Snow Monsters, Zao Onsen Ski Resort", "author": "ZAO Ropeway", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Snow_Monsters,_Zao_Onsen_Ski_Resort.jpg"},
     scene: 'clouds',
     lat: 38.150, lng: 140.425,
-    kinds: ['snow', 'nature'],
+    kinds: ['snow', 'clouds', 'nature'],
     time: 'day',
     best: [1, 2],
     timing: { ref: 'fixed', at: 600 },
     dest: '蔵王ロープウェイ 地蔵山頂駅',
+    official: { url: 'https://zaoropeway.co.jp/winter/index.php', name: { en: 'Zao Ropeway', ko: '자오 로프웨이', zh: '藏王纜車', ja: '蔵王ロープウェイ' } },
     name: { en: 'Zao Snow Monsters', ko: '자오의 스노 몬스터', zh: '藏王樹冰', ja: '蔵王の樹氷' },
     area: { en: 'Zao Onsen', ko: '자오 온천', zh: '藏王溫泉', ja: '蔵王温泉' },
     summary: {
@@ -212,11 +215,12 @@ SPOTS.push(
     photo: {"file": "assets/photos/matsushima.jpg", "title": "Miyagi-Landscape of cherry blossoms and Matsushima Bay-xl", "author": "Makoto_Lab", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Miyagi-Landscape_of_cherry_blossoms_and_Matsushima_Bay-xl.jpg"},
     scene: 'sea',
     lat: 38.366, lng: 141.055,
-    kinds: ['sea', 'flowers', 'nature'],
+    kinds: ['sea', 'nature'],
     time: 'day',
     best: [4, 5, 10, 11],
     timing: { ref: 'fixed', at: 600 },
     dest: '西行戻しの松公園',
+    official: { url: 'https://www.matsushima-kanko.com/', name: { en: 'Matsushima Tourism Association', ko: '마쓰시마 관광협회', zh: '松島觀光協會', ja: '松島観光協会' } },
     name: { en: 'Matsushima Bay', ko: '마쓰시마만', zh: '松島灣', ja: '松島湾' },
     area: { en: 'Matsushima', ko: '마쓰시마정', zh: '松島町', ja: '松島町' },
     summary: {
@@ -278,6 +282,7 @@ SPOTS.push(
     best: [4, 5],
     timing: { ref: 'fixed', at: 480 },
     dest: '角館武家屋敷通り',
+    official: { url: 'https://tazawako-kakunodate.com/spots/5996/', name: { en: 'Tazawako-Kakunodate Tourism Association', ko: '다자와코·가쿠노다테 관광협회', zh: '田澤湖・角館觀光協會', ja: '田沢湖・角館観光協会' } },
     name: { en: 'Kakunodate Weeping Cherries', ko: '가쿠노다테의 수양벚나무', zh: '角館的垂枝櫻', ja: '角館のしだれ桜' },
     area: { en: 'Kakunodate, Semboku', ko: '센보쿠시 가쿠노다테', zh: '仙北市角館', ja: '仙北市角館' },
     summary: {
@@ -340,6 +345,7 @@ SPOTS.push(
     best: [4, 5],
     timing: { ref: 'sunset', offset: 30 },
     dest: '弘前公園',
+    official: { url: 'https://www.hirosakipark.jp/sakura/', name: { en: 'Hirosaki Park Official Site (Hirosaki City)', ko: '히로사키 공원 공식 사이트 (히로사키시)', zh: '弘前公園官方網站（弘前市）', ja: '弘前公園総合情報（弘前市）' } },
     name: { en: 'Hirosaki Castle Cherry Blossoms', ko: '히로사키성의 벚꽃', zh: '弘前城櫻花', ja: '弘前城の桜' },
     area: { en: 'Hirosaki', ko: '히로사키시', zh: '弘前市', ja: '弘前市' },
     summary: {
@@ -402,6 +408,7 @@ SPOTS.push(
     best: [5, 6, 10, 11],
     timing: { ref: 'fixed', at: 540 },
     dest: '宝珠山立石寺',
+    official: { url: 'https://rissyakuji.jp/', name: { en: 'Hojusan Risshakuji Temple', ko: '호주산 릿샤쿠지', zh: '寶珠山立石寺', ja: '宝珠山 立石寺' } },
     name: { en: 'Yamadera Mountain Temple', ko: '야마데라 산사', zh: '山寺（立石寺）', ja: '山寺（立石寺）' },
     area: { en: 'Yamadera, Yamagata city', ko: '야마가타시 야마데라', zh: '山形市山寺', ja: '山形市山寺' },
     summary: {
@@ -464,6 +471,7 @@ SPOTS.push(
     best: [5, 6, 7, 8, 9, 10],
     timing: { ref: 'fixed', at: 600 },
     dest: '五色沼入口',
+    official: { url: 'https://www.urabandai-inf.com/', name: { en: 'Urabandai Tourism Association', ko: '우라반다이 관광협회', zh: '裏磐梯觀光協會', ja: '裏磐梯観光協会' } },
     name: { en: 'Goshikinuma Ponds', ko: '고시키누마', zh: '五色沼', ja: '五色沼' },
     area: { en: 'Urabandai, Kitashiobara', ko: '기타시오바라촌 우라반다이', zh: '北鹽原村裏磐梯', ja: '北塩原村裏磐梯' },
     summary: {
@@ -526,6 +534,7 @@ SPOTS.push(
     best: [5, 6, 10, 11],
     timing: { ref: 'fixed', at: 540 },
     dest: '中尊寺 金色堂',
+    official: { url: 'https://www.chusonji.or.jp/', name: { en: 'Chusonji Temple', ko: '주손지', zh: '關山中尊寺', ja: '関山 中尊寺' } },
     name: { en: 'Chusonji and the Golden Hall', ko: '주손지와 곤지키도', zh: '中尊寺與金色堂', ja: '中尊寺と金色堂' },
     area: { en: 'Hiraizumi', ko: '히라이즈미정', zh: '平泉町', ja: '平泉町' },
     summary: {
@@ -586,6 +595,7 @@ SPOTS.push(
     best: [10, 12, 1, 2],
     timing: { ref: 'fixed', at: 600 },
     dest: '乳頭温泉郷',
+    official: { url: 'https://tazawako-kakunodate.com/spots/6225/', name: { en: 'Tazawako-Kakunodate Tourism Association', ko: '다자와코·가쿠노다테 관광협회', zh: '田澤湖・角館觀光協會', ja: '田沢湖・角館観光協会' } },
     name: { en: 'Nyuto Onsen', ko: '뉴토 온천', zh: '乳頭溫泉鄉', ja: '乳頭温泉郷' },
     area: { en: 'Tazawako, Semboku', ko: '센보쿠시 다자와코', zh: '仙北市田澤湖', ja: '仙北市田沢湖' },
     summary: {
@@ -626,5 +636,129 @@ SPOTS.push(
       { name: { en: 'Akita sake', ko: '아키타 사케', zh: '秋田清酒', ja: '秋田の地酒' }, months: ALL_MONTHS, alcohol: true, desc: { en: 'A warm cup of local sake after the bath.', ko: '온천욕 후에 마시는 따뜻한 지역 사케 한 잔.', zh: '泡完溫泉後來一杯溫熱的在地清酒。', ja: '湯上がりに、ぬる燗の地酒を一杯。' } }
     ],
     foodArea: '乳頭温泉 田沢湖'
+  },
+  {
+    id: 'ouchi-juku-snow',
+    region: 'tohoku',
+    pref: TOHOKU_FUKUSHIMA,
+    kids: {
+      level: 'caution',
+      note: {
+        en: 'The packed-snow street is slippery, and the steps up to the lookout are steep and icy. Hold small children\'s hands.',
+        ko: '눈이 다져진 길은 미끄럽고, 전망대로 오르는 계단은 가파르고 얼어 있습니다. 어린아이의 손을 잡아 주세요.',
+        zh: '積雪壓實的街道很滑，通往觀景台的階梯又陡又結冰。請牽好年幼孩子的手。',
+        ja: '踏み固められた雪道は滑りやすく、見晴台への石段は急で凍っています。小さな子どもとは手をつなぎましょう。'
+      }
+    },
+    photo: {"file": "assets/photos/ouchi-juku-snow.jpg", "title": "雪の大内宿01", "author": "くろふね", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E3%81%AE%E5%A4%A7%E5%86%85%E5%AE%BF01.jpg"},
+    scene: 'town',
+    lat: 37.334, lng: 139.861,
+    kinds: ['snow', 'history'],
+    time: 'day',
+    best: [1, 2],
+    timing: { ref: 'fixed', at: 600 },
+    dest: '大内宿',
+    official: { url: 'https://ouchi-juku.com/', name: { en: 'Ouchi-juku Tourism Association', ko: '오우치주쿠 관광협회', zh: '大內宿觀光協會', ja: '大内宿観光協会' } },
+    name: { en: 'Ouchi-juku in Snow', ko: '눈 덮인 오우치주쿠', zh: '雪中的大內宿', ja: '雪の大内宿' },
+    area: { en: 'Shimogo', ko: '시모고정', zh: '下鄉町', ja: '下郷町' },
+    summary: {
+      en: 'Around 30 thatched-roof houses line the wide street of an Edo-period post town on the old road between Aizu and Nikko. In winter the roofs sit under a thick blanket of snow.',
+      ko: '아이즈와 닛코를 잇던 옛길의 에도 시대 역참 마을로, 넓은 길을 따라 초가지붕 집 30여 채가 늘어서 있습니다. 겨울에는 지붕마다 두꺼운 눈이 쌓입니다.',
+      zh: '這是連接會津與日光的古道上、江戶時代的驛站聚落，寬闊的街道兩旁排列著三十多棟茅草屋頂民家。冬天屋頂覆蓋著厚厚的白雪。',
+      ja: '会津と日光を結ぶ旧街道の江戸時代の宿場町。広い通りの両側に茅葺き屋根の家が30軒ほど並び、冬は屋根が厚い雪に覆われます。'
+    },
+    bestText: {
+      en: 'Jan–Feb for deep snow. The Ouchi-juku Snow Festival, usually on the second weekend of February, lines the street with snow lanterns and ends with fireworks.',
+      ko: '눈이 깊이 쌓이는 1~2월. 보통 2월 둘째 주말에 열리는 오우치주쿠 눈 축제에서는 길을 따라 눈 등롱이 늘어서고 불꽃놀이로 마무리됩니다.',
+      zh: '積雪深厚的1～2月。通常在2月第二個週末舉行的大內宿雪祭，街道兩旁會擺滿雪燈籠，最後還有煙火。',
+      ja: '雪深い1〜2月。例年2月第2週末に開かれる「大内宿雪まつり」では、通りに雪灯籠が並び、花火も上がります。'
+    },
+    viewpoint: { en: 'Lookout above the Koyasu Kannon hall at the top of the street', ko: '거리 끝 고야스 관음당 위의 전망대', zh: '街道盡頭子安觀音堂上方的觀景台', ja: '通りの奥、子安観音堂そばの見晴台' },
+    warnings: [
+      {
+        en: 'Festival dates are set each year. Check the official information before you go, and expect heavy crowds and full car parks on festival days.',
+        ko: '축제 일정은 해마다 정해집니다. 출발 전 공식 정보를 확인하고, 축제 당일에는 인파와 주차장 혼잡을 각오하세요.',
+        zh: '祭典日期每年公布，出發前請查看官方資訊。祭典當天人潮眾多，停車場也很擁擠。',
+        ja: 'まつりの日程は年ごとに決まります。公式情報を確認し、当日は大変な混雑と駐車場の満車を覚悟しておきましょう。'
+      },
+      {
+        en: 'Buses are limited in winter. Take a taxi from Yunokami-Onsen Station (Aizu Railway), and wear waterproof boots with good grip.',
+        ko: '겨울에는 버스가 적습니다. 유노카미온센역(아이즈 철도)에서 택시를 이용하고, 미끄럼 방지가 되는 방수 부츠를 신으세요.',
+        zh: '冬季巴士班次有限。建議從湯野上溫泉站（會津鐵道）搭計程車前往，並穿防水防滑的靴子。',
+        ja: '冬はバスが限られます。会津鉄道の湯野上温泉駅からタクシーを利用し、防水で滑りにくい靴を履きましょう。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Ouchi-juku (minshuku)', ko: '오우치주쿠 (민박)', zh: '大內宿（民宿）', ja: '大内宿（民宿）' }, mins: 5, mode: 'walk', query: '大内宿 民宿' },
+      { name: { en: 'Yunokami Onsen', ko: '유노카미 온천', zh: '湯野上溫泉', ja: '湯野上温泉' }, mins: 15, mode: 'taxi', query: '湯野上温泉 旅館' },
+      { name: { en: 'Aizu-Wakamatsu', ko: '아이즈와카마쓰', zh: '會津若松', ja: '会津若松' }, mins: 70, mode: 'train', query: '会津若松駅 ホテル' }
+    ],
+    foods: [
+      { name: { en: 'Negi soba', ko: '네기 소바', zh: '大蔥蕎麥麵', ja: 'ねぎそば' }, months: ALL_MONTHS, desc: { en: 'Cold soba eaten with a whole stalk of leek instead of chopsticks, nibbling the leek as you go.', ko: '젓가락 대신 대파 한 줄기로 떠먹는 차가운 소바. 먹으면서 파도 한 입씩 베어 먹습니다.', zh: '不用筷子，而是用一整根大蔥撈起來吃的冷蕎麥麵，邊吃邊咬一口蔥。', ja: '箸の代わりに長ねぎ1本ですくって食べる大内宿名物のそば。ねぎは薬味としてかじりながら。' } },
+      { name: { en: 'Grilled iwana char', ko: '이와나 소금구이', zh: '鹽烤岩魚', ja: '岩魚の塩焼き' }, months: ALL_MONTHS, desc: { en: 'Mountain-stream char skewered and salt-grilled over a sunken hearth.', ko: '계곡에서 나는 곤들매기를 꼬치에 꽂아 이로리 불에 소금구이한 것.', zh: '把溪流中的岩魚串起來，在地爐邊用鹽烤熟。', ja: '渓流魚の岩魚を串に刺し、囲炉裏の火で焼いた素朴な味。' } }
+    ],
+    foodArea: '大内宿'
+  },
+  {
+    id: 'yokote-kamakura',
+    region: 'tohoku',
+    pref: TOHOKU_AKITA,
+    kids: {
+      level: 'ok',
+      note: {
+        en: 'Children are welcomed into the snow huts, but evenings are very cold and paths are icy. Dress them warmly.',
+        ko: '아이들도 눈집 안에서 환영받지만, 저녁은 매우 춥고 길이 얼어 있습니다. 따뜻하게 입혀 주세요.',
+        zh: '孩子也會被熱情邀請進雪屋，但晚上非常寒冷，道路也會結冰。請讓孩子穿得暖和一點。',
+        ja: '子どももかまくらに招き入れてもらえますが、夜はとても寒く道も凍ります。暖かい服装で出かけましょう。'
+      }
+    },
+    photo: {"file": "assets/photos/yokote-kamakura.jpg", "title": "Kamakura at Yokote Castle 202402", "author": "Rarisan", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Kamakura_at_Yokote_Castle_202402.jpg"},
+    scene: 'night',
+    lat: 39.308, lng: 140.567,
+    kinds: ['snow', 'night', 'history'],
+    time: 'evening',
+    best: [2],
+    timing: { ref: 'sunset', offset: 30 },
+    dest: '横手公園',
+    official: { url: 'https://www.yokotekamakura.com/event/3-5/', name: { en: 'Yokote City Tourism Association', ko: '요코테시 관광협회', zh: '橫手市觀光協會', ja: '横手市観光協会' } },
+    name: { en: 'Yokote Kamakura Snow Huts', ko: '요코테의 가마쿠라', zh: '橫手的雪屋祭', ja: '横手のかまくら' },
+    area: { en: 'Yokote', ko: '요코테시', zh: '橫手市', ja: '横手市' },
+    summary: {
+      en: 'A winter festival with a 450-year history: snow huts with small altars to the water god glow with candlelight, and children inside invite passers-by in for amazake and rice cakes.',
+      ko: '450년 역사를 지닌 겨울 축제. 물의 신을 모신 작은 제단이 있는 눈집에 촛불이 켜지고, 안에 있는 아이들이 지나가는 사람을 불러 아마자케와 떡을 대접합니다.',
+      zh: '擁有450年歷史的冬季祭典。供奉水神小祭壇的雪屋點起燭光，屋裡的孩子會招呼路人進來喝甜酒、吃年糕。',
+      ja: '約450年の歴史をもつ小正月行事。水神様を祀ったかまくらに灯がともり、中の子どもたちが「はいってたんせ」と甘酒やお餅でもてなしてくれます。'
+    },
+    bestText: {
+      en: 'Usually 15–16 February. Come after dark, when the huts and the thousands of mini snow lanterns on the riverbank are lit.',
+      ko: '보통 2월 15~16일입니다. 눈집과 강변의 수많은 미니 가마쿠라에 불이 켜지는 해 진 뒤에 가세요.',
+      zh: '通常在2月15～16日。建議天黑後前往，雪屋和河岸上成千上萬的迷你雪屋都會點起燈火。',
+      ja: '例年2月15・16日。かまくらと河川敷の無数のミニかまくらに灯がともる日暮れ後がおすすめです。'
+    },
+    viewpoint: { en: 'Kamakura below Yokote Castle and the mini kamakura at Janosaki riverbed', ko: '요코테성 아래의 가마쿠라와 자노사키 강변의 미니 가마쿠라', zh: '橫手城下的雪屋與蛇之崎河岸的迷你雪屋', ja: '横手城下のかまくらと蛇の崎川原のミニかまくら' },
+    warnings: [
+      {
+        en: 'The festival runs on set dates only, and the venues and evening hours can change. Check the official information before you book.',
+        ko: '축제는 정해진 날에만 열리며, 행사장과 저녁 시간은 바뀔 수 있습니다. 예약 전에 공식 정보를 확인하세요.',
+        zh: '祭典只在固定日期舉行，會場與晚間時段也可能變動。訂房前請先查看官方資訊。',
+        ja: '開催は決まった日だけで、会場や点灯時間が変わることもあります。予約の前に公式情報を確認してください。'
+      },
+      {
+        en: 'Evenings are well below freezing and the streets are icy. Wear warm layers and boots with good grip, and use the festival shuttle buses.',
+        ko: '저녁 기온은 영하로 크게 떨어지고 길이 얼어 있습니다. 옷을 겹쳐 입고 미끄럼 방지 부츠를 신고, 축제 셔틀버스를 이용하세요.',
+        zh: '晚上氣溫遠低於零度，街道結冰。請多層保暖並穿防滑靴，並利用祭典接駁巴士。',
+        ja: '夜は氷点下まで冷え込み、道は凍結します。重ね着と滑りにくい靴で出かけ、会場間はシャトルバスを利用しましょう。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Yokote Station area', ko: '요코테역 주변', zh: '橫手站周邊', ja: '横手駅周辺' }, mins: 10, mode: 'bus', query: '横手駅 ホテル' },
+      { name: { en: 'Omagari', ko: '오마가리', zh: '大曲', ja: '大曲' }, mins: 20, mode: 'train', query: '大曲駅 ホテル' },
+      { name: { en: 'Akita city', ko: '아키타 시내', zh: '秋田市區', ja: '秋田市街' }, mins: 80, mode: 'train', query: '秋田駅 ホテル' }
+    ],
+    foods: [
+      { name: { en: 'Yokote yakisoba', ko: '요코테 야키소바', zh: '橫手炒麵', ja: '横手やきそば' }, months: ALL_MONTHS, desc: { en: 'Thick, soft noodles fried with minced pork and cabbage, topped with a sunny-side-up egg and pickles.', ko: '굵고 부드러운 면을 다진 돼지고기, 양배추와 볶고 반숙 달걀프라이와 절임을 얹은 야키소바.', zh: '粗而軟的麵條和豬絞肉、高麗菜一起炒，上面放半熟荷包蛋和醬菜。', ja: '太めの茹で麺をひき肉やキャベツと炒め、半熟の目玉焼きと福神漬けをのせたご当地やきそば。' } },
+      { name: { en: 'Iburigakko', ko: '이부리갓코', zh: '煙燻醃蘿蔔', ja: 'いぶりがっこ' }, months: ALL_MONTHS, desc: { en: 'Smoked pickled daikon, a speciality of the snowy Yokote area.', ko: '훈제한 무 절임으로, 눈이 많은 요코테 일대의 명물입니다.', zh: '煙燻過的醃白蘿蔔，是多雪的橫手一帶的特產。', ja: '燻した大根の漬物。雪深い横手地域の名物です。' } }
+    ],
+    foodArea: '横手'
   }
 );

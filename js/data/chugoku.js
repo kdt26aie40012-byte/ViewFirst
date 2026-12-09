@@ -26,6 +26,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'sunset', offset: -30 },
     dest: '厳島神社 大鳥居',
+    official: { url: 'https://www.itsukushimajinja.jp/', name: { en: 'Itsukushima Shrine', ko: '이쓰쿠시마 신사', zh: '嚴島神社', ja: '嚴島神社' } },
     name: { en: 'The Floating Torii of Itsukushima', ko: '바다 위에 선 이쓰쿠시마 신사의 도리이', zh: '嚴島神社的海上大鳥居', ja: '海に浮かぶ厳島神社の大鳥居' },
     area: { en: 'Hatsukaichi · Miyajima', ko: '하쓰카이치 · 미야지마', zh: '廿日市・宮島', ja: '廿日市市・宮島' },
     summary: {
@@ -88,6 +89,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'sunset', offset: -40 },
     dest: '鳥取砂丘',
+    official: { url: 'https://www.pref.tottori.lg.jp/item/1147432.htm', name: { en: 'Tottori Prefecture Sand Dunes Office', ko: '돗토리현 사구사무소', zh: '鳥取縣砂丘事務所', ja: '鳥取県 砂丘事務所' } },
     name: { en: 'Tottori Sand Dunes at Sunset', ko: '석양의 돗토리 사구', zh: '夕陽下的鳥取砂丘', ja: '夕暮れの鳥取砂丘' },
     area: { en: 'Tottori', ko: '돗토리시', zh: '鳥取市', ja: '鳥取市' },
     summary: {
@@ -149,6 +151,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 600 },
     dest: '元乃隅神社',
+    official: { url: 'https://yamaguchi-tourism.jp/spot/detail_17060.html', name: { en: 'Oidemase Yamaguchi (Yamaguchi Tourism Federation)', ko: '오이데마세 야마구치 (야마구치현 관광연맹)', zh: '歡迎來山口（山口縣觀光聯盟）', ja: 'おいでませ山口へ（山口県観光連盟）' } },
     name: { en: 'Red Torii of Motonosumi Shrine', ko: '모토노스미 신사의 붉은 도리이', zh: '元乃隅神社的紅色鳥居', ja: '元乃隅神社の赤い鳥居' },
     area: { en: 'Nagato', ko: '나가토시', zh: '長門市', ja: '長門市' },
     summary: {
@@ -221,6 +224,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 540 },
     dest: '倉敷美観地区',
+    official: { url: 'https://www.kurashiki-tabi.jp/', name: { en: 'Kurashiki Tourism Web (Kurashiki Convention & Visitors Bureau)', ko: '구라시키 관광 WEB (구라시키 관광컨벤션뷰로)', zh: '倉敷觀光WEB（倉敷觀光會議局）', ja: '倉敷観光WEB（倉敷観光コンベンションビューロー）' } },
     name: { en: 'Kurashiki Canal Quarter', ko: '구라시키 미관지구의 운하', zh: '倉敷美觀地區的運河', ja: '倉敷美観地区の運河' },
     area: { en: 'Kurashiki', ko: '구라시키시', zh: '倉敷市', ja: '倉敷市' },
     summary: {
@@ -269,6 +273,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 540 },
     dest: '岡山後楽園',
+    official: { url: 'https://okayama-korakuen.jp/', name: { en: 'Okayama Korakuen Garden', ko: '오카야마 고라쿠엔', zh: '岡山後樂園', ja: '岡山後楽園' } },
     name: { en: 'Korakuen Garden and the Black Castle', ko: '고라쿠엔 정원과 검은 오카야마성', zh: '後樂園與烏黑的岡山城', ja: '後楽園と烏城（岡山城）' },
     area: { en: 'Okayama', ko: '오카야마시', zh: '岡山市', ja: '岡山市' },
     summary: {
@@ -316,6 +321,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 540 },
     dest: '出雲大社',
+    official: { url: 'https://izumooyashiro.or.jp/', name: { en: 'Izumo Oyashiro (Izumo Taisha)', ko: '이즈모 대사', zh: '出雲大社', ja: '出雲大社' } },
     name: { en: 'Izumo Taisha Grand Shrine', ko: '이즈모 대사', zh: '出雲大社', ja: '出雲大社' },
     area: { en: 'Izumo', ko: '이즈모시', zh: '出雲市', ja: '出雲市' },
     summary: {
@@ -378,6 +384,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 600 },
     dest: '足立美術館',
+    official: { url: 'https://www.adachi-museum.or.jp/', name: { en: 'Adachi Museum of Art', ko: '아다치 미술관', zh: '足立美術館', ja: '足立美術館' } },
     name: { en: 'The Garden of the Adachi Museum of Art', ko: '아다치 미술관의 정원', zh: '足立美術館的庭園', ja: '足立美術館の日本庭園' },
     area: { en: 'Yasugi', ko: '야스기시', zh: '安來市', ja: '安来市' },
     summary: {
@@ -434,6 +441,7 @@ SPOTS.push(
     best: [4, 5, 6, 10, 11],
     timing: { ref: 'fixed', at: 600 },
     dest: '秋吉台展望台',
+    official: { url: 'https://karusuto.com/', name: { en: 'Mine City Tourism Association', ko: '미네시 관광협회', zh: '美祢市觀光協會', ja: '美祢市観光協会' } },
     name: { en: 'Akiyoshidai Karst Plateau', ko: '아키요시다이 카르스트 고원', zh: '秋吉台喀斯特台地', ja: '秋吉台のカルスト台地' },
     area: { en: 'Mine · Shuho', ko: '미네시 · 슈호', zh: '美祢市・秋芳', ja: '美祢市・秋芳町' },
     summary: {
@@ -495,6 +503,7 @@ SPOTS.push(
     best: ALL_MONTHS,
     timing: { ref: 'fixed', at: 540 },
     dest: '錦帯橋',
+    official: { url: 'https://kintaikyo.iwakuni-city.net/', name: { en: 'Iwakuni City — Kintaikyo Bridge official site', ko: '이와쿠니시 긴타이교 공식 사이트', zh: '岩國市 錦帶橋官方網站', ja: '岩国市 錦帯橋公式サイト' } },
     name: { en: 'Kintaikyo, the Five-Arch Bridge', ko: '다섯 개의 아치, 긴타이교', zh: '五連拱的錦帶橋', ja: '五連アーチの錦帯橋' },
     area: { en: 'Iwakuni', ko: '이와쿠니시', zh: '岩國市', ja: '岩国市' },
     summary: {
@@ -556,6 +565,7 @@ SPOTS.push(
     best: [10, 11, 12],
     timing: { ref: 'sunrise', offset: -30 },
     dest: '備中松山城展望台',
+    official: { url: 'https://takahasikanko.or.jp/modules/spot/index.php?content_id=1', name: { en: 'Takahashi City Tourism Association', ko: '다카하시시 관광협회', zh: '高梁市觀光協會', ja: '高梁市観光協会' } },
     name: { en: 'Bitchu Matsuyama Castle above a Sea of Clouds', ko: '구름바다 위의 빗추마쓰야마성', zh: '雲海上的備中松山城', ja: '雲海に浮かぶ備中松山城' },
     area: { en: 'Takahashi', ko: '다카하시시', zh: '高梁市', ja: '高梁市' },
     summary: {
@@ -596,5 +606,129 @@ SPOTS.push(
       CHUGOKU_BARAZUSHI
     ],
     foodArea: '備中高梁駅'
+  },
+  {
+    id: 'sera-kogen-flowers',
+    region: 'chugoku',
+    pref: CHUGOKU_HIROSHIMA,
+    kids: {
+      level: 'ok',
+      note: {
+        en: 'Wide, flat paths that are easy with a stroller, but there is little shade in summer. Bring hats and water, and keep children from stepping into the flower beds.',
+        ko: '넓고 평탄한 길이라 유모차도 다니기 쉽지만, 여름에는 그늘이 거의 없습니다. 모자와 물을 챙기고 아이들이 꽃밭 안으로 들어가지 않도록 해 주세요.',
+        zh: '園內步道寬敞平坦，推嬰兒車也很方便，但夏天幾乎沒有遮蔭。請帶帽子和水，並留意孩子不要踩進花田。',
+        ja: '道は広く平らでベビーカーでも歩きやすいですが、夏は日陰が少なめです。帽子と水を用意し、子どもが花畑に入らないよう気をつけましょう。'
+      }
+    },
+    photo: {"file": "assets/photos/sera-kogen-flowers.jpg", "title": "世羅高原農場のチューリップ", "author": "世羅人", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:世羅高原農場のチューリップ.jpg"},
+    scene: 'grass',
+    lat: 34.656, lng: 133.025,
+    kinds: ['flowers'],
+    time: 'day',
+    best: [4, 5, 8, 9, 10],
+    timing: { ref: 'fixed', at: 570 },
+    dest: '世羅高原農場',
+    official: { url: 'https://sera.ne.jp/sk/', name: { en: 'Sera Kogen Farm', ko: '세라 고원 농장', zh: '世羅高原農場', ja: '世羅高原農場' } },
+    name: { en: 'Flower Fields of the Sera Plateau', ko: '세라 고원의 꽃밭', zh: '世羅高原的花田', ja: '世羅高原の花畑' },
+    area: { en: 'Sera', ko: '세라정', zh: '世羅町', ja: '世羅町' },
+    summary: {
+      en: 'On a gentle upland in the middle of Hiroshima, whole hillsides turn into stripes of colour: tulips in spring, sunflowers in summer and dahlias in autumn.',
+      ko: '히로시마 한가운데의 완만한 고원에서 언덕 전체가 색색의 줄무늬로 물듭니다. 봄에는 튤립, 여름에는 해바라기, 가을에는 다알리아가 피어납니다.',
+      zh: '在廣島中部平緩的高原上，整片山坡化為一道道彩色條紋：春天是鬱金香，夏天是向日葵，秋天則是大理花。',
+      ja: '広島のまん中のなだらかな高原で、丘一面が色の縞模様に。春はチューリップ、夏はひまわり、秋はダリアが咲き誇ります。'
+    },
+    bestText: {
+      en: 'Tulips usually peak from mid-April to early May, sunflowers in August, and dahlias from mid-September to early November. Mornings are calmer and the light is softer.',
+      ko: '튤립은 보통 4월 중순~5월 초, 해바라기는 8월, 다알리아는 9월 중순~11월 초가 절정입니다. 아침이 한산하고 빛도 부드럽습니다.',
+      zh: '鬱金香通常在四月中旬至五月初最盛，向日葵在八月，大理花則在九月中旬至十一月初。早上人較少，光線也較柔和。',
+      ja: 'チューリップは例年4月中旬〜5月上旬、ひまわりは8月、ダリアは9月中旬〜11月上旬が見頃。朝のほうが空いていて光もやわらかです。'
+    },
+    viewpoint: { en: 'Windmill lookout tower in the middle of the fields', ko: '꽃밭 한가운데의 풍차 전망대', zh: '花田中央的風車展望台', ja: '花畑の中の風車展望台' },
+    warnings: [
+      {
+        en: 'The farm only opens during its flower festivals and is closed between seasons. Check official info for this year\'s dates, hours and fees, which change with how the flowers are doing.',
+        ko: '농장은 꽃 축제 기간에만 문을 열고, 시즌 사이에는 휴원합니다. 올해의 개원 기간·시간·입장료는 개화 상황에 따라 달라지므로 공식 정보를 확인하세요.',
+        zh: '農場只在花祭期間開放，季節之間會休園。今年的開園日期、時間與門票會依花況調整，請確認官方資訊。',
+        ja: '農場は花まつりの期間だけ開園し、季節の合間は休園します。開園期間・時間・入園料は花の状況で変わるので、公式情報を確認してください。'
+      },
+      {
+        en: 'There is no regular train or bus to the farm, apart from a seasonal weekend tour bus from Hiroshima. Plan on a rental car or a taxi from the nearest station.',
+        ko: '히로시마에서 출발하는 시즌 주말 투어 버스 외에는 농장까지 가는 정기 열차나 버스가 없습니다. 렌터카나 가까운 역에서 택시를 이용하세요.',
+        zh: '除了從廣島出發的季節性週末直達巴士外，沒有前往農場的定期電車或公車。請租車，或從最近的車站搭計程車。',
+        ja: '広島発の季節限定の週末直行バスを除き、農場へ向かう定期の鉄道・バスはありません。レンタカーか、最寄り駅からタクシーを利用しましょう。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Sera town (Kozan area)', ko: '세라 시내 (고잔 주변)', zh: '世羅町中心（甲山周邊）', ja: '世羅町（甲山周辺）' }, mins: 15, mode: 'taxi', query: '世羅町 宿' },
+      { name: { en: 'Onomichi', ko: '오노미치', zh: '尾道', ja: '尾道' }, mins: 45, mode: 'taxi', query: '尾道駅 ホテル' },
+      { name: { en: 'Mihara Station area', ko: '미하라역 주변', zh: '三原站周邊', ja: '三原駅周辺' }, mins: 50, mode: 'taxi', query: '三原駅 ホテル' }
+    ],
+    foods: [
+      { name: { en: 'Sera pears', ko: '세라 배', zh: '世羅梨', ja: '世羅梨' }, months: [8, 9, 10], desc: { en: 'Sweet, juicy pears from the cool plateau orchards — Sera is one of Hiroshima\'s main pear towns.', ko: '서늘한 고원 과수원에서 자란 달고 즙 많은 배. 세라는 히로시마의 대표적인 배 산지입니다.', zh: '在涼爽高原果園裡長成、甘甜多汁的梨子。世羅是廣島主要的梨產地之一。', ja: '涼しい高原の果樹園で育つ甘くみずみずしい梨。世羅は広島有数の梨の産地。' } },
+      { name: { en: 'Sera wine', ko: '세라 와인', zh: '世羅葡萄酒', ja: '世羅ワイン' }, months: ALL_MONTHS, alcohol: true, desc: { en: 'Wine made from grapes grown on the plateau, at the local Sera Winery.', ko: '고원에서 기른 포도로 지역 세라 와이너리에서 빚은 와인.', zh: '以高原栽種的葡萄，在當地世羅酒莊釀造的葡萄酒。', ja: '高原で育てたぶどうを地元のせらワイナリーで醸したワイン。' } }
+    ],
+    foodArea: '世羅町'
+  },
+  {
+    id: 'hinoyama-kanmon-night',
+    region: 'chugoku',
+    pref: CHUGOKU_YAMAGUCHI,
+    kids: {
+      level: 'ok',
+      note: {
+        en: 'The summit has railings and a playground, but it is dark and often windy after sunset. Bring warm layers and keep small children close.',
+        ko: '정상에는 난간과 놀이터가 있지만, 해가 지면 어둡고 바람이 강한 날이 많습니다. 따뜻한 옷을 챙기고 어린아이를 곁에 두세요.',
+        zh: '山頂有欄杆和遊樂設施，但日落後天色昏暗、常常風大。請帶保暖衣物，並讓年幼孩子待在身邊。',
+        ja: '山頂には柵や遊具がありますが、日没後は暗く風も強いことが多いです。上着を用意し、小さな子どもはそばにいさせましょう。'
+      }
+    },
+    photo: {"file": "assets/photos/hinoyama-kanmon-night.jpg", "title": "Kanmon-yakei2", "author": "Takasunrise0921", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Kanmon-yakei2.jpg"},
+    scene: 'night',
+    lat: 33.973, lng: 130.959,
+    kinds: ['night', 'sea'],
+    time: 'evening',
+    best: ALL_MONTHS,
+    timing: { ref: 'sunset', offset: 30 },
+    dest: '火の山公園',
+    official: { url: 'https://yamaguchi-tourism.jp/spot/detail_15277.html', name: { en: 'Oidemase Yamaguchi (Yamaguchi Tourism Federation)', ko: '오이데마세 야마구치 (야마구치현 관광연맹)', zh: '歡迎來山口（山口縣觀光聯盟）', ja: 'おいでませ山口へ（山口県観光連盟）' } },
+    name: { en: 'Kanmon Strait by Night from Mt. Hinoyama', ko: '히노야마에서 본 간몬 해협의 야경', zh: '從火之山眺望關門海峽夜景', ja: '火の山公園から望む関門海峡の夜景' },
+    area: { en: 'Shimonoseki', ko: '시모노세키시', zh: '下關市', ja: '下関市' },
+    summary: {
+      en: 'From the top of a 268 m hill, the lit-up Kanmon Bridge arcs across the narrow strait between Honshu and Kyushu, with the lights of Moji and Kitakyushu on the far shore and ships gliding through below.',
+      ko: '해발 268m 언덕 위에서 혼슈와 규슈 사이의 좁은 해협을 가로지르는 간몬교의 불빛이 보이고, 건너편에는 모지와 기타큐슈의 야경, 아래로는 배들이 미끄러지듯 지나갑니다.',
+      zh: '從海拔268公尺的山頂望去，點燈的關門大橋橫跨本州與九州之間的狹窄海峽，對岸是門司與北九州的燈火，船隻在腳下緩緩穿行。',
+      ja: '標高268mの山頂から、本州と九州を隔てる狭い海峡にかかる関門橋の灯りと、対岸の門司・北九州の街明かり、行き交う船の光を一望できます。'
+    },
+    bestText: {
+      en: 'All year. Arrive before sunset to watch the strait turn from dusk blue to city lights; clear winter nights are the sharpest.',
+      ko: '연중. 해 지기 전에 도착하면 해협이 푸른 황혼에서 도시의 불빛으로 바뀌는 모습을 볼 수 있습니다. 맑은 겨울밤이 가장 선명합니다.',
+      zh: '全年皆可。建議日落前抵達，看海峽從藍色黃昏轉為萬家燈火；晴朗的冬夜最為清晰。',
+      ja: '通年。日没前に着けば、海峡が青い夕暮れから街明かりへ移り変わる様子が見られます。空気の澄んだ冬の夜が特にくっきり。'
+    },
+    viewpoint: { en: 'Hinoyama Ring observation deck at the summit', ko: '정상의 전망대 \'히노야마 링\'', zh: '山頂的「Hinoyama Ring」展望台', ja: '山頂の展望台「ヒノヤマリング」' },
+    warnings: [
+      {
+        en: 'The old ropeway is being replaced, so the summit is reached by car or taxi on the toll-free Hinoyama Parkway, which is usually closed late at night (around 23:30). Check official info for current hours and construction.',
+        ko: '기존 로프웨이는 교체 공사 중이어서 정상까지는 무료 도로인 히노야마 파크웨이를 이용해 차나 택시로 올라갑니다. 이 도로는 보통 밤늦게(23:30경) 통행이 막히니, 최신 운영 시간과 공사 정보는 공식 정보를 확인하세요.',
+        zh: '舊纜車正在汰換中，前往山頂需開車或搭計程車走免費的火之山公園道路，該道路通常於深夜（約23:30）封閉。最新通行時間與施工資訊請確認官方資訊。',
+        ja: '旧ロープウェイは架け替え中のため、山頂へは無料の火の山パークウェイを車かタクシーで上ります。パークウェイは通常深夜（23:30ごろ）に閉鎖されるので、最新の通行時間や工事情報は公式情報を確認してください。'
+      },
+      {
+        en: 'Book or arrange your taxi back in advance; there is no bus from the summit at night.',
+        ko: '돌아가는 택시는 미리 예약하거나 대기를 부탁해 두세요. 밤에는 정상에서 출발하는 버스가 없습니다.',
+        zh: '回程的計程車請事先預約或安排等候，夜間山頂沒有公車。',
+        ja: '帰りのタクシーは事前に予約するか待機を頼んでおきましょう。夜は山頂からのバスがありません。'
+      }
+    ],
+    stays: [
+      { name: { en: 'Karato waterfront', ko: '가라토 해안가', zh: '唐戶海濱', ja: '唐戸周辺' }, mins: 10, mode: 'taxi', query: '下関 唐戸 ホテル' },
+      { name: { en: 'Shimonoseki Station area', ko: '시모노세키역 주변', zh: '下關站周邊', ja: '下関駅周辺' }, mins: 20, mode: 'taxi', query: '下関駅 ホテル' },
+      { name: { en: 'Mojiko Retro (Kitakyushu)', ko: '모지코 레트로 (기타큐슈)', zh: '門司港懷舊區（北九州）', ja: '門司港レトロ（北九州市）' }, mins: 30, mode: 'taxi', query: '門司港 ホテル' }
+    ],
+    foods: [
+      { name: { en: 'Fugu (pufferfish)', ko: '복어 (후구)', zh: '河豚', ja: 'ふく（ふぐ）' }, months: [10, 11, 12, 1, 2, 3], desc: { en: 'Shimonoseki is Japan\'s fugu capital — locals call it "fuku", meaning good luck.', ko: '시모노세키는 일본 복어의 본고장. 현지에서는 \'복\'을 뜻하는 \'후쿠\'라고 부릅니다.', zh: '下關是日本的河豚之都，當地人稱為「fuku」，與「福」同音。', ja: '下関は「ふく」の本場。「福」に通じる名で呼ばれます。' } },
+      { name: { en: 'Kawara soba', ko: '가와라 소바', zh: '瓦片蕎麥麵', ja: '瓦そば' }, months: ALL_MONTHS, desc: { en: 'Green tea soba sizzled on a hot roof tile with beef and egg, a Shimonoseki specialty.', ko: '뜨겁게 달군 기와 위에 녹차 소바와 소고기, 달걀을 올린 시모노세키 명물.', zh: '在燒熱的瓦片上鋪上抹茶蕎麥麵、牛肉與蛋絲，下關的名物。', ja: '熱した瓦に茶そばと牛肉、錦糸卵をのせた下関名物。' } }
+    ],
+    foodArea: '唐戸市場'
   }
 );
