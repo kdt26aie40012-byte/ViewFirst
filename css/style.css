@@ -494,6 +494,9 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 @media (max-width: 360px) {
   .logo { font-size: 1.1rem; letter-spacing: 0.02em; }
   .langbtn { padding: 6px 8px; font-size: 0.82rem; }
+  /* 広告の文が折り返しすぎないよう、小さな絵を省く */
+  .ad-thumb { display: none; }
+  .ad-bar { padding-left: 10px; }
 }
 
 @media (max-width: 640px) {
@@ -512,14 +515,13 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   .tabs::-webkit-scrollbar { display: none; }
   .tab { flex: 0 0 auto; }
   .trip { flex-wrap: wrap; }
-  /* ヘッダー広告はスマホでは絵と「広告」ラベルだけにする */
-  /* ヘッダー広告はスマホでは丸い絵に「広告」ラベルを重ねた小さな形にする */
-  .ad-bar { position: relative; flex: 0 0 auto; padding: 0; border: none; background: none; }
-  .ad-bar:hover { background: none; }
-  .ad-thumb { width: 36px; height: 36px; border: 1px solid rgba(242, 184, 114, 0.6); }
-  .ad-tag { position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%); font-size: 0.56rem; letter-spacing: 0; padding: 0 4px; line-height: 1.4; background: var(--night); opacity: 1; }
-  .ad-text, .ad-bar .ad-cta { display: none; }
+  .ad-bar { gap: 8px; font-size: 0.78rem; border-radius: 22px; }
+  .ad-text { white-space: normal; line-height: 1.35; }
+  .ad-thumb { width: 30px; height: 30px; }
+  .ad-bar .ad-cta { padding: 4px 10px; }
 }
-@media (min-width: 641px) and (max-width: 900px) {
-  .ad-bar .ad-cta { display: none; }
+/* PCと同じ内容を出すため、横幅が足りない画面ではヘッダー広告をロゴとメニューの下の2段目に置く */
+@media (max-width: 900px) {
+  .bar { flex-wrap: wrap; row-gap: 8px; }
+  .ad-bar { order: 3; flex: 1 1 100%; margin: 0; }
 }

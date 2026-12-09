@@ -40,8 +40,22 @@
   <script>
     // サービスワーカーは https か localhost のときだけ使える
     if ('serviceWorker' in navigator && window.isSecureContext) {
+      // 新しい版のサービスワーカーに切り替わったら、古い画面のままにならないよう1回だけ読み込み直す
+      // （初めて開いたときは切り替えではないので読み込み直さない）
+      var hadController = !!navigator.serviceWorker.controller;
+      var reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController || reloaded) return;
+        reloaded = true;
+        location.reload();
+      });
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('SW registration failed', e); });
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+          // スマホはアプリを閉じずに裏に回すことが多いので、画面に戻ったときにも新しい版がないか確認する
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') reg.update().catch(function () { /* 圏外なら次の機会に */ });
+          });
+        }).catch(function (e) { console.warn('SW registration failed', e); });
       });
     }
   </script>
