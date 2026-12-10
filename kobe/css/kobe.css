@@ -1,0 +1,71 @@
+/* 神戸版の追加スタイル（全国版の ../../css/style.css の後に読み込む） */
+body::before {
+  background:
+    linear-gradient(180deg, rgba(10, 18, 30, 0.35) 0%, rgba(10, 18, 30, 0.6) 45%, rgba(10, 18, 30, 0.9) 100%),
+    url("../../assets/photos/kikuseidai.webp") center 60% / cover no-repeat,
+    var(--night);
+}
+.logo-city { color: var(--gold); }
+.hero-stats { margin: 14px 0 22px; color: rgba(246, 243, 236, 0.85); font-size: 0.9rem; }
+.card-route { margin: 8px 0 0; font-size: 0.82rem; color: var(--muted); }
+.notice { background: var(--caution-soft); color: var(--caution); font-weight: 600; }
+
+/* 宿の選択 */
+.field-label { margin: 0 0 8px; font-weight: 700; font-size: 0.92rem; }
+.hotel-pick { margin-bottom: 10px; }
+
+/* 時刻表（区間ごと） */
+.leg-path { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+.leg-problem { margin: 4px 0 0; color: var(--danger); font-weight: 700; font-size: 0.88rem; }
+.timeline .tl-problem::before { background: var(--danger); }
+.timeline .tl-problem .time { color: var(--danger); }
+.timeline .tl-last::before { background: var(--ok); }
+.timeline .tl-last .time { color: var(--ok); }
+.timeline .tl-depart .time { color: var(--ink); }
+.venue { margin: 10px 0 0; font-size: 0.9rem; color: var(--ok); }
+.venue.closed { color: var(--danger); font-weight: 600; }
+
+/* 出典 */
+.sources ul { margin: 0; padding-left: 1.2em; font-size: 0.88rem; }
+.sources li + li { margin-top: 4px; }
+.sources a { word-break: break-word; }
+
+/* 広告枠（デモ） */
+.dmo-slot { display: flex; flex-direction: column; justify-content: flex-end; min-height: 200px; }
+.dmo-slot .ad-badge { display: inline-block; margin-bottom: 10px; }
+.trip-slots { margin-top: 20px; }
+
+/* 同意バナー */
+.consent {
+  position: fixed;
+  left: 12px; right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: 0.9rem;
+}
+.consent p { margin: 0 0 12px; }
+.consent-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+
+/* 計測レポート */
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.kpi { background: #F1ECE2; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; }
+.kpi b { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.kpi span { font-size: 0.8rem; color: var(--muted); }
+.rtable { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.rtable th { text-align: left; font-weight: 600; padding: 6px 8px 6px 0; width: 40%; }
+.rtable td { padding: 6px 0; }
+.rbar { display: block; height: 10px; border-radius: 5px; background: var(--accent); }
+.rn { text-align: right; width: 3em; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 560px) {
+  .bar nav .navbtn .lbl { display: none; }
+}
+.leg-problem.soft { color: var(--caution); font-weight: 600; }
+.timeline .tl-unknown::before { background: var(--caution); }
+.venue.unknown { color: var(--caution); }

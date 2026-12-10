@@ -22,7 +22,13 @@ var STRINGS = {
   },
   langButton: { en: 'Language', ko: '언어', zh: '語言', ja: '言語' },
   // デモ広告
-  adLabel: { en: 'Ad', ko: '광고', zh: '廣告', ja: '広告' },
+  adLabel: { en: 'Ad · Demo', ko: '광고 · 데모', zh: '廣告・示範', ja: '広告（デモ）' },
+  adDemoNote: {
+    en: 'Demo ad slot. This organization is not an advertiser.',
+    ko: '데모 광고 자리입니다. 이 단체는 광고주가 아닙니다.',
+    zh: '示範用廣告欄位，此單位並非廣告主。',
+    ja: 'デモ用の広告枠です。この団体は広告主ではありません。'
+  },
   adHeadline: {
     en: 'Start your trip from the view you want to see.',
     ko: '보고 싶은 풍경에서 여행을 시작하세요.',
@@ -184,6 +190,7 @@ var STRINGS = {
     zh: '此為使用示範資料的原型。交通時間與季節皆為估計值，出發前請確認官方資訊。',
     ja: 'デモデータを使った試作版です。所要時間や見頃は目安なので、旅行前に公式情報を確認してください。'
   },
+  kobeEdition: { en: 'Kobe edition (in-depth demo)', ko: '고베판 (심층 데모)', zh: '神戶版（深度示範）', ja: '神戸版（1地域を深く作り込んだデモ）' },
   // 対話
   chatHello: {
     en: 'Hi! What kind of view would you like to see?',

@@ -174,7 +174,8 @@ function siteAdCard(spot) {
     '<h3>' + esc(t('adSiteHeadline', { name: L(spot.name) })) + '</h3>' +
     '<p class="ad-lead">' + esc(t('adSiteLead')) + '</p>' +
     '<span class="ad-cta">' + esc(t('adSiteCta')) + ' ↗</span>' +
-    '<p class="ad-host">' + esc(host) + '</p></div>' +
+    '<p class="ad-host">' + esc(host) + '</p>' +
+    '<p class="ad-host">' + esc(t('adDemoNote')) + '</p></div>' +
     '</div></a>'
   );
 }
@@ -194,6 +195,7 @@ function tripAds() {
       '<b>' + esc(t('adTrip' + o.key + 'Headline')) + '</b>' +
       '<span class="ad-lead">' + esc(t('adTrip' + o.key + 'Lead')) + '</span>' +
       '<span class="trip-ad-foot"><span class="ad-cta">' + esc(t('adTrip' + o.key + 'Cta')) + ' ↗</span><span class="ad-host">' + esc(host) + '</span></span>' +
+      '<span class="ad-host">' + esc(t('adDemoNote')) + '</span>' +
       '</span></a>';
   }).join('') + '</section>';
 }
@@ -223,7 +225,7 @@ function navLink(href, icon, label) {
 function footer() {
   return (
     '<footer class="foot"><p>' + t('demoNote') + '</p>' +
-    '<p><a href="#/credits">' + t('creditsTitle') + '</a></p></footer>'
+    '<p><a href="#/credits">' + t('creditsTitle') + '</a> · <a href="kobe/">' + t('kobeEdition') + '</a></p></footer>'
   );
 }
 
@@ -398,17 +400,7 @@ function renderSpot(id, date) {
     '<section class="panel">' +
     '<h2>' + t('planTitle') + '</h2>' +
     '<div class="settings inline">' + dateField() + partyField() + '</div>' +
-    '<ol class="timeline">' +
-    plan.stays.slice().sort(function (a, b) { return a.depart - b.depart; }).map(function (s) {
-      return '<li><span class="time">' + formatMinutes(s.depart) + '</span>' +
-        '<div><b>' + t('leaveAt') + ' — ' + esc(L(s.stay.name)) + '</b>' +
-        '<p class="muted">' + t('approx', { n: s.stay.mins, mode: t('mode_' + s.stay.mode) }) + '</p></div></li>';
-    }).join('') +
-    '<li class="tl-target"><span class="time">' + formatMinutes(plan.target) + '</span>' +
-    '<div><b>' + t('beThere') + '</b><p class="muted">' + t('viewpoint') + ': ' + esc(L(spot.viewpoint)) + '</p></div></li>' +
-    (plan.refKey ? '<li class="tl-sun"><span class="time">' + formatMinutes(plan.ref) + '</span><div><b>' +
-      (plan.refKey === 'sunrise' ? '☀ ' : '🌇 ') + t(plan.refKey) + '</b></div></li>' : '') +
-    '</ol>' +
+    '<ol class="timeline">' + timelineItems(spot, plan) + '</ol>' +
     '<div class="actions">' +
     '<a class="primary" href="' + mapsDirections(spot.dest) + '" target="_blank" rel="noopener">🧭 ' + t('directions') + '</a>' +
     '<button type="button" class="ghost' + (saved ? ' saved' : '') + '" data-action="save" data-value="' + spot.id + '" aria-pressed="' + saved + '">' + t(saved ? 'savedTrip' : 'saveTrip') + '</button>' +
@@ -441,6 +433,23 @@ function renderSpot(id, date) {
     '</ul></section>' +
     footer() +
     '</main>';
+}
+
+// 出発・到着・日の出/日没を時刻順に並べる（到着が日没の後になる景色でも順番が逆転しない）
+// 同じ時刻なら 出発 → 日の出/日没 → 到着 の順
+function timelineItems(spot, plan) {
+  var items = plan.stays.map(function (s) {
+    return { at: s.depart, order: 0, html: '<li><span class="time">' + formatMinutes(s.depart) + '</span>' +
+      '<div><b>' + t('leaveAt') + ' — ' + esc(L(s.stay.name)) + '</b>' +
+      '<p class="muted">' + t('approx', { n: s.stay.mins, mode: t('mode_' + s.stay.mode) }) + '</p></div></li>' };
+  });
+  items.push({ at: plan.target, order: 2, html: '<li class="tl-target"><span class="time">' + formatMinutes(plan.target) + '</span>' +
+    '<div><b>' + t('beThere') + '</b><p class="muted">' + t('viewpoint') + ': ' + esc(L(spot.viewpoint)) + '</p></div></li>' });
+  if (plan.refKey) {
+    items.push({ at: plan.ref, order: 1, html: '<li class="tl-sun"><span class="time">' + formatMinutes(plan.ref) + '</span><div><b>' +
+      (plan.refKey === 'sunrise' ? '☀ ' : '🌇 ') + t(plan.refKey) + '</b></div></li>' });
+  }
+  return items.sort(function (a, b) { return a.at - b.at || a.order - b.order; }).map(function (i) { return i.html; }).join('');
 }
 
 // 対話は「好み → 地方 → 旅行日 → 時間帯 → 人数 → 結果」の順に進む

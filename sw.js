@@ -4,7 +4,7 @@
 // 景色の写真は数が多いので最初には保存せず、一度表示したものだけ保存する
 // GitHub Pages はファイルを10分間ブラウザに残させるので、取得のたびにサーバーへ更新を確認する（cache: 'no-cache'）
 // 公開するたびに CACHE の番号を上げると、開いている画面も新しい版に自動で切り替わる
-var CACHE = 'viewfirst-v9';
+var CACHE = 'viewfirst-v10';
 var SHELL = [
   './',
   'index.html',
@@ -38,10 +38,11 @@ self.addEventListener('install', function (event) {
   self.skipWaiting();
 });
 
+// 古い版の保存を消す（同じサイトにある神戸版 viewfirst-kobe-* の保存は消さない）
 self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k !== CACHE && /^viewfirst-v\d+$/.test(k); }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });

@@ -1,9 +1,10 @@
 // 記録の保存（この端末の localStorage に保存する）
 // ログインと端末間の同期は今後追加する予定。
 var Store = (function () {
-  var KEY = 'viewfirst.profile';
+  // 神戸版などの派生版は window.VF_STORE_KEY で別の保存場所を使い、最初だけ全国版の設定（言語など）を引き継ぐ
+  var KEY = window.VF_STORE_KEY || 'viewfirst.profile';
   // 旧アプリ名（Zekkei）のときに保存した記録も引き継ぐ
-  var OLD_KEYS = ['zekkei.profile'];
+  var OLD_KEYS = window.VF_STORE_KEY ? ['viewfirst.profile', 'zekkei.profile'] : ['zekkei.profile'];
   var profile = load();
 
   function defaults() {

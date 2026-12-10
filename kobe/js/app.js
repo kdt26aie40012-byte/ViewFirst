@@ -1,0 +1,771 @@
+// 画面の描画とルーティング（神戸版）
+// 全国版（../js/app.js）をもとに、1地域を深く作り込んだ版。
+// ・時間の逆算は区間ごと（engine.js）。宿・店・交通は実在のもので、出典と確認日を持つ（data.js）。
+// ・計測は同意を得た人だけ（analytics.js）。#/report で DMO 向けの集計を見られる。
+var ALLERGY_SENTENCE = {
+  ja: '私は{list}のアレルギーがあります。この料理に入っていますか？',
+  meaning: {
+    en: 'I am allergic to {list}. Is it in this dish?',
+    ko: '저는 {list} 알레르기가 있습니다. 이 요리에 들어 있나요?',
+    zh: '我對{list}過敏。這道菜裡有嗎？',
+    ja: '私は{list}のアレルギーがあります。この料理に入っていますか？'
+  }
+};
+
+var KINDS = ['night', 'sea', 'nature', 'onsen', 'history', 'flowers'];
+var MODE_ICON = { walk: '🚶', bus: '🚌', subway: '🚇', train: '🚃', cable: '🚞', ropeway: '🚡', loop: '🚌', ferry: '⛴' };
+var AD_EVERY = 4;
+
+var state = {
+  date: todayString(),
+  dateError: null,
+  hotel: {}, // 景色ごとに選んだ宿
+  chat: { step: 0, kind: null, time: null },
+  returnTo: '#/'
+};
+
+var app = document.getElementById('app');
+
+// ---------- 共通 ----------
+function P() { return Store.get(); }
+function todayString() {
+  var d = new Date();
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function L(obj) { return typeof obj === 'string' ? obj : (obj[P().lang] || obj.en || obj.ja); }
+function t(key, vars) {
+  var s = L(STRINGS[key]);
+  if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
+  return s;
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function mapsSearch(query) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query); }
+function mapsDirections(origin, dest) {
+  return 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(origin) + '&destination=' + encodeURIComponent(dest) + '&travelmode=transit';
+}
+function findSpot(id) { return SPOTS.filter(function (s) { return s.id === id; })[0]; }
+function currentLang() { return LANGS.filter(function (l) { return l.code === P().lang; })[0]; }
+function curDate() { return parseDate(state.date) || parseDate(todayString()); }
+function inSeason(spot, month) { return spot.best.indexOf(month) !== -1; }
+function hasKids() { return P().party.children > 0; }
+function tripId(spotId, date) { return spotId + '_' + date; }
+function isSaved(spotId, date) { return P().trips.some(function (trip) { return trip.id === tripId(spotId, date); }); }
+function hotelById(id) { return HOTELS[id]; }
+function placeById(id) { return PLACES[id]; }
+function yen(n) { return '¥' + n.toLocaleString('ja-JP'); }
+function hostOf(url) { return url.replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, ''); }
+
+function spotHotel(spot) {
+  var id = state.hotel[spot.id];
+  return hotelById(spot.hotels.indexOf(id) !== -1 ? id : spot.hotels[0]);
+}
+
+function kidsBadge(spot) {
+  if (!hasKids() || !spot.kids || spot.kids.level === 'ok') return '';
+  var avoid = spot.kids.level === 'avoid';
+  return '<span class="badge ' + (avoid ? 'danger' : 'caution') + '">' + t(avoid ? 'kidsAvoid' : 'kidsCaution') + '</span>';
+}
+
+// ---------- 部品 ----------
+function header(showBack) {
+  return (
+    '<header class="bar">' +
+    (showBack ? '<a class="back" href="#/">' + t('back') + '</a>'
+      : '<a class="brand" href="#/"><span class="logo">ViewFirst <span class="logo-city">' + esc(t('kCity')) + '</span></span><span class="sub">' + esc(t('kSub')) + '</span></a>') +
+    '<nav>' +
+    navLink('#/trips', '★', t('myTrips')) +
+    navLink('#/food', '🍽', t('dietNav')) +
+    navLink('#/report', '📊', t('kReportNav')) +
+    '<button class="langbtn" type="button" data-action="lang" aria-label="' + t('langButton') + '">🌐 ' + esc(currentLang().short) + '</button>' +
+    '</nav></header>'
+  );
+}
+function navLink(href, icon, label) {
+  return '<a class="navbtn" href="' + href + '" aria-label="' + esc(label) + '"><span class="ic" aria-hidden="true">' + icon + '</span><span class="lbl">' + esc(label) + '</span></a>';
+}
+
+function footer() {
+  return (
+    '<footer class="foot"><p>' + esc(t('kDemoNote', { date: VERIFIED })) + '</p>' +
+    '<p><a href="#/privacy">' + t('kPrivacyTitle') + '</a> · <a href="#/credits">' + t('creditsTitle') + '</a> · <a href="../">' + t('kNationwide') + '</a></p></footer>'
+  );
+}
+
+// 計測の同意バナー（同意か拒否を選ぶまで画面下に出す）
+function consentBanner() {
+  if (Analytics.consent() !== null) return '';
+  return (
+    '<div class="consent" role="dialog" aria-live="polite" aria-label="' + esc(t('kConsentTitle')) + '">' +
+    '<p><b>' + t('kConsentTitle') + '</b><br>' + t('kConsentBody') + ' <a href="#/privacy">' + t('kPrivacyTitle') + '</a></p>' +
+    '<div class="consent-actions">' +
+    '<button type="button" class="ghost" data-action="consent" data-value="no">' + t('kConsentNo') + '</button>' +
+    '<button type="button" class="primary" data-action="consent" data-value="yes">' + t('kConsentYes') + '</button>' +
+    '</div></div>'
+  );
+}
+
+function dateField() {
+  return (
+    '<label class="datefield">' + t('travelDate') +
+    '<input type="date" id="date" value="' + curDate().str + '" min="' + todayString() + '"></label>'
+  );
+}
+function partyField() {
+  var party = P().party;
+  return '<div class="party" role="group" aria-label="' + esc(t('partyTitle')) + '">' + stepper('adults', party.adults) + stepper('children', party.children) + '</div>';
+}
+function stepper(key, value) {
+  return (
+    '<div class="stepper"><span>' + t(key) + '</span>' +
+    '<button type="button" data-action="party" data-value="' + key + ':-1" aria-label="' + esc(t(key) + ' ' + t('decrease')) + '">−</button>' +
+    '<b aria-live="polite">' + value + '</b>' +
+    '<button type="button" data-action="party" data-value="' + key + ':1" aria-label="' + esc(t(key) + ' ' + t('increase')) + '">+</button></div>'
+  );
+}
+function dateNotice() {
+  return state.dateError ? '<p class="panel notice">⚠ ' + esc(t('kBadDate', { d: state.dateError })) + '</p>' : '';
+}
+
+function spotImage(spot) {
+  var label = esc(L(spot.name));
+  return sceneSvg(spot.scene, label) +
+    (spot.photo ? '<img class="photo" src="' + esc(spot.photo.file) + '" alt="' + label + '" loading="lazy" decoding="async" onerror="this.remove()">' : '');
+}
+function photoCredit(photo) {
+  return '<a href="' + esc(photo.page) + '" target="_blank" rel="noopener">' + esc(photo.author) + '</a>, ' +
+    '<a href="' + esc(photo.licenseUrl) + '" target="_blank" rel="noopener">' + esc(photo.license) + '</a> / Wikimedia Commons';
+}
+
+function spotCard(spot, reasons) {
+  var date = curDate();
+  var ok = inSeason(spot, date.m);
+  return (
+    '<a class="card" href="#/spot/' + spot.id + '">' +
+    '<div class="art">' + spotImage(spot) +
+    '<div class="badges"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span>' + kidsBadge(spot) + '</div></div>' +
+    '<div class="card-body"><p class="area">' + esc(L(spot.area)) + ' · ' + t('time_' + spot.time) + '</p>' +
+    '<h3>' + esc(L(spot.name)) + '</h3>' +
+    '<p class="card-route">' + esc(routeSummary(spot)) + '</p>' +
+    (reasons && reasons.length ? '<ul class="reasons">' + reasons.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' : '') +
+    '</div></a>'
+  );
+}
+
+// 一覧のカードに出す「三宮から バス→ケーブル→ロープウェー 約45分」
+function routeSummary(spot) {
+  var r = spot.routes[0];
+  var mins = r.legs.reduce(function (sum, l) { return sum + l.ride; }, 0); // 乗車と徒歩の合計（待ち時間は含めない）
+  return t('kFromHub', { hub: L(r.hubName), modes: r.legs.map(function (l) { return MODE_ICON[l.mode]; }).join(' '), n: mins });
+}
+
+// 地域の事業者向けの広告枠（デモ）。実在の事業者が出稿しているように見せないため、中身は DMO の観光案内にする
+function dmoSlot(i) {
+  var slot = DMO_SLOTS[i % DMO_SLOTS.length];
+  return (
+    '<a class="card ad-card dmo-slot" href="' + esc(slot.url) + '" target="_blank" rel="noopener sponsored" data-track="ad_click" data-slot="' + slot.id + '">' +
+    '<div class="card-body ad-body"><div class="ad-copy">' +
+    '<span class="badge ad-badge">' + t('kAdDemo') + '</span>' +
+    '<h3>' + esc(L(slot.title)) + '</h3>' +
+    '<p class="ad-lead">' + esc(L(slot.lead)) + '</p>' +
+    '<span class="ad-cta">' + esc(t('kAdCta')) + ' ↗</span>' +
+    '<p class="ad-host">' + esc(hostOf(slot.url)) + '</p>' +
+    '<p class="ad-host">' + esc(t('kAdSlotNote')) + '</p></div></div></a>'
+  );
+}
+function withSlots(spots, render) {
+  var out = [];
+  spots.forEach(function (s, i) {
+    out.push(render(s, i));
+    if ((i + 1) % AD_EVERY === 0) out.push(dmoSlot((i + 1) / AD_EVERY - 1));
+  });
+  return out.join('');
+}
+
+// ---------- 言語選択 ----------
+function renderLanguage() {
+  app.innerHTML =
+    '<div class="lang-screen">' +
+    '<h1 class="lang-title">ViewFirst<span class="lang-sub">Kobe</span></h1>' +
+    '<p class="lang-prompt">Choose your language · 언어 선택 · 選擇語言 · 言語を選択</p>' +
+    '<div class="lang-list">' +
+    LANGS.map(function (l) {
+      return '<button type="button" class="lang-option' + (l.code === P().lang ? ' current' : '') + '" data-lang="' + l.code + '" lang="' + l.html + '">' + l.label + '</button>';
+    }).join('') +
+    '</div>' +
+    '<p class="lang-credit">Photo: <a href="' + BG_PHOTO.page + '" target="_blank" rel="noopener">' + BG_PHOTO.author + '</a>, ' + BG_PHOTO.license + '</p>' +
+    '</div>';
+}
+
+// ---------- 一覧 ----------
+var SEASONS = [
+  { id: 'spring', months: [3, 4, 5] },
+  { id: 'summer', months: [6, 7, 8] },
+  { id: 'autumn', months: [9, 10, 11] },
+  { id: 'winter', months: [12, 1, 2] }
+];
+function spotSeasons(spot) {
+  if (spot.best.length === 12) return SEASONS.map(function (se) { return se.id; });
+  return SEASONS.filter(function (se) { return se.months.some(function (m) { return spot.best.indexOf(m) !== -1; }); }).map(function (se) { return se.id; });
+}
+function browseState() {
+  var p = P();
+  var mode = p.browse === 'kind' ? 'kind' : 'season';
+  var ids = mode === 'kind' ? KINDS : SEASONS.map(function (se) { return se.id; });
+  return { mode: mode, category: ids.indexOf(p.category) !== -1 ? p.category : 'all', ids: ids, inSeasonOnly: !!p.inSeasonOnly };
+}
+function inCategory(spot, b) {
+  if (b.category === 'all') return true;
+  return b.mode === 'kind' ? spot.kinds.indexOf(b.category) !== -1 : spotSeasons(spot).indexOf(b.category) !== -1;
+}
+
+function renderHome() {
+  var b = browseState();
+  var month = curDate().m;
+  var pool = b.inSeasonOnly ? SPOTS.filter(function (s) { return inSeason(s, month); }) : SPOTS;
+  var list = pool.filter(function (s) { return inCategory(s, b); }).sort(function (x, y) {
+    return (inSeason(y, month) ? 1 : 0) - (inSeason(x, month) ? 1 : 0);
+  });
+  var label = function (id) { return id === 'all' ? t('allViews') : t((b.mode === 'kind' ? 'kind_' : 'season_') + id); };
+  var lines = {};
+  SPOTS.forEach(function (s) { s.routes.forEach(function (r) { r.legs.forEach(function (l) { if (l.mode !== 'walk') lines[L(l.name)] = 1; }); }); });
+  app.innerHTML =
+    header(false) +
+    '<main class="wrap">' +
+    '<section class="hero"><p class="region">' + t('kRegion') + '</p>' +
+    '<h1>' + esc(t('kTagline')) + '</h1>' +
+    '<p class="hero-stats">' + t('kStats', { s: SPOTS.length, h: Object.keys(HOTELS).length, p: Object.keys(PLACES).length, l: Object.keys(lines).length }) + '</p>' +
+    '<a class="primary" href="#/chat">💬 ' + t('startChat') + '</a></section>' +
+    dateNotice() +
+    '<section class="panel settings">' + dateField() + partyField() +
+    '<label class="switch"><input type="checkbox" id="in-season-only"' + (b.inSeasonOnly ? ' checked' : '') + '><span>' + t('inSeasonOnly') + '</span></label>' +
+    '</section>' +
+    '<div class="segmented" role="group">' +
+    ['season', 'kind'].map(function (m) {
+      return '<button type="button" class="seg' + (m === b.mode ? ' active' : '') + '" aria-pressed="' + (m === b.mode) + '" data-action="browse" data-value="' + m + '">' + t(m === 'kind' ? 'browseKind' : 'browseSeason') + '</button>';
+    }).join('') + '</div>' +
+    '<div class="tabs" role="tablist">' +
+    ['all'].concat(b.ids).map(function (id) {
+      var count = pool.filter(function (s) { return inCategory(s, { mode: b.mode, category: id }); }).length;
+      var on = id === b.category;
+      return '<button type="button" role="tab" aria-selected="' + on + '" class="tab' + (on ? ' active' : '') + '" data-action="category" data-value="' + id + '">' + esc(label(id)) + ' <span class="count">' + count + '</span></button>';
+    }).join('') + '</div>' +
+    (list.length ? '<div class="grid">' + withSlots(list, function (s) { return spotCard(s); }) + '</div>' : '<p class="panel muted">' + t('noMatches') + '</p>') +
+    footer() +
+    '</main>';
+}
+
+// ---------- 景色の計画 ----------
+function legLine(leg) {
+  var name = leg.mode === 'walk' ? t('kWalk') : L(leg.name);
+  return MODE_ICON[leg.mode] + ' ' + esc(name) + ' <span class="leg-path">' + esc(L(leg.from)) + ' → ' + esc(L(leg.to)) + '</span>';
+}
+function legMeta(step) {
+  var leg = step.leg;
+  var parts = [t('kRide', { n: leg.ride }) + (leg.est ? ' ' + t('kEst') : '')];
+  var every = (step.rule && step.rule.every) || leg.every;
+  if (every) parts.push(t('kEvery', { n: every }));
+  if (step.fare) parts.push(yen(step.fare) + (leg.fareEst ? ' ' + t('kEst') : ''));
+  return parts.join(' · ');
+}
+function problemText(step) {
+  if (step.problem === 'closed') return t('kNoServiceDay');
+  if (step.problem === 'beforeFirst') return t('kBeforeFirst', { first: step.rule.first });
+  if (step.problem === 'afterLast') return t('kAfterLast', { last: step.rule.last });
+  if (step.problem === 'unknown') return t('kUnknownService');
+  return '';
+}
+
+// 出発・各区間・到着・日の出/日没・見終わり・帰りの期限を、すべて時刻順に並べる
+function timeline(spot, plan, hotel) {
+  var items = [];
+  items.push({ at: plan.out.depart, order: 0, cls: 'tl-depart', html: '<b>' + t('leaveAt') + ' — ' + esc(L(hotel.name)) + '</b>' });
+  plan.out.steps.forEach(function (s, i) {
+    if (s.leg.mode === 'walk' && i === 0 && hotel.toHub) {
+      items.push({ at: s.board, order: 1, html: '<b>' + legLine(s.leg) + '</b><p class="muted">' + legMeta(s) + '</p>' });
+      return;
+    }
+    items.push({
+      at: s.board, order: 1, cls: s.problem === 'unknown' ? 'tl-unknown' : s.problem ? 'tl-problem' : '',
+      html: '<b>' + legLine(s.leg) + '</b><p class="muted">' + legMeta(s) +
+        (s.wait ? ' · ' + t('kWaitNote', { n: s.wait }) : '') + '</p>' +
+        (s.problem ? '<p class="leg-problem' + (s.problem === 'unknown' ? ' soft' : '') + '">⚠ ' + esc(problemText(s)) + '</p>' : '')
+    });
+  });
+  if (plan.refKey) items.push({ at: plan.sunRef, order: 2, cls: 'tl-sun', html: '<b>' + (plan.refKey === 'sunrise' ? '☀ ' : '🌇 ') + t(plan.refKey) + '</b>' });
+  items.push({ at: plan.target, order: 3, cls: 'tl-target', html: '<b>' + t('beThere') + '</b><p class="muted">' + t('viewpoint') + ': ' + esc(L(spot.viewpoint)) + '</p>' });
+  items.push({ at: plan.viewEnd, order: 4, html: '<b>' + t('kViewEnd', { n: spot.stayMins || 60 }) + '</b>' });
+  if (plan.ret.latest !== null && plan.ret.latest !== undefined) {
+    items.push({
+      at: plan.ret.latest, order: 5, cls: plan.missLast ? 'tl-problem' : 'tl-last',
+      html: '<b>' + t('kLatestBack') + '</b><p class="muted">' + (plan.ret.limitBy ? t('kLimitBy', { line: L(plan.ret.limitBy.name) }) : '') + '</p>' +
+        (plan.missLast ? '<p class="leg-problem">⚠ ' + t('kMissLast') + '</p>' : '')
+    });
+  }
+  var html = items.sort(function (a, b) { return a.at - b.at || a.order - b.order; }).map(function (i) {
+    return '<li class="' + (i.cls || '') + '"><span class="time">' + formatMinutes(i.at) + '</span><div>' + i.html + '</div></li>';
+  }).join('');
+  // 帰りの最終便が公式で確認できない・運休のときは、時刻を出さずにそのことを最後に書く
+  if (plan.ret.closed) html += '<li class="tl-problem"><span class="time">—</span><div><b>' + t('kLatestBack') + '</b><p class="leg-problem">⚠ ' + esc(t('kBackClosed', { line: L(plan.ret.leg.name) })) + '</p></div></li>';
+  else if (plan.ret.unknown) html += '<li class="tl-unknown"><span class="time">—</span><div><b>' + t('kLatestBack') + '</b><p class="leg-problem soft">' + esc(t('kBackUnknown', { line: L(plan.ret.leg.name) })) + '</p></div></li>';
+  return html;
+}
+
+function venueLine(spot, plan) {
+  if (!spot.venue) return '';
+  var v = plan.venue;
+  if (!v || v.closed) return '<p class="venue closed">⚠ ' + esc(t('kVenueClosed', { name: L(spot.venue.name) })) + '</p>';
+  if (v.unknown || !v.open) return '<p class="venue unknown">' + esc(t('kVenueUnknown', { name: L(spot.venue.name) })) + '</p>';
+  var ok = plan.target >= toMin(v.open) && plan.target <= toMin(v.lastEntry || v.close);
+  return '<p class="venue' + (ok ? '' : ' closed') + '">' + (ok ? '🕘 ' : '⚠ ') +
+    esc(t('kVenueHours', { name: L(spot.venue.name), open: v.open, close: v.close })) +
+    (v.lastEntry ? ' ' + esc(t('kLastEntry', { t: v.lastEntry })) : '') +
+    (spot.venue.fee ? ' · ' + esc(L(spot.venue.fee)) : '') +
+    (ok ? '' : ' — ' + esc(t('kVenueOutside'))) + '</p>';
+}
+
+function placeRow(place, at, date) {
+  var st = openStatus(place, at, date);
+  var badge = { open: ['on', 'kOpenAt'], notYet: ['off', 'kNotYet'], closed: ['off', 'kClosedAt'], closedDay: ['off', 'kClosedDay'], unknown: ['off', 'kHoursUnknown'] }[st.state];
+  var hours = st.rule && st.rule.open ? st.rule.open + '–' + st.rule.close + (st.rule.lo ? ' (' + (place.loLabel ? L(place.loLabel) : t('kLO')) + ' ' + st.rule.lo + ')' : '') : '';
+  return (
+    '<li><div><b>' + esc(L(place.name)) + '</b> <span class="badge ' + badge[0] + '">' + esc(t(badge[1], { t: formatMinutes(at) })) + '</span>' +
+    '<p class="muted">' + esc(L(place.what)) + '</p>' +
+    '<p class="muted small">' + (hours ? '🕘 ' + esc(hours) + ' · ' : '') + esc(L(place.closedText)) + ' · ' + esc(L(place.where)) + '</p></div>' +
+    '<a class="ghost" href="' + esc(place.url) + '" target="_blank" rel="noopener" data-track="open_place" data-place="' + place.id + '">' + t('kOfficial') + ' ↗</a></li>'
+  );
+}
+
+function renderSpot(id, date) {
+  var spot = findSpot(id);
+  if (!spot) { renderNotFound(id); return; }
+  if (date) setDate(date);
+  var d = curDate();
+  var hotel = spotHotel(spot);
+  var plan = buildPlan(spot, hotel, d);
+  var ok = inSeason(spot, d.m);
+  var kids = hasKids();
+  // 同じ景色・同じ日を開き直したとき（宿の切り替えなど）は数えない
+  if (state.lastViewed !== spot.id + d.str) {
+    state.lastViewed = spot.id + d.str;
+    Analytics.track('view_spot', { spot: spot.id, hotel: hotel.id });
+  }
+
+  var warnings = [];
+  if (plan.transitProblem) warnings.push(t('kTransitWarn', { taxi: spot.taxi ? t('kTaxiAlt', { n: spot.taxi.mins, from: L(spot.taxi.from) }) : '' }));
+  if (plan.missLast) warnings.push(t('kMissLastWarn'));
+  if (plan.transitUnknown) warnings.push(t('kUnknownWarn'));
+  if (kids && spot.kids && spot.kids.note && spot.kids.level !== 'avoid') warnings.push(L(spot.kids.note));
+  if (!ok) warnings.push(t('offSeasonWarn'));
+  warnings = warnings.concat(spot.warnings.map(L));
+
+  var fare = plan.fare;
+  var foods = spot.foods.filter(function (f) { return !(kids && f.alcohol); });
+  var saved = isSaved(spot.id, d.str);
+  // 店の営業を判定する時刻：景色ごとに「着く前」「見終わった後」などを決めておく
+  var mealAt = spot.mealAt ? toMin(spot.mealAt) : spot.mealRel !== undefined ? plan.target + spot.mealRel : spot.time === 'evening' ? plan.viewEnd : 12 * 60;
+
+  app.innerHTML =
+    header(true) +
+    '<main class="wrap narrow">' +
+    dateNotice() +
+    '<section class="panel intro">' +
+    '<figure class="detail-art">' + spotImage(spot) + '</figure>' +
+    (spot.photo ? '<p class="credit">' + t('photoBy') + ': ' + photoCredit(spot.photo) + '</p>' : '') +
+    '<p class="area">' + esc(t('kCityFull')) + ' · ' + esc(L(spot.area)) + '</p>' +
+    '<h1 class="detail-title">' + esc(L(spot.name)) + '</h1>' +
+    '<p class="lead">' + esc(L(spot.summary)) + '</p>' +
+    '<p class="season"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span> ' +
+    t('bestSeason') + ': ' + esc(L(spot.bestText)) + '</p>' +
+    venueLine(spot, plan) +
+    '</section>' +
+
+    (kids && spot.kids && spot.kids.level === 'avoid' ? '<section class="panel danger"><h2>⚠ ' + t('kidsAvoid') + '</h2><p>' + esc(L(spot.kids.note)) + '</p></section>' : '') +
+
+    '<section class="panel">' +
+    '<h2>' + t('planTitle') + '</h2>' +
+    '<div class="settings inline">' + dateField() + partyField() + '</div>' +
+    '<p class="field-label">' + t('kStayPick') + '</p>' +
+    '<div class="choices hotel-pick">' + spot.hotels.map(function (hid) {
+      var h = hotelById(hid), on = h === hotel;
+      return '<button type="button" class="chip' + (on ? ' selected' : '') + '" aria-pressed="' + on + '" data-action="hotel" data-value="' + spot.id + ':' + hid + '">' + esc(L(h.short || h.name)) + '</button>';
+    }).join('') + '</div>' +
+    '<p class="muted small">' + t('kDayType', { d: d.str, type: t('kDay_' + dayCode(d)) }) + '</p>' +
+    '<ol class="timeline">' + timeline(spot, plan, hotel) + '</ol>' +
+    '<p class="muted small">' + (fare ? t('kFareTotal', { fare: yen(fare) }) + ' · ' : '') + t('kWaitExplain') + (plan.legs.some(function (l) { return l.est; }) ? ' ' + t('kEstExplain') : '') + '</p>' +
+    '<div class="actions">' +
+    '<a class="primary" href="' + mapsDirections(hotel.maps, spot.dest) + '" target="_blank" rel="noopener" data-track="open_directions" data-spot="' + spot.id + '">🧭 ' + t('directions') + '</a>' +
+    '<button type="button" class="ghost' + (saved ? ' saved' : '') + '" data-action="save" data-value="' + spot.id + '" aria-pressed="' + saved + '">' + t(saved ? 'savedTrip' : 'saveTrip') + '</button>' +
+    '</div></section>' +
+
+    '<section class="panel"><h2>' + t('kStaysTitle') + '</h2><ul class="list">' +
+    spot.hotels.map(function (hid) {
+      var h = hotelById(hid);
+      var p = buildPlan(spot, h, d);
+      return '<li><div><b>' + esc(L(h.name)) + '</b>' +
+        '<p class="muted">' + esc(L(h.access)) + '</p>' +
+        '<p class="muted small">' + t('leaveAt') + ' ' + formatMinutes(p.out.depart) + (p.transitProblem || p.missLast ? ' ⚠' : '') + (h.note ? ' · ' + esc(L(h.note)) : '') + '</p></div>' +
+        '<a class="ghost" href="' + esc(h.url) + '" target="_blank" rel="noopener" data-track="open_hotel" data-hotel="' + h.id + '">' + t('kOfficial') + ' ↗</a></li>';
+    }).join('') +
+    '</ul><p class="muted small">' + t('kNoPrices') + '</p></section>' +
+
+    '<section class="panel"><h2>' + t('kPlacesTitle') + '</h2>' +
+    (spot.places.length
+      ? '<p class="muted small">' + t('kPlacesAt', { t: formatMinutes(mealAt) }) + '</p><ul class="list">' +
+        spot.places.map(function (pid) { return placeRow(placeById(pid), mealAt, d); }).join('') + '</ul>'
+      : '<p class="muted small">' + t('kNoPlaces') + '</p>') +
+    '<h3>' + t('foodTitle') + '</h3><ul class="list">' +
+    foods.map(function (f) { return '<li><div><b>' + esc(L(f.name)) + '</b><p class="muted">' + esc(L(f.desc)) + '</p></div></li>'; }).join('') +
+    '</ul>' +
+    (kids ? '<p class="note kids">👨‍👩‍👧 ' + t('kidsFoodNote') + '</p>' : '') +
+    '<div class="actions"><a class="ghost" href="#/food">🪪 ' + t('dietTitle') + '</a></div>' +
+    '</section>' +
+
+    '<section class="panel warn"><h2>⚠ ' + t('safety') + '</h2><ul>' +
+    warnings.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') +
+    '</ul></section>' +
+
+    '<section class="panel sources"><h2>' + t('kSources') + '</h2>' +
+    '<p class="muted small">' + t('kSourcesNote', { date: VERIFIED }) + '</p><ul>' +
+    sourcesFor(spot).map(function (s) { return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a> <span class="muted small">' + esc(hostOf(s.url)) + '</span></li>'; }).join('') +
+    '</ul></section>' +
+    footer() +
+    '</main>';
+}
+
+// 景色・交通・宿・店の出典をまとめる（同じURLは1回だけ）
+function sourcesFor(spot) {
+  var seen = {}, out = [];
+  function add(label, url) { if (url && !seen[url]) { seen[url] = 1; out.push({ label: label, url: url }); } }
+  (spot.sources || []).forEach(function (s) { add(s.label, s.url); });
+  spot.routes.forEach(function (r) { r.legs.forEach(function (l) { if (l.src) add(L(l.name), l.src); }); });
+  spot.hotels.forEach(function (h) { add(L(hotelById(h).name), hotelById(h).url); });
+  spot.places.forEach(function (p) { add(L(placeById(p).name), placeById(p).src || placeById(p).url); });
+  return out;
+}
+
+function renderNotFound(id) {
+  app.innerHTML = header(true) + '<main class="wrap narrow"><section class="panel"><h1 class="detail-title">' + t('kNotFound') + '</h1>' +
+    '<p>' + esc(t('kNotFoundBody', { id: id || '' })) + '</p><div class="actions"><a class="primary" href="#/">' + t('kToList') + '</a></div></section></main>';
+}
+
+// ---------- 対話 ----------
+// 好み → 旅行日 → 時間帯 → 人数 → 結果。条件に合う景色がないときは、そう伝えたうえで条件を緩めた候補を出す
+function renderChat() {
+  var c = state.chat;
+  var html = header(true) + '<main class="wrap narrow chat">';
+  var steps = [
+    {
+      ask: t('kChatHello'),
+      input: function () { return choices(KINDS.map(function (k) { return { value: k, label: t('kind_' + k), action: 'kind' }; })); },
+      answer: function () { return t('kind_' + c.kind); }
+    },
+    {
+      ask: t('chatWhen'),
+      input: function () { return '<div class="choices">' + dateField() + '<button type="button" class="chip" data-action="date-ok">' + t('useDate') + '</button></div>'; },
+      answer: function () { return curDate().str; }
+    },
+    {
+      ask: t('chatTime'),
+      input: function () { return choices(['dawn', 'day', 'evening', 'any'].map(function (k) { return { value: k, label: t('time_' + k), action: 'time' }; })); },
+      answer: function () { return t('time_' + c.time); }
+    },
+    {
+      ask: t('partyTitle'),
+      input: function () { return '<div class="choices">' + partyField() + '<button type="button" class="chip" data-action="party-ok">' + t('partyOk') + '</button></div>'; },
+      answer: function () { return t('partySummary', { a: P().party.adults, c: P().party.children }); }
+    }
+  ];
+  for (var i = 0; i < steps.length && i <= c.step; i++) {
+    html += bot(steps[i].ask);
+    html += i < c.step ? me(steps[i].answer()) : steps[i].input();
+  }
+  if (c.step >= steps.length) {
+    var result = rankSpots();
+    if (result.exact.length) {
+      html += bot(t('chatResult'));
+      html += '<div class="grid">' + result.exact.map(function (r) { return spotCard(r.spot, r.reasons); }).join('') + '</div>';
+    } else {
+      html += bot(t('kChatNone', { kind: t('kind_' + c.kind), month: curDate().m }));
+      if (result.near.length) {
+        html += bot(t('kChatNear'));
+        html += '<div class="grid">' + result.near.map(function (r) { return spotCard(r.spot, r.reasons); }).join('') + '</div>';
+      }
+    }
+    html += '<button type="button" class="ghost" data-action="restart">↺ ' + t('restart') + '</button>';
+  }
+  app.innerHTML = html + '</main>';
+  window.scrollTo(0, document.body.scrollHeight);
+}
+function bot(text) { return '<p class="bubble bot">' + esc(text) + '</p>'; }
+function me(text) { return '<p class="bubble me">' + esc(text) + '</p>'; }
+function choices(items) {
+  return '<div class="choices">' + items.map(function (i) {
+    return '<button type="button" class="chip" data-action="' + i.action + '" data-value="' + i.value + '">' + esc(i.label) + '</button>';
+  }).join('') + '</div>';
+}
+
+// 「好みの種類」と「見頃」の両方に合うものだけを「合う景色」とする
+// 合うものがなければ、種類か見頃のどちらかに合うものを「条件を緩めた候補」として出す
+function rankSpots() {
+  var c = state.chat, month = curDate().m, kids = hasKids();
+  var pool = SPOTS.filter(function (s) { return !(kids && s.kids && s.kids.level === 'avoid'); });
+  var scored = pool.map(function (spot) {
+    var kind = spot.kinds.indexOf(c.kind) !== -1, season = inSeason(spot, month);
+    var time = c.time === 'any' || spot.time === c.time;
+    var reasons = [];
+    if (kind) reasons.push(t('reasonKind'));
+    if (season) reasons.push(t('reasonSeason'));
+    if (time && c.time !== 'any') reasons.push(t('reasonTime'));
+    if (kids && (!spot.kids || spot.kids.level === 'ok')) reasons.push(t('reasonKids'));
+    return { spot: spot, kind: kind, season: season, time: time, reasons: reasons, score: (kind ? 3 : 0) + (season ? 2 : 0) + (time ? 1 : 0) };
+  }).sort(function (a, b) { return b.score - a.score; });
+  var exact = scored.filter(function (r) { return r.kind && r.season && r.time; }).slice(0, 3);
+  var near = exact.length ? [] : scored.filter(function (r) { return r.kind || r.season; }).slice(0, 3);
+  return { exact: exact, near: near };
+}
+
+// ---------- 食事カード ----------
+function staffCards() {
+  var diet = P().diet, allergies = P().allergies;
+  var langNames = allergies.map(function (i) { return L(ALLERGENS[i]); });
+  var jaNames = allergies.map(function (i) { return ALLERGENS[i].ja; });
+  var cards = DIET_ITEMS.filter(function (d) { return diet.indexOf(d.id) !== -1; }).map(function (d) { return { ja: d.ja, meaning: L(d.meaning) }; });
+  if (jaNames.length) cards.push({ ja: ALLERGY_SENTENCE.ja.replace('{list}', jaNames.join('・')), meaning: L(ALLERGY_SENTENCE.meaning).replace('{list}', langNames.join(', ')) });
+  return cards;
+}
+function renderFood() {
+  var diet = P().diet, allergies = P().allergies;
+  var cards = staffCards();
+  app.innerHTML =
+    header(true) +
+    '<main class="wrap narrow">' +
+    '<section class="panel intro"><h1 class="detail-title">' + t('dietTitle') + '</h1>' +
+    '<p class="lead">' + t('dietNote') + '</p></section>' +
+    '<section class="panel"><h2>' + t('dietPick') + '</h2><div class="choices">' +
+    DIET_ITEMS.map(function (d) {
+      var on = diet.indexOf(d.id) !== -1;
+      return '<button type="button" class="chip' + (on ? ' selected' : '') + '" aria-pressed="' + on + '" data-action="diet" data-value="' + d.id + '">' + esc(L(d.label)) + '</button>';
+    }).join('') +
+    '</div><h3>' + t('allergyPick') + '</h3><div class="choices">' +
+    ALLERGENS.map(function (a, i) {
+      var on = allergies.indexOf(i) !== -1;
+      return '<button type="button" class="chip' + (on ? ' selected' : '') + '" aria-pressed="' + on + '" data-action="allergy" data-value="' + i + '">' + esc(L(a)) + '</button>';
+    }).join('') +
+    '</div></section>' +
+    (cards.length
+      ? '<section class="staff-card"><p class="staff-label">' + t('showStaff') + '</p>' +
+        cards.map(function (c) {
+          return '<p class="ja" lang="ja">' + esc(c.ja) + '</p>' + (P().lang === 'ja' ? '' : '<p class="meaning">' + t('meaning') + ': ' + esc(c.meaning) + '</p>');
+        }).join('<hr>') + '</section>'
+      : '<p class="panel muted">' + t('noneSelected') + '</p>') +
+    '</main>';
+}
+
+// ---------- 保存した旅程 ----------
+function renderTrips() {
+  var trips = P().trips.filter(function (trip) { return findSpot(trip.spotId); }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  app.innerHTML =
+    header(true) +
+    '<main class="wrap narrow">' +
+    '<section class="panel intro"><h1 class="detail-title">' + t('myTrips') + '</h1>' +
+    '<p class="muted">' + t('localOnly') + '</p></section>' +
+    (trips.length
+      ? '<ul class="trips">' + trips.map(function (trip) {
+          var spot = findSpot(trip.spotId);
+          var h = hotelById(trip.hotel) || hotelById(spot.hotels[0]);
+          return '<li class="trip"><a class="trip-art" href="#/spot/' + spot.id + '/' + trip.date + '">' + spotImage(spot) + '</a>' +
+            '<a class="trip-body" href="#/spot/' + spot.id + '/' + trip.date + '"><span class="trip-date">' + trip.date + '</span>' +
+            '<b>' + esc(L(spot.name)) + '</b><span class="muted">' + esc(L(h.short || h.name)) + '</span></a>' +
+            '<button type="button" class="ghost" data-action="remove-trip" data-value="' + trip.id + '">' + t('remove') + '</button></li>';
+        }).join('') + '</ul>'
+      : '<p class="panel muted">' + t('noTrips') + '</p>') +
+    '<div class="grid trip-slots">' + dmoSlot(1) + dmoSlot(2) + '</div>' +
+    '</main>';
+}
+
+// ---------- 計測レポート（DMO 向けのデモ） ----------
+function countBy(events, key) {
+  var out = {};
+  events.forEach(function (e) { var k = e[key] || '—'; out[k] = (out[k] || 0) + 1; });
+  return Object.keys(out).map(function (k) { return { key: k, n: out[k] }; }).sort(function (a, b) { return b.n - a.n; });
+}
+function table(rows, label) {
+  if (!rows.length) return '<p class="muted small">' + t('kReportEmpty') + '</p>';
+  var max = rows[0].n;
+  return '<table class="rtable"><tbody>' + rows.map(function (r) {
+    return '<tr><th>' + esc(label ? label(r.key) : r.key) + '</th><td><span class="rbar" style="width:' + Math.max(4, Math.round(r.n / max * 100)) + '%"></span></td><td class="rn">' + r.n + '</td></tr>';
+  }).join('') + '</tbody></table>';
+}
+function renderReport() {
+  var ev = Analytics.events();
+  var users = {};
+  ev.forEach(function (e) { users[e.uid] = 1; });
+  var funnel = ['view_spot', 'save_plan', 'open_directions', 'open_hotel', 'open_place', 'ad_click'];
+  var byName = {};
+  countBy(ev, 'name').forEach(function (r) { byName[r.key] = r.n; });
+  var spotName = function (id) { var s = findSpot(id); return s ? L(s.name) : id; };
+  var consent = Analytics.consent();
+  app.innerHTML =
+    header(true) +
+    '<main class="wrap narrow">' +
+    '<section class="panel intro"><h1 class="detail-title">' + t('kReportTitle') + '</h1>' +
+    '<p class="lead">' + t('kReportLead') + '</p>' +
+    '<p class="muted small">' + t(consent === true ? 'kConsentOn' : consent === false ? 'kConsentOff' : 'kConsentUnset') +
+    ' · ' + t(Analytics.hasEndpoint() ? 'kEndpointOn' : 'kEndpointOff') + '</p>' +
+    '<div class="actions">' +
+    (consent === true ? '<button type="button" class="ghost" data-action="consent" data-value="no">' + t('kConsentWithdraw') + '</button>' : '<button type="button" class="ghost" data-action="consent" data-value="yes">' + t('kConsentYes') + '</button>') +
+    '<button type="button" class="ghost" data-action="csv">⬇ CSV</button>' +
+    '<button type="button" class="ghost" data-action="clear-events">' + t('kClear') + '</button></div></section>' +
+    '<section class="panel"><h2>' + t('kFunnel') + '</h2>' +
+    '<div class="kpis">' + funnel.map(function (k) { return '<div class="kpi"><b>' + (byName[k] || 0) + '</b><span>' + t('kEv_' + k) + '</span></div>'; }).join('') +
+    '<div class="kpi"><b>' + Object.keys(users).length + '</b><span>' + t('kDevices') + '</span></div></div></section>' +
+    '<section class="panel"><h2>' + t('kBySpot') + '</h2>' + table(countBy(ev.filter(function (e) { return e.name === 'view_spot'; }), 'spot'), spotName) + '</section>' +
+    '<section class="panel"><h2>' + t('kBySource') + '</h2>' +
+    '<p class="muted small">' + t('kUtmHelp') + '</p>' + table(countBy(ev, 'src')) + '</section>' +
+    '<section class="panel"><h2>' + t('kByHotel') + '</h2>' + table(countBy(ev.filter(function (e) { return e.name === 'open_hotel'; }), 'hotel'), function (id) { return hotelById(id) ? L(hotelById(id).name) : id; }) + '</section>' +
+    '<section class="panel"><h2>' + t('kByLang') + '</h2>' + table(countBy(ev, 'lang')) + '</section>' +
+    '</main>';
+}
+
+function downloadCsv() {
+  var blob = new Blob(['﻿' + Analytics.toCsv()], { type: 'text/csv' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'viewfirst-kobe-events.csv';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+// ---------- プライバシーポリシー・出典 ----------
+function renderPrivacy() {
+  app.innerHTML = header(true) + '<main class="wrap narrow"><section class="panel intro"><h1 class="detail-title">' + t('kPrivacyTitle') + '</h1>' +
+    ['kPv1', 'kPv2', 'kPv3', 'kPv4', 'kPv5'].map(function (k) { return '<h3>' + t(k + 'h') + '</h3><p>' + t(k) + '</p>'; }).join('') +
+    '<div class="actions"><button type="button" class="ghost" data-action="consent" data-value="no">' + t('kConsentWithdraw') + '</button></div>' +
+    '</section></main>';
+}
+function renderCredits() {
+  var rows = SPOTS.filter(function (s) { return s.photo; }).map(function (s) {
+    return '<li><a class="credit-thumb" href="#/spot/' + s.id + '">' + spotImage(s) + '</a><div><b>' + esc(L(s.name)) + '</b>' +
+      '<p class="muted">“' + esc(s.photo.title) + '” — ' + photoCredit(s.photo) + '</p></div></li>';
+  });
+  app.innerHTML = header(true) + '<main class="wrap narrow"><section class="panel intro"><h1 class="detail-title">' + t('creditsTitle') + '</h1>' +
+    '<p class="muted">' + t('creditsNote') + '</p><ul class="credits">' + rows.join('') + '</ul></section></main>';
+}
+
+// ---------- ルーティング・イベント ----------
+// URL の日付が存在しない（2/30 など）・過去のときは今日に戻し、そのことを画面に出す
+function setDate(str) {
+  var d = parseDate(str);
+  if (d && str >= todayString()) { state.date = str; state.dateError = null; }
+  else { state.dateError = str; state.date = todayString(); }
+}
+
+function render() {
+  if (!P().lang || location.hash === '#/language') { renderLanguage(); return; }
+  document.documentElement.lang = currentLang().html;
+  document.title = 'ViewFirst ' + t('kCity') + ' — ' + t('kSub');
+  var parts = (location.hash.replace(/^#/, '') || '/').split('/');
+  if (parts[1] === 'spot') renderSpot(decodeURIComponent(parts[2] || ''), parts[3]);
+  else if (parts[1] === 'chat') renderChat();
+  else if (parts[1] === 'food') renderFood();
+  else if (parts[1] === 'trips') renderTrips();
+  else if (parts[1] === 'report') renderReport();
+  else if (parts[1] === 'privacy') renderPrivacy();
+  else if (parts[1] === 'credits') renderCredits();
+  else if (!parts[1]) renderHome();
+  else renderNotFound(parts[1]);
+  app.insertAdjacentHTML('beforeend', consentBanner());
+}
+
+window.addEventListener('hashchange', function () { state.dateError = null; state.lastViewed = null; render(); window.scrollTo(0, 0); });
+
+app.addEventListener('click', function (e) {
+  var langBtn = e.target.closest('[data-lang]');
+  if (langBtn) {
+    Store.update(function (p) { p.lang = langBtn.getAttribute('data-lang'); });
+    if (location.hash === '#/language') location.replace(state.returnTo); else render();
+    return;
+  }
+  // 外へ出るリンク（公式サイト・地図・広告枠）の計測
+  var tracked = e.target.closest('[data-track]');
+  if (tracked) {
+    var props = {};
+    ['spot', 'hotel', 'place', 'slot'].forEach(function (k) { if (tracked.getAttribute('data-' + k)) props[k] = tracked.getAttribute('data-' + k); });
+    var m = location.hash.match(/^#\/spot\/([^/]+)/);
+    if (m && !props.spot) props.spot = m[1];
+    Analytics.track(tracked.getAttribute('data-track'), props);
+    return;
+  }
+  var el = e.target.closest('[data-action]');
+  if (!el) return;
+  var action = el.getAttribute('data-action'), value = el.getAttribute('data-value');
+  switch (action) {
+    case 'lang':
+      state.returnTo = location.hash && location.hash !== '#/language' ? location.hash : '#/';
+      location.hash = '#/language';
+      return;
+    case 'consent': Analytics.setConsent(value === 'yes'); break;
+    case 'csv': downloadCsv(); return;
+    case 'clear-events': Analytics.clear(); break;
+    case 'kind': state.chat.kind = value; state.chat.step = 1; break;
+    case 'date-ok': state.chat.step = 2; break;
+    case 'time': state.chat.time = value; state.chat.step = 3; break;
+    case 'party-ok': state.chat.step = 4; Analytics.track('chat_done', { kind: state.chat.kind }); break;
+    case 'restart': state.chat = { step: 0, kind: null, time: null }; break;
+    case 'browse': Store.update(function (p) { p.browse = value; p.category = 'all'; }); break;
+    case 'category': Store.update(function (p) { p.category = value; }); break;
+    case 'hotel':
+      var hv = value.split(':');
+      state.hotel[hv[0]] = hv[1];
+      Analytics.track('pick_hotel', { spot: hv[0], hotel: hv[1] });
+      break;
+    case 'party':
+      var kv = value.split(':');
+      Store.update(function (p) {
+        var min = kv[0] === 'adults' ? 1 : 0;
+        p.party[kv[0]] = Math.max(min, Math.min(20, p.party[kv[0]] + Number(kv[1])));
+      });
+      break;
+    case 'diet': Store.update(function (p) { toggle(p.diet, value); }); break;
+    case 'allergy': Store.update(function (p) { toggle(p.allergies, +value); }); break;
+    case 'save':
+      var d = curDate().str, id = tripId(value, d);
+      var spot = findSpot(value);
+      if (isSaved(value, d)) {
+        Store.update(function (p) { p.trips = p.trips.filter(function (trip) { return trip.id !== id; }); });
+      } else {
+        Store.update(function (p) { p.trips.push({ id: id, spotId: value, date: d, hotel: spotHotel(spot).id, savedAt: new Date().toISOString() }); });
+        Analytics.track('save_plan', { spot: value, hotel: spotHotel(spot).id });
+      }
+      break;
+    case 'remove-trip': Store.update(function (p) { p.trips = p.trips.filter(function (trip) { return trip.id !== value; }); }); break;
+  }
+  render();
+});
+
+app.addEventListener('change', function (e) {
+  if (e.target.id === 'in-season-only') {
+    Store.update(function (p) { p.inSeasonOnly = e.target.checked; });
+    render();
+    return;
+  }
+  if (e.target.id === 'date' && e.target.value) {
+    setDate(e.target.value);
+    var m = location.hash.match(/^#\/spot\/([^/]+)/);
+    if (m) history.replaceState(null, '', '#/spot/' + m[1] + '/' + curDate().str);
+    if (!location.hash.match(/chat/)) render();
+  }
+});
+
+function toggle(list, value) {
+  var i = list.indexOf(value);
+  if (i === -1) list.push(value); else list.splice(i, 1);
+}
+
+render();
