@@ -69,6 +69,15 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   letter-spacing: 0.06em;
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
 }
+.lang-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.32em;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
 .lang-prompt { margin: 0 0 8px; opacity: 0.9; font-size: 0.95rem; }
 .lang-list { display: grid; gap: 12px; width: min(360px, 100%); }
 .lang-option {
@@ -466,6 +475,30 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   border-radius: 999px;
 }
 .ad-bar:hover .ad-cta, .ad-card:hover .ad-cta { background: #FFD08A; }
+
+/* デモ広告: 保存した旅程の画面（体験予約・交通パス） */
+.trip-ads { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 20px; }
+.trip-ad {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: #0F1C28;
+  color: #F4EFE6;
+  text-decoration: none;
+  outline: 1px solid rgba(242, 184, 114, 0.35);
+  outline-offset: -1px;
+  box-shadow: var(--shadow);
+}
+.trip-ad:hover { outline-color: rgba(242, 184, 114, 0.8); }
+.trip-ad:hover .ad-cta { background: #FFD08A; }
+.trip-ad-icon { flex: 0 0 auto; font-size: 1.8rem; line-height: 1; }
+.trip-ad-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.trip-ad b { font-family: var(--serif); font-size: 1.05rem; }
+.trip-ad .ad-lead { margin: 0; }
+.trip-ad-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.trip-ad .ad-cta { font-size: 0.85rem; padding: 6px 14px; }
+.trip-ad .ad-host { margin: 0; }
 
 /* デモ広告: 景色カード5枚ごとに入るカード */
 .ad-card { background: #0F1C28; color: #F4EFE6; outline: 1px solid rgba(242, 184, 114, 0.35); outline-offset: -1px; }

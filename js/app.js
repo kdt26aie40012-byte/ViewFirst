@@ -179,6 +179,25 @@ function siteAdCard(spot) {
   );
 }
 
+// 保存した旅程の画面の広告（旅行中に開く画面なので、体験予約と交通パス）
+var TRIP_ADS = [
+  { key: 'Exp', icon: '🎟', url: 'https://www.japan.travel/en/things-to-do/' },
+  { key: 'Pass', icon: '🚄', url: 'https://japanrailpass.net/' }
+];
+
+function tripAds() {
+  return '<section class="trip-ads">' + TRIP_ADS.map(function (o) {
+    var host = o.url.replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '');
+    return '<a class="trip-ad" href="' + o.url + '" target="_blank" rel="noopener sponsored">' +
+      '<span class="trip-ad-icon" aria-hidden="true">' + o.icon + '</span>' +
+      '<span class="trip-ad-copy"><span class="ad-tag">' + t('adLabel') + '</span>' +
+      '<b>' + esc(t('adTrip' + o.key + 'Headline')) + '</b>' +
+      '<span class="ad-lead">' + esc(t('adTrip' + o.key + 'Lead')) + '</span>' +
+      '<span class="trip-ad-foot"><span class="ad-cta">' + esc(t('adTrip' + o.key + 'Cta')) + ' ↗</span><span class="ad-host">' + esc(host) + '</span></span>' +
+      '</span></a>';
+  }).join('') + '</section>';
+}
+
 // 景色の並びに AD_EVERY 枚ごとに広告をはさむ
 // 広告には直前の AD_EVERY 枚の景色の公式サイトを使い、同じサイトは一覧の中で繰り返さない
 // 公式サイトのある景色がなければ ViewFirst の広告にする
@@ -265,7 +284,7 @@ function spotCard(spot, reasons) {
 function renderLanguage() {
   app.innerHTML =
     '<div class="lang-screen">' +
-    '<h1 class="lang-title">ViewFirst</h1>' +
+    '<h1 class="lang-title">ViewFirst<span class="lang-sub">Japan</span></h1>' +
     '<p class="lang-prompt">Choose your language · 언어 선택 · 選擇語言 · 言語を選択</p>' +
     '<div class="lang-list">' +
     LANGS.map(function (l) {
@@ -664,6 +683,7 @@ function renderTrips() {
             '<button type="button" class="ghost" data-action="remove-trip" data-value="' + trip.id + '">' + t('remove') + '</button></li>';
         }).join('') + '</ul>'
       : '<p class="panel muted">' + t('noTrips') + '</p>') +
+    tripAds() +
     '</main>';
 }
 

@@ -49,6 +49,32 @@ var STRINGS = {
     ja: '見頃・イベント・アクセスの最新情報は公式サイトで。'
   },
   adSiteCta: { en: 'Visit official site', ko: '공식 사이트 보기', zh: '前往官方網站', ja: '公式サイトを見る' },
+  adTripExpHeadline: {
+    en: 'Book experiences near your view',
+    ko: '풍경 근처 체험 예약',
+    zh: '預約風景附近的體驗',
+    ja: '景色の近くで体験を予約'
+  },
+  adTripExpLead: {
+    en: 'Tea ceremony, kimono, cooking classes and local tours, ready for today or tomorrow.',
+    ko: '다도·기모노·요리 교실·현지 투어를 오늘이나 내일로 바로.',
+    zh: '茶道、和服、料理教室與在地導覽，今天明天都能訂。',
+    ja: '茶道・着物・料理教室・現地ツアーを、今日や明日の予定に。'
+  },
+  adTripExpCta: { en: 'Find experiences', ko: '체험 찾기', zh: '尋找體驗', ja: '体験を探す' },
+  adTripPassHeadline: {
+    en: 'Save on trains with a rail pass',
+    ko: '철도 패스로 교통비 절약',
+    zh: '用鐵路周遊券省下車資',
+    ja: '鉄道パスで移動をおトクに'
+  },
+  adTripPassLead: {
+    en: 'Unlimited JR rides, including most shinkansen, for visitors to Japan.',
+    ko: '방일 여행자용, 신칸센을 포함한 JR 열차 무제한 이용.',
+    zh: '訪日旅客專用，可無限次搭乘含新幹線的JR列車。',
+    ja: '訪日旅行者向け。新幹線を含むJR線が乗り放題。'
+  },
+  adTripPassCta: { en: 'See rail passes', ko: '패스 보기', zh: '查看周遊券', ja: 'パスを見る' },
   adQr: { en: 'QR code to the site', ko: '사이트 QR 코드', zh: '網站 QR 碼', ja: 'サイトへのQRコード' },
   tagline: {
     en: 'Pick the view you want to see. We work back from it to plan your stay, food and timing.',
