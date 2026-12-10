@@ -116,6 +116,7 @@ function header(showBack) {
 
 // ---------- デモ広告 ----------
 var AD_URL = 'https://kdt26aie40012-byte.github.io/ViewFirst/';
+var KOBE_URL = 'https://kdt26aie40012-byte.github.io/ViewFirst/kobe/'; // ヘッダーの広告は神戸版へ
 var AD_EVERY = 5; // 景色カード5枚ごとに広告を1枚はさむ
 
 // 広告の夕暮れの湖と山のイラスト（ViewFirst 広告.html と同じ絵）
@@ -136,7 +137,7 @@ var AD_SCENE =
 // ヘッダー（ロゴと「保存した旅程」の間）に置く横長の広告
 function headerAd() {
   return (
-    '<a class="ad-bar" href="' + AD_URL + '" target="_blank" rel="noopener sponsored" aria-label="' + esc(t('adLabel') + ': ' + t('adHeadline')) + '">' +
+    '<a class="ad-bar" href="' + KOBE_URL + '" target="_blank" rel="noopener sponsored" aria-label="' + esc(t('adLabel') + ': ' + t('adHeadline')) + '">' +
     '<span class="ad-thumb">' + AD_SCENE + '</span>' +
     '<span class="ad-tag">' + t('adLabel') + '</span>' +
     '<span class="ad-text">' + esc(t('adHeadline')) + '</span>' +
