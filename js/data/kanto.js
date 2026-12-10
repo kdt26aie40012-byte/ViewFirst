@@ -17,7 +17,7 @@ SPOTS.push(
         ja: '園内はとても広いです。レンタサイクルや園内の列車を使い、混雑に備えて待ち合わせ場所を決めておきましょう。'
       }
     },
-    photo: {"file": "assets/photos/hitachi-nemophila.jpg", "title": "Hitachi Seaside Park 2018", "author": "Kakidai", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Hitachi_Seaside_Park_2018.jpg"},
+    photo: {"file": "assets/photos/hitachi-nemophila.webp", "title": "Hitachi Seaside Park 2018", "author": "Kakidai", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Hitachi_Seaside_Park_2018.jpg"},
     scene: 'grass',
     lat: 36.405, lng: 140.595,
     kinds: ['flowers'],
@@ -78,7 +78,7 @@ SPOTS.push(
         ja: '石段が多く、特に奥宮へは長い階段を上ります。ベビーカーは使いにくいです。'
       }
     },
-    photo: {"file": "assets/photos/nikko-toshogu.jpg", "title": "Nikko toshogu yomeimon gate ver1", "author": "Koichi Sato", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Nikko_toshogu_yomeimon_gate_ver1.jpg"},
+    photo: {"file": "assets/photos/nikko-toshogu.webp", "title": "Nikko toshogu yomeimon gate ver1", "author": "Koichi Sato", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Nikko_toshogu_yomeimon_gate_ver1.jpg"},
     scene: 'town',
     lat: 36.758, lng: 139.599,
     kinds: ['history'],
@@ -140,7 +140,7 @@ SPOTS.push(
         ja: '鳥居は柵のない水際に立っています。階段では小さな子どもと手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/hakone-ashi.jpg", "title": "Lake Ashi & Mt Fuji & Hakone Shrine", "author": "Charlie fong", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Lake_Ashi_%26_Mt_Fuji_%26_Hakone_Shrine.jpg"},
+    photo: {"file": "assets/photos/hakone-ashi.webp", "title": "Lake Ashi & Mt Fuji & Hakone Shrine", "author": "Charlie fong", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Lake_Ashi_%26_Mt_Fuji_%26_Hakone_Shrine.jpg"},
     scene: 'sea',
     lat: 35.205, lng: 139.025,
     kinds: ['history', 'nature'],
@@ -209,7 +209,7 @@ SPOTS.push(
         ja: '境内は平らで歩きやすいです。長谷駅からの道は狭く混み合うので、子どもから目を離さないようにしましょう。'
       }
     },
-    photo: {"file": "assets/photos/kamakura-daibutsu.jpg", "title": "Kamakura Daibutsu 20170210", "author": "Suicasmo", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Kamakura_Daibutsu_20170210.jpg"},
+    photo: {"file": "assets/photos/kamakura-daibutsu.webp", "title": "Kamakura Daibutsu 20170210", "author": "Suicasmo", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Kamakura_Daibutsu_20170210.jpg"},
     scene: 'town',
     lat: 35.317, lng: 139.536,
     kinds: ['history'],
@@ -270,7 +270,7 @@ SPOTS.push(
         ja: '仲見世通りはとても混雑します。小さな子どもと手をつなぎ、待ち合わせ場所を決めておきましょう。'
       }
     },
-    photo: {"file": "assets/photos/sensoji.jpg", "title": "Five-storied pagoda and Sensō-ji Hōzōmon at night, Asakusa, Tokyo, 2016", "author": "DimiTalen", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Five-storied_pagoda_and_Sens%C5%8D-ji_H%C5%8Dz%C5%8Dmon_at_night,_Asakusa,_Tokyo,_2016.jpg"},
+    photo: {"file": "assets/photos/sensoji.webp", "title": "Five-storied pagoda and Sensō-ji Hōzōmon at night, Asakusa, Tokyo, 2016", "author": "DimiTalen", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Five-storied_pagoda_and_Sens%C5%8D-ji_H%C5%8Dz%C5%8Dmon_at_night,_Asakusa,_Tokyo,_2016.jpg"},
     scene: 'night',
     lat: 35.715, lng: 139.797,
     kinds: ['history', 'night'],
@@ -332,7 +332,7 @@ SPOTS.push(
         ja: 'メインの1号路は舗装されていますが、急な所もあります。ケーブルカーやリフトを使うと楽です。'
       }
     },
-    photo: {"file": "assets/photos/takao.jpg", "title": "Gazing at Mount Fuji from Mount Takao, Minami-Asakawamachi, Hachiōji, Tokyo, Japan, 2024 May", "author": "Ximonic (Simo Räsänen)", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Gazing_at_Mount_Fuji_from_Mount_Takao,_Minami-Asakawamachi,_Hachi%C5%8Dji,_Tokyo,_Japan,_2024_May.jpg"},
+    photo: {"file": "assets/photos/takao.webp", "title": "Gazing at Mount Fuji from Mount Takao, Minami-Asakawamachi, Hachiōji, Tokyo, Japan, 2024 May", "author": "Ximonic (Simo Räsänen)", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Gazing_at_Mount_Fuji_from_Mount_Takao,_Minami-Asakawamachi,_Hachi%C5%8Dji,_Tokyo,_Japan,_2024_May.jpg"},
     scene: 'grass',
     lat: 35.625, lng: 139.244,
     kinds: ['clouds', 'nature'],
@@ -393,7 +393,7 @@ SPOTS.push(
         ja: '蔵造りの通りは車が通り、歩道も狭いです。小さな子どもと手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/kawagoe.jpg", "title": "Japan Kawagoe", "author": "Balabd", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Japan_Kawagoe.jpg"},
+    photo: {"file": "assets/photos/kawagoe.webp", "title": "Japan Kawagoe", "author": "Balabd", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Japan_Kawagoe.jpg"},
     scene: 'town',
     lat: 35.925, lng: 139.484,
     kinds: ['history'],
@@ -454,7 +454,7 @@ SPOTS.push(
         ja: '道は平らですが、夜は人が多く、ライトの間は暗くなります。子どもから目を離さないようにしましょう。'
       }
     },
-    photo: {"file": "assets/photos/ashikaga-wisteria.jpg", "title": "Ashikaga Flower Park 03", "author": "Σ64", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0", "page": "https://commons.wikimedia.org/wiki/File:Ashikaga_Flower_Park_03.jpg"},
+    photo: {"file": "assets/photos/ashikaga-wisteria.webp", "title": "Ashikaga Flower Park 03", "author": "Σ64", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0", "page": "https://commons.wikimedia.org/wiki/File:Ashikaga_Flower_Park_03.jpg"},
     scene: 'night',
     lat: 36.315, lng: 139.520,
     kinds: ['flowers', 'night'],
@@ -515,7 +515,7 @@ SPOTS.push(
         ja: '観瀑台には柵がありますが、しぶきで寒く滑りやすいです。上着を持っていきましょう。'
       }
     },
-    photo: {"file": "assets/photos/kegon-falls.jpg", "title": "Kegon Taki", "author": "Jordy Meow", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Kegon_Taki.jpg"},
+    photo: {"file": "assets/photos/kegon-falls.webp", "title": "Kegon Taki", "author": "Jordy Meow", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Kegon_Taki.jpg"},
     scene: 'falls',
     lat: 36.738, lng: 139.502,
     kinds: ['nature'],
@@ -577,7 +577,7 @@ SPOTS.push(
         ja: '湯畑の湯と湯けむりは非常に熱いので、柵の外から見ましょう。強い酸性の湯は目に入るとしみ、子どもには熱い湯船も多いです。'
       }
     },
-    photo: {"file": "assets/photos/kusatsu.jpg", "title": "Yubatake (Kusatsu Onsen)", "author": "おにく", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Yubatake_(Kusatsu_Onsen).jpg"},
+    photo: {"file": "assets/photos/kusatsu.webp", "title": "Yubatake (Kusatsu Onsen)", "author": "おにく", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Yubatake_(Kusatsu_Onsen).jpg"},
     scene: 'onsen',
     lat: 36.623, lng: 138.596,
     kinds: ['onsen', 'night'],
@@ -638,7 +638,7 @@ SPOTS.push(
         ja: '桟橋や海沿いの遊歩道は平らでベビーカーでも歩きやすいですが、夜の水辺は風が強く冷えます。桟橋の端には近づかないようにしましょう。'
       }
     },
-    photo: {"file": "assets/photos/yokohama-minatomirai.jpg", "title": "Views of Minato Mirai 21 from Osanbashi Pier at night 20221211", "author": "Suicasmo", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Views_of_Minato_Mirai_21_from_Osanbashi_Pier_at_night_20221211.jpg"},
+    photo: {"file": "assets/photos/yokohama-minatomirai.webp", "title": "Views of Minato Mirai 21 from Osanbashi Pier at night 20221211", "author": "Suicasmo", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Views_of_Minato_Mirai_21_from_Osanbashi_Pier_at_night_20221211.jpg"},
     scene: 'port',
     lat: 35.452, lng: 139.648,
     kinds: ['night', 'sea'],
@@ -700,7 +700,7 @@ SPOTS.push(
         ja: '丘はゆるやかな坂で、舗装されていない道もあります。ベビーカーでも回れますが、通路から出て花を踏まないようにしましょう。'
       }
     },
-    photo: {"file": "assets/photos/hitsujiyama-shibazakura.jpg", "title": "Saitama Chichibu shibazakura m", "author": "9689tatsuya", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Saitama_Chichibu_shibazakura_m.jpg"},
+    photo: {"file": "assets/photos/hitsujiyama-shibazakura.webp", "title": "Saitama Chichibu shibazakura m", "author": "9689tatsuya", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Saitama_Chichibu_shibazakura_m.jpg"},
     scene: 'grass',
     lat: 35.983, lng: 139.089,
     kinds: ['flowers'],
@@ -761,7 +761,7 @@ SPOTS.push(
         ja: '365段の石段が続くため、ベビーカーは使えません。雨や雪の日は段が滑りやすくなります。'
       }
     },
-    photo: {"file": "assets/photos/ikaho-ishidan.jpg", "title": "Ikaho Onsen Stone Steps", "author": "Qurren", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Ikaho_Onsen_Stone_Steps.jpg"},
+    photo: {"file": "assets/photos/ikaho-ishidan.webp", "title": "Ikaho Onsen Stone Steps", "author": "Qurren", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Ikaho_Onsen_Stone_Steps.jpg"},
     scene: 'onsen',
     lat: 36.495, lng: 138.917,
     kinds: ['onsen', 'history', 'night'],
@@ -823,7 +823,7 @@ SPOTS.push(
         ja: '道は雪や氷に覆われ、河川敷は灯りの間が暗いです。子どもには暖かい服とスノーブーツを。ろうそくの火に近づかないようにしましょう。'
       }
     },
-    photo: {"file": "assets/photos/yunishigawa-kamakura.jpg", "title": "Yunishigawa Kamakura Festival 2023, Sawaguchi Riverbed", "author": "Miyuki Meinaka", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Yunishigawa_Kamakura_Festival_2023,_Sawaguchi_Riverbed.jpg"},
+    photo: {"file": "assets/photos/yunishigawa-kamakura.webp", "title": "Yunishigawa Kamakura Festival 2023, Sawaguchi Riverbed", "author": "Miyuki Meinaka", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Yunishigawa_Kamakura_Festival_2023,_Sawaguchi_Riverbed.jpg"},
     scene: 'night',
     lat: 36.963, lng: 139.589,
     kinds: ['snow', 'onsen', 'night'],

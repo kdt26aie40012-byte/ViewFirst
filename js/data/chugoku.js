@@ -18,7 +18,7 @@ SPOTS.push(
         ja: '島には野生の鹿がいて、食べ物や紙を取ろうとします。おやつはしまっておき、干潮時のぬれた砂浜では子どもから目を離さないでください。'
       }
     },
-    photo: {"file": "assets/photos/itsukushima.jpg", "title": "Itsukushima-jinja torii at sunset, Miyajima, Japan, 20240816 1829 4161", "author": "Jakub Hałun", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Itsukushima-jinja_torii_at_sunset,_Miyajima,_Japan,_20240816_1829_4161.jpg"},
+    photo: {"file": "assets/photos/itsukushima.webp", "title": "Itsukushima-jinja torii at sunset, Miyajima, Japan, 20240816 1829 4161", "author": "Jakub Hałun", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Itsukushima-jinja_torii_at_sunset,_Miyajima,_Japan,_20240816_1829_4161.jpg"},
     scene: 'sea',
     lat: 34.296, lng: 132.319,
     kinds: ['sea', 'history'],
@@ -81,7 +81,7 @@ SPOTS.push(
         ja: '夏は砂がとても熱くなり、大きな砂の丘を登るのは大変です。水と帽子を用意し、暗くなる前に戻りましょう。'
       }
     },
-    photo: {"file": "assets/photos/tottori-dunes.jpg", "title": "Tottori Sunset at the Tottori Sand Dunes 1", "author": "Zairon", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Tottori_Sunset_at_the_Tottori_Sand_Dunes_1.jpg"},
+    photo: {"file": "assets/photos/tottori-dunes.webp", "title": "Tottori Sunset at the Tottori Sand Dunes 1", "author": "Zairon", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Tottori_Sunset_at_the_Tottori_Sand_Dunes_1.jpg"},
     scene: 'grass',
     lat: 35.541, lng: 134.229,
     kinds: ['sea', 'nature'],
@@ -143,7 +143,7 @@ SPOTS.push(
         ja: '岩場の岬には柵のない場所があり、下は荒波です。小さな子どもとは手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/motonosumi.jpg", "title": "Motonosumi-jinja 20190322", "author": "Suicasmo", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Motonosumi-jinja_20190322.jpg"},
+    photo: {"file": "assets/photos/motonosumi.webp", "title": "Motonosumi-jinja 20190322", "author": "Suicasmo", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Motonosumi-jinja_20190322.jpg"},
     scene: 'sea',
     lat: 34.418, lng: 131.064,
     kinds: ['sea', 'history'],
@@ -216,7 +216,7 @@ SPOTS.push(
         ja: '運河の岸は低い石積みで柵がありません。水辺や舟の上では小さな子どもと手をつないでください。'
       }
     },
-    photo: {"file": "assets/photos/kurashiki.jpg", "title": "Kurashiki Bikan historical quarter 20190324", "author": "Suicasmo", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Kurashiki_Bikan_historical_quarter_20190324.jpg"},
+    photo: {"file": "assets/photos/kurashiki.webp", "title": "Kurashiki Bikan historical quarter 20190324", "author": "Suicasmo", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Kurashiki_Bikan_historical_quarter_20190324.jpg"},
     scene: 'town',
     lat: 34.596, lng: 133.772,
     kinds: ['history'],
@@ -265,7 +265,7 @@ SPOTS.push(
     region: 'chugoku',
     pref: CHUGOKU_OKAYAMA,
     kids: { level: 'ok' },
-    photo: {"file": "assets/photos/korakuen.jpg", "title": "Korakuen (japanese garden) and Okayama castle", "author": "Motokoka", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Korakuen_(japanese_garden)_and_Okayama_castle.jpg"},
+    photo: {"file": "assets/photos/korakuen.webp", "title": "Korakuen (japanese garden) and Okayama castle", "author": "Motokoka", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Korakuen_(japanese_garden)_and_Okayama_castle.jpg"},
     scene: 'grass',
     lat: 34.668, lng: 133.935,
     kinds: ['history', 'nature'],
@@ -313,7 +313,7 @@ SPOTS.push(
     region: 'chugoku',
     pref: CHUGOKU_SHIMANE,
     kids: { level: 'ok' },
-    photo: {"file": "assets/photos/izumo-taisha.jpg", "title": "Haiden of Izumo-taisha-1", "author": "Saigen Jiro", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Haiden_of_Izumo-taisha-1.JPG"},
+    photo: {"file": "assets/photos/izumo-taisha.webp", "title": "Haiden of Izumo-taisha-1", "author": "Saigen Jiro", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Haiden_of_Izumo-taisha-1.JPG"},
     scene: 'town',
     lat: 35.402, lng: 132.686,
     kinds: ['history'],
@@ -376,7 +376,7 @@ SPOTS.push(
         ja: '庭園は館内から眺める形式で、中は歩けません。子どもがガラスや作品に触れないよう気をつけてください。'
       }
     },
-    photo: {"file": "assets/photos/adachi-garden.jpg", "title": "Adachi Museum of Art02st3200", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Adachi_Museum_of_Art02st3200.jpg"},
+    photo: {"file": "assets/photos/adachi-garden.webp", "title": "Adachi Museum of Art02st3200", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Adachi_Museum_of_Art02st3200.jpg"},
     scene: 'grass',
     lat: 35.379, lng: 133.193,
     kinds: ['nature'],
@@ -433,7 +433,7 @@ SPOTS.push(
         ja: '遊歩道の外にはとがった石灰岩やくぼ地があり、日陰もほとんどありません。道を外れず、水と帽子を用意しましょう。'
       }
     },
-    photo: {"file": "assets/photos/akiyoshidai.jpg", "title": "Akiyoshidai Yamaguchi Japan", "author": "Flickr user: uesakakohei https://www.flickr.com/people/uesakakohei/", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Akiyoshidai_Yamaguchi_Japan.jpg"},
+    photo: {"file": "assets/photos/akiyoshidai.webp", "title": "Akiyoshidai Yamaguchi Japan", "author": "Flickr user: uesakakohei https://www.flickr.com/people/uesakakohei/", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Akiyoshidai_Yamaguchi_Japan.jpg"},
     scene: 'grass',
     lat: 34.235, lng: 131.307,
     kinds: ['nature'],
@@ -495,7 +495,7 @@ SPOTS.push(
         ja: 'アーチ部分は急な木の段で手すりも低く、下は河原です。橋の上では小さな子どもと手をつないでください。'
       }
     },
-    photo: {"file": "assets/photos/kintaikyo.jpg", "title": "Tenshu of Iwakuni Castle and Kintaikyo Bridge 2", "author": "そらみみ", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Tenshu_of_Iwakuni_Castle_and_Kintaikyo_Bridge_2.jpg"},
+    photo: {"file": "assets/photos/kintaikyo.webp", "title": "Tenshu of Iwakuni Castle and Kintaikyo Bridge 2", "author": "そらみみ", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Tenshu_of_Iwakuni_Castle_and_Kintaikyo_Bridge_2.jpg"},
     scene: 'town',
     lat: 34.168, lng: 132.178,
     kinds: ['history', 'flowers'],
@@ -557,7 +557,7 @@ SPOTS.push(
         ja: '夜明け前の暗い山道を通り、秋冬の朝は冷え込みます。防寒着と明かりを用意しましょう。城までは急な山道です。'
       }
     },
-    photo: {"file": "assets/photos/bitchu-matsuyama.jpg", "title": "Bitchu Matsuyama Casle observatory202111-1", "author": "Jogungagon", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Bitchu_Matsuyama_Casle_observatory202111-1.jpg"},
+    photo: {"file": "assets/photos/bitchu-matsuyama.webp", "title": "Bitchu Matsuyama Casle observatory202111-1", "author": "Jogungagon", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Bitchu_Matsuyama_Casle_observatory202111-1.jpg"},
     scene: 'clouds',
     lat: 34.810, lng: 133.636,
     kinds: ['clouds', 'history'],
@@ -620,7 +620,7 @@ SPOTS.push(
         ja: '道は広く平らでベビーカーでも歩きやすいですが、夏は日陰が少なめです。帽子と水を用意し、子どもが花畑に入らないよう気をつけましょう。'
       }
     },
-    photo: {"file": "assets/photos/sera-kogen-flowers.jpg", "title": "世羅高原農場のチューリップ", "author": "世羅人", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:世羅高原農場のチューリップ.jpg"},
+    photo: {"file": "assets/photos/sera-kogen-flowers.webp", "title": "世羅高原農場のチューリップ", "author": "世羅人", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:世羅高原農場のチューリップ.jpg"},
     scene: 'grass',
     lat: 34.656, lng: 133.025,
     kinds: ['flowers'],
@@ -682,7 +682,7 @@ SPOTS.push(
         ja: '山頂には柵や遊具がありますが、日没後は暗く風も強いことが多いです。上着を用意し、小さな子どもはそばにいさせましょう。'
       }
     },
-    photo: {"file": "assets/photos/hinoyama-kanmon-night.jpg", "title": "Kanmon-yakei2", "author": "Takasunrise0921", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Kanmon-yakei2.jpg"},
+    photo: {"file": "assets/photos/hinoyama-kanmon-night.webp", "title": "Kanmon-yakei2", "author": "Takasunrise0921", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Kanmon-yakei2.jpg"},
     scene: 'night',
     lat: 33.973, lng: 130.959,
     kinds: ['night', 'sea'],

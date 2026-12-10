@@ -4,13 +4,13 @@
 // 景色の写真は数が多いので最初には保存せず、一度表示したものだけ保存する
 // GitHub Pages はファイルを10分間ブラウザに残させるので、取得のたびにサーバーへ更新を確認する（cache: 'no-cache'）
 // 公開するたびに CACHE の番号を上げると、開いている画面も新しい版に自動で切り替わる
-var CACHE = 'viewfirst-v8';
+var CACHE = 'viewfirst-v9';
 var SHELL = [
   './',
   'index.html',
   'manifest.webmanifest',
   'css/style.css',
-  'assets/unkai.jpg',
+  'assets/unkai.webp',
   'assets/icon-512.png',
   'assets/icon.svg',
   'assets/ad-qr.png',

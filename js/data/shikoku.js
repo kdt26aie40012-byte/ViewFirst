@@ -16,7 +16,7 @@ SPOTS.push(
         ja: '観潮船は潮流で揺れます。甲板では子どもを座らせるか、手すりを持たせてください。'
       }
     },
-    photo: {"file": "assets/photos/naruto.jpg", "title": "Naruto whirlpools 20170609-2", "author": "Suicasmo", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Naruto_whirlpools_20170609-2.jpg"},
+    photo: {"file": "assets/photos/naruto.webp", "title": "Naruto whirlpools 20170609-2", "author": "Suicasmo", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Naruto_whirlpools_20170609-2.jpg"},
     scene: 'sea',
     lat: 34.237, lng: 134.652,
     kinds: ['sea', 'nature'],
@@ -78,7 +78,7 @@ SPOTS.push(
         ja: '踏み板の間は大きくすき間があいていて、はるか下に川が見え、橋も揺れます。小さな子どもはしっかり支えてください。怖がる子もいます。'
       }
     },
-    photo: {"file": "assets/photos/iya-kazurabashi.jpg", "title": "紅葉とかずら橋 (Kazurabashi (Iya) in autumn) 22 Nov, 2011 - panoramio", "author": "Hiroaki Kaneko", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:%E7%B4%85%E8%91%89%E3%81%A8%E3%81%8B%E3%81%9A%E3%82%89%E6%A9%8B_(Kazurabashi_(Iya)_in_autumn)_22_Nov,_2011_-_panoramio.jpg"},
+    photo: {"file": "assets/photos/iya-kazurabashi.webp", "title": "紅葉とかずら橋 (Kazurabashi (Iya) in autumn) 22 Nov, 2011 - panoramio", "author": "Hiroaki Kaneko", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:%E7%B4%85%E8%91%89%E3%81%A8%E3%81%8B%E3%81%9A%E3%82%89%E6%A9%8B_(Kazurabashi_(Iya)_in_autumn)_22_Nov,_2011_-_panoramio.jpg"},
     scene: 'falls',
     lat: 33.874, lng: 133.836,
     kinds: ['nature', 'history'],
@@ -141,7 +141,7 @@ SPOTS.push(
         ja: '浜は遠浅で平らですが、潮は満ちてきます。水辺では子どもから目を離さないでください。'
       }
     },
-    photo: {"file": "assets/photos/chichibugahama.jpg", "title": "Chichibugahama sunset 31", "author": "Photos of Japan", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Chichibugahama_sunset_31.jpg"},
+    photo: {"file": "assets/photos/chichibugahama.webp", "title": "Chichibugahama sunset 31", "author": "Photos of Japan", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Chichibugahama_sunset_31.jpg"},
     scene: 'sea',
     lat: 34.200, lng: 133.648,
     kinds: ['sea'],
@@ -210,7 +210,7 @@ SPOTS.push(
         ja: 'お湯は熱めです。小さな子どもは短めに入り、入浴後は水分をとらせてください。'
       }
     },
-    photo: {"file": "assets/photos/dogo-onsen.jpg", "title": "Dogo onsen honkan long exposure", "author": "Japanexperterna.se", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Dogo_onsen_honkan_long_exposure.jpg"},
+    photo: {"file": "assets/photos/dogo-onsen.webp", "title": "Dogo onsen honkan long exposure", "author": "Japanexperterna.se", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Dogo_onsen_honkan_long_exposure.jpg"},
     scene: 'onsen',
     lat: 33.852, lng: 132.786,
     kinds: ['onsen', 'history', 'night'],
@@ -273,7 +273,7 @@ SPOTS.push(
         ja: '全線は長く、橋ごとに上り坂があり、横風も強く吹きます。子ども連れは短い区間を選び、休みながら走りましょう。'
       }
     },
-    photo: {"file": "assets/photos/shimanami.jpg", "title": "Kurushima-Kaikyo Bridge, Seto Inland Sea, Japan", "author": "OKJaguar", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Kurushima-Kaikyo_Bridge,_Seto_Inland_Sea,_Japan.jpg"},
+    photo: {"file": "assets/photos/shimanami.webp", "title": "Kurushima-Kaikyo Bridge, Seto Inland Sea, Japan", "author": "OKJaguar", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Kurushima-Kaikyo_Bridge,_Seto_Inland_Sea,_Japan.jpg"},
     scene: 'sea',
     lat: 34.110, lng: 132.996,
     kinds: ['sea', 'nature'],
@@ -335,7 +335,7 @@ SPOTS.push(
         ja: '遊泳は禁止です。波が強く、浜は急に深くなるので、子どもを波打ち際から十分離してください。'
       }
     },
-    photo: {"file": "assets/photos/katsurahama.jpg", "title": "Kochi Katsurahama Daytime 1", "author": "京浜にけ", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Kochi_Katsurahama_Daytime_1.JPG"},
+    photo: {"file": "assets/photos/katsurahama.webp", "title": "Kochi Katsurahama Daytime 1", "author": "京浜にけ", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Kochi_Katsurahama_Daytime_1.JPG"},
     scene: 'sea',
     lat: 33.497, lng: 133.574,
     kinds: ['sea', 'history'],
@@ -396,7 +396,7 @@ SPOTS.push(
         ja: '沈下橋には欄干がなく、車も通ります。渡るときは子どもと手をつなぎ、端に近づけないでください。'
       }
     },
-    photo: {"file": "assets/photos/shimanto.jpg", "title": "Shimanto sada chinkabashi", "author": "四万十人", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Shimanto_sada_chinkabashi.jpg"},
+    photo: {"file": "assets/photos/shimanto.webp", "title": "Shimanto sada chinkabashi", "author": "四万十人", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Shimanto_sada_chinkabashi.jpg"},
     scene: 'falls',
     lat: 33.032, lng: 132.893,
     kinds: ['nature'],
@@ -457,7 +457,7 @@ SPOTS.push(
         ja: '園路は平らで歩きやすいですが、池の多くに柵がありません。水辺では小さな子どもから目を離さないでください。'
       }
     },
-    photo: {"file": "assets/photos/ritsurin.jpg", "title": "Ritsurin Garden 20170610-3", "author": "Suicasmo", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Ritsurin_Garden_20170610-3.jpg"},
+    photo: {"file": "assets/photos/ritsurin.webp", "title": "Ritsurin Garden 20170610-3", "author": "Suicasmo", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Ritsurin_Garden_20170610-3.jpg"},
     scene: 'grass',
     lat: 34.330, lng: 134.045,
     kinds: ['history', 'nature'],
@@ -512,7 +512,7 @@ SPOTS.push(
         ja: '島は坂が多く、夏は暑くなります。水と帽子を持ち、子どもの休憩を予定に入れましょう。'
       }
     },
-    photo: {"file": "assets/photos/naoshima.jpg", "title": "View west from Naoshima, -15 Aug. 2010 a", "author": "shoyanishikawa from Japan", "license": "CC BY 2.1 jp", "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/deed.en", "page": "https://commons.wikimedia.org/wiki/File:View_west_from_Naoshima,_-15_Aug._2010_a.jpg"},
+    photo: {"file": "assets/photos/naoshima.webp", "title": "View west from Naoshima, -15 Aug. 2010 a", "author": "shoyanishikawa from Japan", "license": "CC BY 2.1 jp", "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/deed.en", "page": "https://commons.wikimedia.org/wiki/File:View_west_from_Naoshima,_-15_Aug._2010_a.jpg"},
     scene: 'sea',
     lat: 34.442, lng: 133.991,
     kinds: ['sea'],
@@ -573,7 +573,7 @@ SPOTS.push(
         ja: '御本宮まで785段の石段があり、急な所もあります。小さな子どもは抱っこが必要になることも。夏は水を持参してください。'
       }
     },
-    photo: {"file": "assets/photos/kotohira.jpg", "title": "Kotohira-gu07n4500", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Kotohira-gu07n4500.jpg"},
+    photo: {"file": "assets/photos/kotohira.webp", "title": "Kotohira-gu07n4500", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Kotohira-gu07n4500.jpg"},
     scene: 'town',
     lat: 34.184, lng: 133.809,
     kinds: ['history'],
@@ -636,7 +636,7 @@ SPOTS.push(
         ja: '山頂の遊歩道は短いですが、山の上はトイレが少なく、桜の時期は滞在時間も決まっています。登る前にトイレを済ませておきましょう。'
       }
     },
-    photo: {"file": "assets/photos/shiudeyama.jpg", "title": "Siundeyama 20200407 01", "author": "Dokudami", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Siundeyama_20200407_01.jpg"},
+    photo: {"file": "assets/photos/shiudeyama.webp", "title": "Siundeyama 20200407 01", "author": "Dokudami", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Siundeyama_20200407_01.jpg"},
     scene: 'sea',
     lat: 34.245, lng: 133.596,
     kinds: ['flowers', 'sea'],

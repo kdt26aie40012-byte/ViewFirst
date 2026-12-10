@@ -115,7 +115,7 @@ http の IP アドレスで開いた場合、画面は使えますが、オフ�
 ### 景色を追加するとき
 
 1. `js/data/<地方>.js` に `SPOTS.push(...)` で追加する。データの形は `js/data/common.js` の説明と既存の景色を参照
-2. 写真は Wikimedia Commons の自由なライセンス（CC BY・CC BY-SA・CC0・パブリックドメイン）のものを、横1280pxに縮小して `assets/photos/<id>.jpg` に置き、`photo` に作品名・撮影者・ライセンスを書く
+2. 写真は Wikimedia Commons の自由なライセンス（CC BY・CC BY-SA・CC0・パブリックドメイン）のものを、横1280pxに縮小・WebP（品質80）に変換して `assets/photos/<id>.webp` に置き、`photo` に作品名・撮影者・ライセンスを書く
 3. `official` に公式サイト（施設・観光協会など）を書く（広告カードに使われます）
 4. 英語の文に `'`（アポストロフィ）を使うときは `\'` と書く（そのままだとファイル全体が読み込めなくなり、その地方の景色がすべて表示されません）
 5. 新しいファイルを作ったときは `index.html` と `sw.js` の `SHELL` にも追記し、`sw.js` の `CACHE` の番号を上げる
@@ -156,8 +156,8 @@ http の IP アドレスで開いた場合、画面は使えますが、オフ�
 - `sw.js` — オフライン対応のサービスワーカー（更新の確認もここで行う）
 - `css/style.css` — スタイル
 - `assets/icon.svg`, `assets/icon-512.png` — アプリのアイコン
-- `assets/unkai.jpg` — 背景写真（下記の出典を参照）
-- `assets/photos/` — 景色の写真（Wikimedia Commons、横1280pxに縮小）
+- `assets/unkai.webp` — 背景写真（下記の出典を参照）
+- `assets/photos/` — 景色の写真（Wikimedia Commons、横1280pxに縮小・WebP）
 - `assets/qr-viewfirst.png` — 公開版を開くQRコード（README 用）
 - `assets/ad-qr.png` — アプリ内の ViewFirst 広告に載せるQRコード（公開版のURL）
 - `assets/readme-banner.png` — README 冒頭の画像（「ViewFirst 広告.html」のデザインをもとに作成）
@@ -168,6 +168,18 @@ http の IP アドレスで開いた場合、画面は使えますが、オフ�
 - `js/sun.js` — 日の出・日の入り計算
 - `js/scenes.js` — 写真が読み込めないときに表示するイラスト
 - `js/app.js` — 画面描画・ルーティング・逆算ロジック・広告
+
+### 画像の形式（WebP）
+
+写真は読み込みを軽くするため、JPEG から WebP に変換しています（2026年12月）。
+
+- 対象：景色の写真101枚（`assets/photos/`）と背景写真（`assets/unkai.webp`）の計102枚
+- 変換：Pillow で品質80・大きさはそのまま（横1280px）。元の JPEG は削除
+- 効果：合計 35.4MB → 24.1MB（約32%減）
+- 写真の場所は `js/data/<地方>.js` の `photo.file`、`css/style.css`、`sw.js` の保存リストで `.webp` に書き換え済み
+- アプリのアイコン（`icon-512.png`）は、ホーム画面のアイコンとして確実に表示されるよう PNG のまま。QRコードと README の画像も小さく、くっきり表示したいので PNG のまま
+- 変換に合わせて `sw.js` の `CACHE` を `viewfirst-v9` に上げ、スマホでも新しい版に切り替わるようにした
+- WebP は現行の主要ブラウザ（iPhone の Safari を含む）で表示できる
 
 ## 写真の出典
 

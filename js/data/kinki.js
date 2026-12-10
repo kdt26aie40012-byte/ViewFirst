@@ -15,7 +15,7 @@ SPOTS.push(
         ja: '夜明け前の立雲峡への道は暗く急です。小さな子ども連れなら、日中に城跡を訪ねましょう。'
       }
     },
-    photo: {"file": "assets/photos/takeda.jpg", "title": "20101106Rituunkyo", "author": "abok", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:20101106Rituunkyo.JPG"},
+    photo: {"file": "assets/photos/takeda.webp", "title": "20101106Rituunkyo", "author": "abok", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:20101106Rituunkyo.JPG"},
     scene: 'clouds',
     lat: 35.300, lng: 134.829,
     kinds: ['clouds', 'history'],
@@ -83,7 +83,7 @@ SPOTS.push(
         ja: '空の駅は地上から高い場所にあります。小さな子どもとは手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/amarube.jpg", "title": "Amarube bridge-Kiha189", "author": "Rsa", "license": "CC BY-SA 3.0", "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Amarube_bridge-Kiha189.jpg"},
+    photo: {"file": "assets/photos/amarube.webp", "title": "Amarube bridge-Kiha189", "author": "Rsa", "license": "CC BY-SA 3.0", "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Amarube_bridge-Kiha189.jpg"},
     scene: 'sea',
     lat: 35.650, lng: 134.555,
     kinds: ['sea'],
@@ -136,7 +136,7 @@ SPOTS.push(
     region: 'kinki',
     pref: HYOGO,
     kids: { level: 'ok' },
-    photo: {"file": "assets/photos/kinosaki.jpg", "title": "161029 Kinosaki Onsen Toyooka Hyogo pref Japan01s", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:161029_Kinosaki_Onsen_Toyooka_Hyogo_pref_Japan01s.jpg"},
+    photo: {"file": "assets/photos/kinosaki.webp", "title": "161029 Kinosaki Onsen Toyooka Hyogo pref Japan01s", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:161029_Kinosaki_Onsen_Toyooka_Hyogo_pref_Japan01s.jpg"},
     scene: 'onsen',
     lat: 35.626, lng: 134.812,
     kinds: ['onsen', 'history', 'night'],
@@ -197,7 +197,7 @@ SPOTS.push(
         ja: '高原は照明がなく、すぐに冷え込みます。子ども連れは暗くなる前に帰りましょう。'
       }
     },
-    photo: {"file": "assets/photos/tonomine.jpg", "title": "Tonomine highland Kamikawa Hyogo pref Japan23bs5", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Tonomine_highland_Kamikawa_Hyogo_pref_Japan23bs5.jpg"},
+    photo: {"file": "assets/photos/tonomine.webp", "title": "Tonomine highland Kamikawa Hyogo pref Japan23bs5", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Tonomine_highland_Kamikawa_Hyogo_pref_Japan23bs5.jpg"},
     scene: 'grass',
     lat: 35.090, lng: 134.720,
     kinds: ['nature'],
@@ -249,7 +249,7 @@ SPOTS.push(
     region: 'kinki',
     pref: HYOGO,
     kids: { level: 'ok' },
-    photo: {"file": "assets/photos/izushi.jpg", "title": "Izushi Toyooka02nt3200", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Izushi_Toyooka02nt3200.jpg"},
+    photo: {"file": "assets/photos/izushi.webp", "title": "Izushi Toyooka02nt3200", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Izushi_Toyooka02nt3200.jpg"},
     scene: 'town',
     lat: 35.460, lng: 134.874,
     kinds: ['history'],
@@ -303,7 +303,7 @@ SPOTS.push(
         ja: '崖から石が落ちることがあります。子どもは柵の内側にいるようにしてください。'
       }
     },
-    photo: {"file": "assets/photos/genbudo.jpg", "title": "玄武洞 Genbudo Cave - panoramio", "author": "iloverjoa", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0", "page": "https://commons.wikimedia.org/wiki/File:%E7%8E%84%E6%AD%A6%E6%B4%9E_Genbudo_Cave_-_panoramio.jpg"},
+    photo: {"file": "assets/photos/genbudo.webp", "title": "玄武洞 Genbudo Cave - panoramio", "author": "iloverjoa", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0", "page": "https://commons.wikimedia.org/wiki/File:%E7%8E%84%E6%AD%A6%E6%B4%9E_Genbudo_Cave_-_panoramio.jpg"},
     scene: 'basalt',
     lat: 35.594, lng: 134.812,
     kinds: ['nature'],
@@ -364,7 +364,7 @@ SPOTS.push(
         ja: '夜の山頂は暗いです。柵の近くでは子どもから目を離さないでください。'
       }
     },
-    photo: {"file": "assets/photos/kikuseidai.jpg", "title": "Kobe Chuo and Suma at night", "author": "Laitr Keiows", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Kobe_Chuo_and_Suma_at_night.jpeg"},
+    photo: {"file": "assets/photos/kikuseidai.webp", "title": "Kobe Chuo and Suma at night", "author": "Laitr Keiows", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Kobe_Chuo_and_Suma_at_night.jpeg"},
     scene: 'night',
     lat: 34.736, lng: 135.211,
     kinds: ['night'],
@@ -425,7 +425,7 @@ SPOTS.push(
         ja: '岸壁の近くでは子どもから目を離さないでください。'
       }
     },
-    photo: {"file": "assets/photos/meriken.jpg", "title": "Meriken Park at night", "author": "Kakidai", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Meriken_Park_at_night.jpg"},
+    photo: {"file": "assets/photos/meriken.webp", "title": "Meriken Park at night", "author": "Kakidai", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Meriken_Park_at_night.jpg"},
     scene: 'port',
     lat: 34.683, lng: 135.189,
     kinds: ['sea', 'night'],
@@ -480,7 +480,7 @@ SPOTS.push(
         ja: '急な石段があり、雨の後は滑りやすいです。小さな子どもとは手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/nunobiki.jpg", "title": "Odaki, from the Nunobiki Falls", "author": "Laitr Keiows", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Odaki,_from_the_Nunobiki_Falls.jpg"},
+    photo: {"file": "assets/photos/nunobiki.webp", "title": "Odaki, from the Nunobiki Falls", "author": "Laitr Keiows", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Odaki,_from_the_Nunobiki_Falls.jpg"},
     scene: 'falls',
     lat: 34.711, lng: 135.196,
     kinds: ['nature'],
@@ -524,7 +524,7 @@ SPOTS.push(
     region: 'kinki',
     pref: HYOGO,
     kids: { level: 'ok' },
-    photo: {"file": "assets/photos/kitano.jpg", "title": "Weathercock House Kobe Kitano Ijinkan 風見鶏の館（旧トーマス住宅）", "author": "Manish Prabhune", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Weathercock_House_Kobe_Kitano_Ijinkan_%E9%A2%A8%E8%A6%8B%E9%B6%8F%E3%81%AE%E9%A4%A8%EF%BC%88%E6%97%A7%E3%83%88%E3%83%BC%E3%83%9E%E3%82%B9%E4%BD%8F%E5%AE%85%EF%BC%89.jpg"},
+    photo: {"file": "assets/photos/kitano.webp", "title": "Weathercock House Kobe Kitano Ijinkan 風見鶏の館（旧トーマス住宅）", "author": "Manish Prabhune", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Weathercock_House_Kobe_Kitano_Ijinkan_%E9%A2%A8%E8%A6%8B%E9%B6%8F%E3%81%AE%E9%A4%A8%EF%BC%88%E6%97%A7%E3%83%88%E3%83%BC%E3%83%9E%E3%82%B9%E4%BD%8F%E5%AE%85%EF%BC%89.jpg"},
     scene: 'ijinkan',
     lat: 34.701, lng: 135.190,
     kinds: ['history'],
@@ -576,7 +576,7 @@ SPOTS.push(
         ja: '路地は狭く坂が多く、車も通ります。小さな子どもの宿泊に条件がある旅館もあるので予約時に確認を。'
       }
     },
-    photo: {"file": "assets/photos/arima.jpg", "title": "Arima Onsen Yumotozaka01s3200", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Arima_Onsen_Yumotozaka01s3200.jpg"},
+    photo: {"file": "assets/photos/arima.webp", "title": "Arima Onsen Yumotozaka01s3200", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Arima_Onsen_Yumotozaka01s3200.jpg"},
     scene: 'onsen',
     lat: 34.797, lng: 135.248,
     kinds: ['onsen', 'history'],
@@ -638,7 +638,7 @@ SPOTS.push(
         ja: '夕方以降は橋や川沿いの遊歩道がとても混み合います。小さな子どもとは手をつなぎ、水辺から離れて歩きましょう。'
       }
     },
-    photo: {"file": "assets/photos/dotonbori-night.jpg", "title": "Glico Man Neon Sign and Ebisubashi Bridge at night", "author": "そらみみ", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Glico_Man_Neon_Sign_and_Ebisubashi_Bridge_at_night.jpg"},
+    photo: {"file": "assets/photos/dotonbori-night.webp", "title": "Glico Man Neon Sign and Ebisubashi Bridge at night", "author": "そらみみ", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Glico_Man_Neon_Sign_and_Ebisubashi_Bridge_at_night.jpg"},
     scene: 'night',
     lat: 34.669, lng: 135.501,
     kinds: ['night'],
@@ -700,7 +700,7 @@ SPOTS.push(
         ja: '集落の道は数キロにわたって急な上り坂が続き、ベビーカーは使いにくいです。上の方では小さな子どもを抱っこする場面もあります。'
       }
     },
-    photo: {"file": "assets/photos/yoshino-sakura.jpg", "title": "吉野山 上千本からの眺め 2013.4.09 - panoramio", "author": "Nankou Oronain (as365n2)", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%90%89%E9%87%8E%E5%B1%B1_%E4%B8%8A%E5%8D%83%E6%9C%AC%E3%81%8B%E3%82%89%E3%81%AE%E7%9C%BA%E3%82%81_2013.4.09_-_panoramio.jpg"},
+    photo: {"file": "assets/photos/yoshino-sakura.webp", "title": "吉野山 上千本からの眺め 2013.4.09 - panoramio", "author": "Nankou Oronain (as365n2)", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%90%89%E9%87%8E%E5%B1%B1_%E4%B8%8A%E5%8D%83%E6%9C%AC%E3%81%8B%E3%82%89%E3%81%AE%E7%9C%BA%E3%82%81_2013.4.09_-_panoramio.jpg"},
     scene: 'grass',
     lat: 34.356, lng: 135.869,
     kinds: ['flowers', 'history'],

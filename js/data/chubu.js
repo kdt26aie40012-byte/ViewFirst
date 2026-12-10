@@ -17,7 +17,7 @@ SPOTS.push(
         ja: '五重塔までは約400段の階段があり、冬は凍ることもあります。子ども連れは時間に余裕をもつか、緩やかな坂道を使いましょう。'
       }
     },
-    photo: {"file": "assets/photos/chureito.jpg", "title": "12-Chureito-pagoda-and-Mount-Fuji-Japan (29677439878)", "author": "Dang Son", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:12-Chureito-pagoda-and-Mount-Fuji-Japan_(29677439878).jpg"},
+    photo: {"file": "assets/photos/chureito.webp", "title": "12-Chureito-pagoda-and-Mount-Fuji-Japan (29677439878)", "author": "Dang Son", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:12-Chureito-pagoda-and-Mount-Fuji-Japan_(29677439878).jpg"},
     scene: 'town',
     lat: 35.501, lng: 138.801,
     kinds: ['clouds', 'history', 'flowers'],
@@ -78,7 +78,7 @@ SPOTS.push(
         ja: '村の道は平らですが、冬は雪と氷に覆われます。子どもは暖かい服装で、車やバスに気をつけましょう。'
       }
     },
-    photo: {"file": "assets/photos/shirakawago.jpg", "title": "Shirakawa-go Full view", "author": "MaedaAkihiko", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Shirakawa-go_Full_view.jpg"},
+    photo: {"file": "assets/photos/shirakawago.webp", "title": "Shirakawa-go Full view", "author": "MaedaAkihiko", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Shirakawa-go_Full_view.jpg"},
     scene: 'town',
     lat: 36.257, lng: 136.906,
     kinds: ['history', 'snow'],
@@ -141,7 +141,7 @@ SPOTS.push(
         ja: '梓川は冷たく流れが速いです。子どもを水際に近づけないでください。河童橋周辺の道はほぼ平らです。'
       }
     },
-    photo: {"file": "assets/photos/kamikochi.jpg", "title": "Kamikochi - Kamikochi6538", "author": "lumoplank", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Kamikochi_-_Kamikochi6538.jpg"},
+    photo: {"file": "assets/photos/kamikochi.webp", "title": "Kamikochi - Kamikochi6538", "author": "lumoplank", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Kamikochi_-_Kamikochi6538.jpg"},
     scene: 'grass',
     lat: 36.251, lng: 137.637,
     kinds: ['clouds', 'nature'],
@@ -211,7 +211,7 @@ SPOTS.push(
         ja: '室堂は標高約2,450m。晴れていても寒く風が強く、雪の照り返しも強烈です。子どもには防寒着、サングラス、日焼け止めを用意しましょう。'
       }
     },
-    photo: {"file": "assets/photos/tateyama-snow-wall.jpg", "title": "室堂雪の大谷01", "author": "くろふね", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%AE%A4%E5%A0%82%E9%9B%AA%E3%81%AE%E5%A4%A7%E8%B0%B701.jpg"},
+    photo: {"file": "assets/photos/tateyama-snow-wall.webp", "title": "室堂雪の大谷01", "author": "くろふね", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%AE%A4%E5%A0%82%E9%9B%AA%E3%81%AE%E5%A4%A7%E8%B0%B701.jpg"},
     scene: 'clouds',
     lat: 36.577, lng: 137.597,
     kinds: ['snow', 'clouds', 'nature'],
@@ -272,7 +272,7 @@ SPOTS.push(
         ja: '園路は広くおおむね緩やかですが、池に柵はありません。水辺では小さな子と手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/kenrokuen.jpg", "title": "Kenroku-en-winter-lantern", "author": "tab2_dawa", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Kenroku-en-winter-lantern.jpg"},
+    photo: {"file": "assets/photos/kenrokuen.webp", "title": "Kenroku-en-winter-lantern", "author": "tab2_dawa", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Kenroku-en-winter-lantern.jpg"},
     scene: 'grass',
     lat: 36.562, lng: 136.662,
     kinds: ['history', 'flowers', 'snow'],
@@ -333,7 +333,7 @@ SPOTS.push(
         ja: '天守内の木の階段は、はしごのように急です。小さな子にはそばで手を貸しましょう。外の城内は平らで歩きやすいです。'
       }
     },
-    photo: {"file": "assets/photos/matsumoto-castle.jpg", "title": "130608 Matsumoto Castle Matsumoto Nagano pref Japan01bs5", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:130608_Matsumoto_Castle_Matsumoto_Nagano_pref_Japan01bs5.jpg"},
+    photo: {"file": "assets/photos/matsumoto-castle.webp", "title": "130608 Matsumoto Castle Matsumoto Nagano pref Japan01bs5", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:130608_Matsumoto_Castle_Matsumoto_Nagano_pref_Japan01bs5.jpg"},
     scene: 'town',
     lat: 36.239, lng: 137.969,
     kinds: ['history'],
@@ -395,7 +395,7 @@ SPOTS.push(
         ja: '森の遊歩道（約30分）は冬は雪と氷に覆われます。サルは野生なので、子どもが触ったり餌をあげたり目を合わせたりしないよう注意し、食べ物はしまっておきましょう。'
       }
     },
-    photo: {"file": "assets/photos/snow-monkeys.jpg", "title": "Onsen Macaque", "author": "Asteiner", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0", "page": "https://commons.wikimedia.org/wiki/File:Onsen_Macaque.JPG"},
+    photo: {"file": "assets/photos/snow-monkeys.webp", "title": "Onsen Macaque", "author": "Asteiner", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0", "page": "https://commons.wikimedia.org/wiki/File:Onsen_Macaque.JPG"},
     scene: 'onsen',
     lat: 36.733, lng: 138.463,
     kinds: ['snow', 'onsen', 'nature'],
@@ -457,7 +457,7 @@ SPOTS.push(
         ja: '古い町並みは平らで歩きやすいですが、狭い道にも車が通り、道の端にはふたのない側溝があります。'
       }
     },
-    photo: {"file": "assets/photos/takayama.jpg", "title": "Sanmachi Takayama02ds3872", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Sanmachi_Takayama02ds3872.jpg"},
+    photo: {"file": "assets/photos/takayama.webp", "title": "Sanmachi Takayama02ds3872", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Sanmachi_Takayama02ds3872.jpg"},
     scene: 'town',
     lat: 36.141, lng: 137.261,
     kinds: ['history'],
@@ -519,7 +519,7 @@ SPOTS.push(
         ja: '湖畔の道は平らですが、岸に柵はなく朝は冷え込みます。水辺では子どもから目を離さないでください。'
       }
     },
-    photo: {"file": "assets/photos/kawaguchiko.jpg", "title": "Autumn leaf color and Mount Fuji from Lake Kawaguchi", "author": "Alpsdake", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Autumn_leaf_color_and_Mount_Fuji_from_Lake_Kawaguchi.jpg"},
+    photo: {"file": "assets/photos/kawaguchiko.webp", "title": "Autumn leaf color and Mount Fuji from Lake Kawaguchi", "author": "Alpsdake", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Autumn_leaf_color_and_Mount_Fuji_from_Lake_Kawaguchi.jpg"},
     scene: 'grass',
     lat: 35.518, lng: 138.752,
     kinds: ['clouds', 'nature', 'flowers'],
@@ -581,7 +581,7 @@ SPOTS.push(
         ja: '砂利の浜は急に深くなり、波が強いこともあります。子どもを波打ち際に近づけないでください。'
       }
     },
-    photo: {"file": "assets/photos/miho-matsubara.jpg", "title": "Miho no Matsubara and Mount Fuji", "author": "Alpsdake", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Miho_no_Matsubara_and_Mount_Fuji.JPG"},
+    photo: {"file": "assets/photos/miho-matsubara.webp", "title": "Miho no Matsubara and Mount Fuji", "author": "Alpsdake", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Miho_no_Matsubara_and_Mount_Fuji.JPG"},
     scene: 'sea',
     lat: 34.999, lng: 138.524,
     kinds: ['clouds', 'sea', 'nature'],
@@ -643,7 +643,7 @@ SPOTS.push(
         ja: '集落は小さくほぼ平らですが、冬は道が雪と氷で覆われます。子どもは暖かい服装にし、深い雪だまりに入らないよう気をつけましょう。'
       }
     },
-    photo: {"file": "assets/photos/gokayama-ainokura.jpg", "title": "View of Ainokura, Gokayama, Nanto, Toyama in a snowy day 1", "author": "そらみみ", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:View_of_Ainokura,_Gokayama,_Nanto,_Toyama_in_a_snowy_day_1.JPG"},
+    photo: {"file": "assets/photos/gokayama-ainokura.webp", "title": "View of Ainokura, Gokayama, Nanto, Toyama in a snowy day 1", "author": "そらみみ", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:View_of_Ainokura,_Gokayama,_Nanto,_Toyama_in_a_snowy_day_1.JPG"},
     scene: 'town',
     lat: 36.428, lng: 136.933,
     kinds: ['snow', 'history'],
@@ -705,7 +705,7 @@ SPOTS.push(
         ja: '共同浴場は小さく、お湯がとても熱いです。先に湯温を確かめ、子どもには水でうめてあげましょう。石畳の路地は狭く緩い坂で、冬は凍ることもあります。'
       }
     },
-    photo: {"file": "assets/photos/shibu-onsen.jpg", "title": "Japan A Night in Shibu Onsen (14012826572)", "author": "Yiannis Theologos Michellis", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Japan_A_Night_in_Shibu_Onsen_(14012826572).jpg"},
+    photo: {"file": "assets/photos/shibu-onsen.webp", "title": "Japan A Night in Shibu Onsen (14012826572)", "author": "Yiannis Theologos Michellis", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Japan_A_Night_in_Shibu_Onsen_(14012826572).jpg"},
     scene: 'onsen',
     lat: 36.735, lng: 138.425,
     kinds: ['onsen', 'night', 'history'],
@@ -767,7 +767,7 @@ SPOTS.push(
         ja: '川沿いの道は平らで歩きやすいですが、まつりの時期は大変混雑し、河原に柵はありません。小さな子とは手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/kawazu-sakura.jpg", "title": "Kawazu river with its famous cherry blossoms - Flickr - odako1", "author": "Koichi Oda", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "page": "https://commons.wikimedia.org/wiki/File:Kawazu_river_with_its_famous_cherry_blossoms_-_Flickr_-_odako1.jpg"},
+    photo: {"file": "assets/photos/kawazu-sakura.webp", "title": "Kawazu river with its famous cherry blossoms - Flickr - odako1", "author": "Koichi Oda", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "page": "https://commons.wikimedia.org/wiki/File:Kawazu_river_with_its_famous_cherry_blossoms_-_Flickr_-_odako1.jpg"},
     scene: 'grass',
     lat: 34.758, lng: 138.985,
     kinds: ['flowers'],

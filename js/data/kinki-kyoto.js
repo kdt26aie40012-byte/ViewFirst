@@ -15,7 +15,7 @@ SPOTS.push(
         ja: '有名な鳥居のトンネルはふもと近くで歩きやすいです。山頂までは長く、石段がたくさんあります。'
       }
     },
-    photo: {"file": "assets/photos/fushimi-inari.jpg", "title": "Double torii path at Fushimi Inari Taisha Shrine, Kyoto, Japan", "author": "Basile Morin", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Double_torii_path_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg"},
+    photo: {"file": "assets/photos/fushimi-inari.webp", "title": "Double torii path at Fushimi Inari Taisha Shrine, Kyoto, Japan", "author": "Basile Morin", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Double_torii_path_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg"},
     scene: 'town',
     lat: 34.967, lng: 135.773,
     kinds: ['history'],
@@ -68,7 +68,7 @@ SPOTS.push(
     region: 'kinki',
     pref: KYOTO_PREF,
     kids: { level: 'ok' },
-    photo: {"file": "assets/photos/arashiyama.jpg", "title": "2021 Sagano Bamboo forest in Arashiyama, Kyoto, Japan", "author": "Naokijp", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:2021_Sagano_Bamboo_forest_in_Arashiyama,_Kyoto,_Japan.jpg"},
+    photo: {"file": "assets/photos/arashiyama.webp", "title": "2021 Sagano Bamboo forest in Arashiyama, Kyoto, Japan", "author": "Naokijp", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:2021_Sagano_Bamboo_forest_in_Arashiyama,_Kyoto,_Japan.jpg"},
     scene: 'grass',
     lat: 35.017, lng: 135.672,
     kinds: ['nature', 'history'],

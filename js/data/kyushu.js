@@ -18,7 +18,7 @@ SPOTS.push(
         ja: '峡谷の遊歩道には急な階段があり、川は深いです。ボートでは子どもに備え付けの救命胴衣を着せましょう。'
       }
     },
-    photo: {"file": "assets/photos/takachiho.jpg", "title": "Takachiho Gorge by boat", "author": "Max Smith", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:Takachiho_Gorge_by_boat.jpg"},
+    photo: {"file": "assets/photos/takachiho.webp", "title": "Takachiho Gorge by boat", "author": "Max Smith", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:Takachiho_Gorge_by_boat.jpg"},
     scene: 'falls',
     lat: 32.702, lng: 131.301,
     kinds: ['nature'],
@@ -80,7 +80,7 @@ SPOTS.push(
         ja: '夜明け前は暗く寒く、風も強いです。展望所には急な斜面に近い場所もあります。子どもは暖かくして手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/daikanbo.jpg", "title": "阿蘇山の雲海", "author": "Truth1974", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:%E9%98%BF%E8%98%87%E5%B1%B1%E3%81%AE%E9%9B%B2%E6%B5%B7.JPG"},
+    photo: {"file": "assets/photos/daikanbo.webp", "title": "阿蘇山の雲海", "author": "Truth1974", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:%E9%98%BF%E8%98%87%E5%B1%B1%E3%81%AE%E9%9B%B2%E6%B5%B7.JPG"},
     scene: 'clouds',
     lat: 32.986, lng: 131.050,
     kinds: ['clouds', 'nature'],
@@ -142,7 +142,7 @@ SPOTS.push(
         ja: '湖のほとりには柵のない場所があります。小さな子どもから目を離さないでください。'
       }
     },
-    photo: {"file": "assets/photos/kinrinko.jpg", "title": "Lake Kinrin with Morning fog", "author": "Tzu-hsun, Hsu", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Lake_Kinrin_with_Morning_fog.jpg"},
+    photo: {"file": "assets/photos/kinrinko.webp", "title": "Lake Kinrin with Morning fog", "author": "Tzu-hsun, Hsu", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Lake_Kinrin_with_Morning_fog.jpg"},
     scene: 'onsen',
     lat: 33.266, lng: 131.370,
     kinds: ['clouds', 'onsen', 'nature'],
@@ -204,7 +204,7 @@ SPOTS.push(
         ja: '水辺やグラスボートでは子どもから目を離さないでください。日差しが強いので帽子と日焼け止めを。'
       }
     },
-    photo: {"file": "assets/photos/kabira.jpg", "title": "Kabira Bay Ishigaki Island40bs3s4592", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Kabira_Bay_Ishigaki_Island40bs3s4592.jpg"},
+    photo: {"file": "assets/photos/kabira.webp", "title": "Kabira Bay Ishigaki Island40bs3s4592", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Kabira_Bay_Ishigaki_Island40bs3s4592.jpg"},
     scene: 'sea',
     lat: 24.453, lng: 124.145,
     kinds: ['sea'],
@@ -274,7 +274,7 @@ SPOTS.push(
         ja: '池の湯は沸騰しており、湯気でもやけどをするおそれがあります。子どもと手をつなぎ、必ず柵の内側にいましょう。'
       }
     },
-    photo: {"file": "assets/photos/beppu-jigoku.jpg", "title": "Beppu Umi-jigoku04n4272", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Beppu_Umi-jigoku04n4272.jpg"},
+    photo: {"file": "assets/photos/beppu-jigoku.webp", "title": "Beppu Umi-jigoku04n4272", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:Beppu_Umi-jigoku04n4272.jpg"},
     scene: 'onsen',
     lat: 33.317, lng: 131.473,
     kinds: ['onsen', 'nature'],
@@ -337,7 +337,7 @@ SPOTS.push(
         ja: '夜の山頂は暗く、風が強いです。子どもには上着を用意しましょう。'
       }
     },
-    photo: {"file": "assets/photos/inasayama.jpg", "title": "Nagasaki night view (49658520116)", "author": "Raita Futo from Tokyo, Japan", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Nagasaki_night_view_(49658520116).jpg"},
+    photo: {"file": "assets/photos/inasayama.webp", "title": "Nagasaki night view (49658520116)", "author": "Raita Futo from Tokyo, Japan", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Nagasaki_night_view_(49658520116).jpg"},
     scene: 'night',
     lat: 32.754, lng: 129.853,
     kinds: ['night'],
@@ -399,7 +399,7 @@ SPOTS.push(
         ja: '山道には滑りやすい岩や木の根、急な所、沢を渡る所があります。山歩きに慣れた子ども向け。水辺では手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/yakushima.jpg", "title": "Shiratani Unsui Gorge 18", "author": "Σ64", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Shiratani_Unsui_Gorge_18.jpg"},
+    photo: {"file": "assets/photos/yakushima.webp", "title": "Shiratani Unsui Gorge 18", "author": "Σ64", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Shiratani_Unsui_Gorge_18.jpg"},
     scene: 'falls',
     lat: 30.384, lng: 130.578,
     kinds: ['nature'],
@@ -461,7 +461,7 @@ SPOTS.push(
         ja: '灰が降っているときは、メガネやマスクで子どもの目や口を守りましょう。'
       }
     },
-    photo: {"file": "assets/photos/sakurajima.jpg", "title": "View of Kagoshima and Sakurajima from Shiroyama", "author": "Christophe95", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:View_of_Kagoshima_and_Sakurajima_from_Shiroyama.jpg"},
+    photo: {"file": "assets/photos/sakurajima.webp", "title": "View of Kagoshima and Sakurajima from Shiroyama", "author": "Christophe95", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:View_of_Kagoshima_and_Sakurajima_from_Shiroyama.jpg"},
     scene: 'town',
     lat: 31.597, lng: 130.552,
     kinds: ['clouds', 'nature'],
@@ -523,7 +523,7 @@ SPOTS.push(
         ja: '梅の季節や正月はとても混みます。子どもから目を離さないでください。'
       }
     },
-    photo: {"file": "assets/photos/dazaifu.jpg", "title": "Dazaifu-tenmanguu1", "author": "酒呑みおやぢ", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Dazaifu-tenmanguu1.jpg"},
+    photo: {"file": "assets/photos/dazaifu.webp", "title": "Dazaifu-tenmanguu1", "author": "酒呑みおやぢ", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Dazaifu-tenmanguu1.jpg"},
     scene: 'town',
     lat: 33.521, lng: 130.535,
     kinds: ['history', 'flowers'],
@@ -586,7 +586,7 @@ SPOTS.push(
         ja: '水辺では子どもから目を離さず、泳ぐのは遊泳できる場所だけに。日差しが強いので帽子と日焼け止めを。'
       }
     },
-    photo: {"file": "assets/photos/kouri-bridge.jpg", "title": "Kouri Bridge (15130568259)", "author": "Takuya ASADA", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Kouri_Bridge_(15130568259).jpg"},
+    photo: {"file": "assets/photos/kouri-bridge.webp", "title": "Kouri Bridge (15130568259)", "author": "Takuya ASADA", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Kouri_Bridge_(15130568259).jpg"},
     scene: 'sea',
     lat: 26.694, lng: 128.004,
     kinds: ['sea'],
@@ -649,7 +649,7 @@ SPOTS.push(
         ja: '夜の山頂は暗く風が強く、街より冷えます。子どもには上着を用意し、展望台の階段では手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/sarakurayama.jpg", "title": "Night Views from Mount Sarakura 20170527-7", "author": "Suicasmo", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Night_Views_from_Mount_Sarakura_20170527-7.jpg"},
+    photo: {"file": "assets/photos/sarakurayama.webp", "title": "Night Views from Mount Sarakura 20170527-7", "author": "Suicasmo", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Night_Views_from_Mount_Sarakura_20170527-7.jpg"},
     scene: 'night',
     lat: 33.847, lng: 130.797,
     kinds: ['night'],
@@ -711,7 +711,7 @@ SPOTS.push(
         ja: '熱いお湯や滑りやすい石の道があります。こども用の入湯手形もあります。小さな子どもの入浴ルールは各旅館に確認しましょう。'
       }
     },
-    photo: {"file": "assets/photos/kurokawa-onsen.jpg", "title": "Street in Kurokawa Onsen", "author": "Tzu-hsun, Hsu", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Street_in_Kurokawa_Onsen.jpg"},
+    photo: {"file": "assets/photos/kurokawa-onsen.webp", "title": "Street in Kurokawa Onsen", "author": "Tzu-hsun, Hsu", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Street_in_Kurokawa_Onsen.jpg"},
     scene: 'onsen',
     lat: 33.078, lng: 131.140,
     kinds: ['onsen', 'nature'],

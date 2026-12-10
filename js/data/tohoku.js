@@ -16,7 +16,7 @@ SPOTS.push(
         ja: '雪道は滑りやすく、すぐ横が川です。小さな子どもから目を離さないようにしましょう。'
       }
     },
-    photo: {"file": "assets/photos/ginzan-onsen.jpg", "title": "Ginzan Onsen - Inns (銀山温泉 - 旅館松本, 昭和館, 銀山川, 八木橋商店, 旅籠いとうや, 能登屋旅館, 旅館永澤平八, かじか庵, 旅館藤屋) (2015-03-07 by Eiji Kikuta @Pixabay 1366873)", "author": "Eiji Kikuta (AG2016) from Sendai, Japan", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Ginzan_Onsen_-_Inns_(%E9%8A%80%E5%B1%B1%E6%B8%A9%E6%B3%89_-_%E6%97%85%E9%A4%A8%E6%9D%BE%E6%9C%AC,_%E6%98%AD%E5%92%8C%E9%A4%A8,_%E9%8A%80%E5%B1%B1%E5%B7%9D,_%E5%85%AB%E6%9C%A8%E6%A9%8B%E5%95%86%E5%BA%97,_%E6%97%85%E7%B1%A0%E3%81%84%E3%81%A8%E3%81%86%E3%82%84,_%E8%83%BD%E7%99%BB%E5%B1%8B%E6%97%85%E9%A4%A8,_%E6%97%85%E9%A4%A8%E6%B0%B8%E6%BE%A4%E5%B9%B3%E5%85%AB,_%E3%81%8B%E3%81%98%E3%81%8B%E5%BA%B5,_%E6%97%85%E9%A4%A8%E8%97%A4%E5%B1%8B)_(2015-03-07_by_Eiji_Kikuta_@Pixabay_1366873).jpg"},
+    photo: {"file": "assets/photos/ginzan-onsen.webp", "title": "Ginzan Onsen - Inns (銀山温泉 - 旅館松本, 昭和館, 銀山川, 八木橋商店, 旅籠いとうや, 能登屋旅館, 旅館永澤平八, かじか庵, 旅館藤屋) (2015-03-07 by Eiji Kikuta @Pixabay 1366873)", "author": "Eiji Kikuta (AG2016) from Sendai, Japan", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Ginzan_Onsen_-_Inns_(%E9%8A%80%E5%B1%B1%E6%B8%A9%E6%B3%89_-_%E6%97%85%E9%A4%A8%E6%9D%BE%E6%9C%AC,_%E6%98%AD%E5%92%8C%E9%A4%A8,_%E9%8A%80%E5%B1%B1%E5%B7%9D,_%E5%85%AB%E6%9C%A8%E6%A9%8B%E5%95%86%E5%BA%97,_%E6%97%85%E7%B1%A0%E3%81%84%E3%81%A8%E3%81%86%E3%82%84,_%E8%83%BD%E7%99%BB%E5%B1%8B%E6%97%85%E9%A4%A8,_%E6%97%85%E9%A4%A8%E6%B0%B8%E6%BE%A4%E5%B9%B3%E5%85%AB,_%E3%81%8B%E3%81%98%E3%81%8B%E5%BA%B5,_%E6%97%85%E9%A4%A8%E8%97%A4%E5%B1%8B)_(2015-03-07_by_Eiji_Kikuta_@Pixabay_1366873).jpg"},
     scene: 'onsen',
     lat: 38.570, lng: 140.530,
     kinds: ['onsen', 'snow', 'history'],
@@ -79,7 +79,7 @@ SPOTS.push(
         ja: '遊歩道はほぼ平坦ですが、流れの速い渓流のすぐ横で滑りやすい所もあります。小さな子どもとは手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/oirase.jpg", "title": "Oirase Stream, Towada-Hachimantai National Park, Japan", "author": "OKJaguar", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Oirase_Stream,_Towada-Hachimantai_National_Park,_Japan.jpg"},
+    photo: {"file": "assets/photos/oirase.webp", "title": "Oirase Stream, Towada-Hachimantai National Park, Japan", "author": "OKJaguar", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Oirase_Stream,_Towada-Hachimantai_National_Park,_Japan.jpg"},
     scene: 'falls',
     lat: 40.540, lng: 140.960,
     kinds: ['nature'],
@@ -141,7 +141,7 @@ SPOTS.push(
         ja: '山頂は非常に寒く風も強いです。子どもにはスキーウェアを着せ、滞在は短めにしましょう。'
       }
     },
-    photo: {"file": "assets/photos/zao-juhyo.jpg", "title": "Snow Monsters, Zao Onsen Ski Resort", "author": "ZAO Ropeway", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Snow_Monsters,_Zao_Onsen_Ski_Resort.jpg"},
+    photo: {"file": "assets/photos/zao-juhyo.webp", "title": "Snow Monsters, Zao Onsen Ski Resort", "author": "ZAO Ropeway", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Snow_Monsters,_Zao_Onsen_Ski_Resort.jpg"},
     scene: 'clouds',
     lat: 38.150, lng: 140.425,
     kinds: ['snow', 'clouds', 'nature'],
@@ -212,7 +212,7 @@ SPOTS.push(
         ja: '家族連れでも回りやすい場所です。桟橋付近や島へ渡る赤い橋では子どもと手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/matsushima.jpg", "title": "Miyagi-Landscape of cherry blossoms and Matsushima Bay-xl", "author": "Makoto_Lab", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Miyagi-Landscape_of_cherry_blossoms_and_Matsushima_Bay-xl.jpg"},
+    photo: {"file": "assets/photos/matsushima.webp", "title": "Miyagi-Landscape of cherry blossoms and Matsushima Bay-xl", "author": "Makoto_Lab", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Miyagi-Landscape_of_cherry_blossoms_and_Matsushima_Bay-xl.jpg"},
     scene: 'sea',
     lat: 38.366, lng: 141.055,
     kinds: ['sea', 'nature'],
@@ -274,7 +274,7 @@ SPOTS.push(
         ja: '平坦で歩きやすい通りです。車も通る道があり、満開の時期は大変混雑します。'
       }
     },
-    photo: {"file": "assets/photos/kakunodate.jpg", "title": "Cherry Trees in Kakunodate - panoramio", "author": "Koichi Shibata", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Cherry_Trees_in_Kakunodate_-_panoramio.jpg"},
+    photo: {"file": "assets/photos/kakunodate.webp", "title": "Cherry Trees in Kakunodate - panoramio", "author": "Koichi Shibata", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Cherry_Trees_in_Kakunodate_-_panoramio.jpg"},
     scene: 'town',
     lat: 39.597, lng: 140.563,
     kinds: ['flowers', 'history'],
@@ -337,7 +337,7 @@ SPOTS.push(
         ja: '園内の道は広いものの、まつり期間は大変混雑し、すぐそばに堀があります。暗くなってからは子どもから目を離さないで。'
       }
     },
-    photo: {"file": "assets/photos/hirosaki-sakura.jpg", "title": "Cherry blossoms along the moat of Hirosaki Castle at night 20260420a", "author": "掬茶", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Cherry_blossoms_along_the_moat_of_Hirosaki_Castle_at_night_20260420a.jpg"},
+    photo: {"file": "assets/photos/hirosaki-sakura.webp", "title": "Cherry blossoms along the moat of Hirosaki Castle at night 20260420a", "author": "掬茶", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Cherry_blossoms_along_the_moat_of_Hirosaki_Castle_at_night_20260420a.jpg"},
     scene: 'night',
     lat: 40.607, lng: 140.464,
     kinds: ['flowers', 'night', 'history'],
@@ -400,7 +400,7 @@ SPOTS.push(
         ja: '急な山肌に不ぞろいな石段が約1,000段続き、上部には切り立った崖もあります。ベビーカーは不可、小さな子は抱っこが必要になることも。'
       }
     },
-    photo: {"file": "assets/photos/yamadera.jpg", "title": "Yamadera autumn (51967749247)", "author": "Raita Futo from Tokyo, Japan", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Yamadera_autumn_(51967749247).jpg"},
+    photo: {"file": "assets/photos/yamadera.webp", "title": "Yamadera autumn (51967749247)", "author": "Raita Futo from Tokyo, Japan", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Yamadera_autumn_(51967749247).jpg"},
     scene: 'basalt',
     lat: 38.313, lng: 140.437,
     kinds: ['history', 'nature'],
@@ -463,7 +463,7 @@ SPOTS.push(
         ja: '森の遊歩道は木の根や緩い起伏があり、柵のない池の縁もあります。小さな子どもとは手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/goshikinuma.jpg", "title": "Autumn colours at Goshikinuma (37146437564)", "author": "Raita Futo from Tokyo, Japan", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Autumn_colours_at_Goshikinuma_(37146437564).jpg"},
+    photo: {"file": "assets/photos/goshikinuma.webp", "title": "Autumn colours at Goshikinuma (37146437564)", "author": "Raita Futo from Tokyo, Japan", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Autumn_colours_at_Goshikinuma_(37146437564).jpg"},
     scene: 'grass',
     lat: 37.651, lng: 140.085,
     kinds: ['nature'],
@@ -526,7 +526,7 @@ SPOTS.push(
         ja: '参道の月見坂は長めの急な坂道です。ベビーカーでは大変です。'
       }
     },
-    photo: {"file": "assets/photos/chusonji.jpg", "title": "230728 Chusonji Hiraizumi Iwate pref Japan01s3", "author": "663highland", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:230728_Chusonji_Hiraizumi_Iwate_pref_Japan01s3.jpg"},
+    photo: {"file": "assets/photos/chusonji.webp", "title": "230728 Chusonji Hiraizumi Iwate pref Japan01s3", "author": "663highland", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:230728_Chusonji_Hiraizumi_Iwate_pref_Japan01s3.jpg"},
     scene: 'grass',
     lat: 39.001, lng: 141.100,
     kinds: ['history', 'nature'],
@@ -587,7 +587,7 @@ SPOTS.push(
         ja: 'お湯は熱めで床が滑りやすく、道は深い雪に埋もれることもあります。小さな子には向かない露天風呂もあります。'
       }
     },
-    photo: {"file": "assets/photos/nyuto-onsen.jpg", "title": "Nyuto Onsen - NyutoOnsen7047", "author": "lumoplank", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nyuto_Onsen_-_NyutoOnsen7047.jpg"},
+    photo: {"file": "assets/photos/nyuto-onsen.webp", "title": "Nyuto Onsen - NyutoOnsen7047", "author": "lumoplank", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nyuto_Onsen_-_NyutoOnsen7047.jpg"},
     scene: 'onsen',
     lat: 39.805, lng: 140.770,
     kinds: ['onsen', 'snow', 'nature'],
@@ -650,7 +650,7 @@ SPOTS.push(
         ja: '踏み固められた雪道は滑りやすく、見晴台への石段は急で凍っています。小さな子どもとは手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/ouchi-juku-snow.jpg", "title": "雪の大内宿01", "author": "くろふね", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E3%81%AE%E5%A4%A7%E5%86%85%E5%AE%BF01.jpg"},
+    photo: {"file": "assets/photos/ouchi-juku-snow.webp", "title": "雪の大内宿01", "author": "くろふね", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E3%81%AE%E5%A4%A7%E5%86%85%E5%AE%BF01.jpg"},
     scene: 'town',
     lat: 37.334, lng: 139.861,
     kinds: ['snow', 'history'],
@@ -712,7 +712,7 @@ SPOTS.push(
         ja: '子どももかまくらに招き入れてもらえますが、夜はとても寒く道も凍ります。暖かい服装で出かけましょう。'
       }
     },
-    photo: {"file": "assets/photos/yokote-kamakura.jpg", "title": "Kamakura at Yokote Castle 202402", "author": "Rarisan", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Kamakura_at_Yokote_Castle_202402.jpg"},
+    photo: {"file": "assets/photos/yokote-kamakura.webp", "title": "Kamakura at Yokote Castle 202402", "author": "Rarisan", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Kamakura_at_Yokote_Castle_202402.jpg"},
     scene: 'night',
     lat: 39.308, lng: 140.567,
     kinds: ['snow', 'night', 'history'],

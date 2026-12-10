@@ -15,7 +15,7 @@ SPOTS.push(
         ja: '池のまわりの遊歩道から外れず、小さな子どもは水辺に近づけないようにしましょう。'
       }
     },
-    photo: {"file": "assets/photos/aoiike.jpg", "title": "Aoi-ike 20230712 01", "author": "LR0725", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Aoi-ike_20230712_01.jpg"},
+    photo: {"file": "assets/photos/aoiike.webp", "title": "Aoi-ike 20230712 01", "author": "LR0725", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Aoi-ike_20230712_01.jpg"},
     scene: 'falls',
     lat: 43.494, lng: 142.614,
     kinds: ['nature'],
@@ -69,7 +69,7 @@ SPOTS.push(
     region: 'hokkaido',
     pref: HOKKAIDO_PREF,
     kids: { level: 'ok' },
-    photo: {"file": "assets/photos/furano-lavender.jpg", "title": "Tomita Farm and Mt Tokachi in the morning (52278216684)", "author": "Big Ben in Japan from Kawasaki, Japan", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "page": "https://commons.wikimedia.org/wiki/File:Tomita_Farm_and_Mt_Tokachi_in_the_morning_(52278216684).jpg"},
+    photo: {"file": "assets/photos/furano-lavender.webp", "title": "Tomita Farm and Mt Tokachi in the morning (52278216684)", "author": "Big Ben in Japan from Kawasaki, Japan", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "page": "https://commons.wikimedia.org/wiki/File:Tomita_Farm_and_Mt_Tokachi_in_the_morning_(52278216684).jpg"},
     scene: 'grass',
     lat: 43.418, lng: 142.427,
     kinds: ['flowers'],
@@ -132,7 +132,7 @@ SPOTS.push(
         ja: '運河沿いの散策路は水面に近いので、小さな子どもとは手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/otaru-canal.jpg", "title": "Otaru-Unga", "author": "Sh1019", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Otaru-Unga.jpg"},
+    photo: {"file": "assets/photos/otaru-canal.webp", "title": "Otaru-Unga", "author": "Sh1019", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Otaru-Unga.jpg"},
     scene: 'night',
     lat: 43.199, lng: 141.001,
     kinds: ['night', 'history'],
@@ -198,7 +198,7 @@ SPOTS.push(
         ja: '展望台は高い外輪山の上にあります。子どもは柵の内側で。夏でも寒く風が強いことがあるので、上着を用意しましょう。'
       }
     },
-    photo: {"file": "assets/photos/mashu.jpg", "title": "Hokkaido, Japan, Lake Mashū, 2008", "author": "Miya.m", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Hokkaido,_Japan,_Lake_Mash%C5%AB,_2008.jpg"},
+    photo: {"file": "assets/photos/mashu.webp", "title": "Hokkaido, Japan, Lake Mashū, 2008", "author": "Miya.m", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Hokkaido,_Japan,_Lake_Mash%C5%AB,_2008.jpg"},
     scene: 'sea',
     lat: 43.567, lng: 144.515,
     kinds: ['nature', 'clouds'],
@@ -260,7 +260,7 @@ SPOTS.push(
         ja: 'ヒグマの生息地です。小さな子ども連れは高架木道を利用しましょう。地上遊歩道は季節ごとにルールがあり、ガイド同行が必要な時期もあります。'
       }
     },
-    photo: {"file": "assets/photos/shiretoko-goko.jpg", "title": "140829 Ichiko of Shiretoko Goko Lakes Hokkaido Japan01s5", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:140829_Ichiko_of_Shiretoko_Goko_Lakes_Hokkaido_Japan01s5.jpg"},
+    photo: {"file": "assets/photos/shiretoko-goko.webp", "title": "140829 Ichiko of Shiretoko Goko Lakes Hokkaido Japan01s5", "author": "663highland", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "page": "https://commons.wikimedia.org/wiki/File:140829_Ichiko_of_Shiretoko_Goko_Lakes_Hokkaido_Japan01s5.jpg"},
     scene: 'grass',
     lat: 44.121, lng: 145.084,
     kinds: ['nature', 'clouds'],
@@ -321,7 +321,7 @@ SPOTS.push(
         ja: '日没前後の山頂は混み合い、風も冷たくなります。子どもから目を離さず、上着を用意しましょう。'
       }
     },
-    photo: {"file": "assets/photos/hakodate-night.jpg", "title": "Hokkaido Hakodate night view xl", "author": "洞内定晴", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Hokkaido_Hakodate_night_view_xl.jpg"},
+    photo: {"file": "assets/photos/hakodate-night.webp", "title": "Hokkaido Hakodate night view xl", "author": "洞内定晴", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Hokkaido_Hakodate_night_view_xl.jpg"},
     scene: 'night',
     lat: 41.759, lng: 140.704,
     kinds: ['night', 'sea'],
@@ -376,7 +376,7 @@ SPOTS.push(
     region: 'hokkaido',
     pref: HOKKAIDO_PREF,
     kids: { level: 'ok' },
-    photo: {"file": "assets/photos/shikisai-no-oka.jpg", "title": "展望花畑 四季彩の丘", "author": "T-konno", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%B1%95%E6%9C%9B%E8%8A%B1%E7%95%91_%E5%9B%9B%E5%AD%A3%E5%BD%A9%E3%81%AE%E4%B8%98.jpg"},
+    photo: {"file": "assets/photos/shikisai-no-oka.webp", "title": "展望花畑 四季彩の丘", "author": "T-konno", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%B1%95%E6%9C%9B%E8%8A%B1%E7%95%91_%E5%9B%9B%E5%AD%A3%E5%BD%A9%E3%81%AE%E4%B8%98.jpg"},
     scene: 'grass',
     lat: 43.523, lng: 142.479,
     kinds: ['flowers'],
@@ -438,7 +438,7 @@ SPOTS.push(
         ja: '湖畔の遊歩道には柵のない場所もあります。水辺では小さな子どもと手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/toya.jpg", "title": "Hokkaido-Toya Lake-xl", "author": "洞爺湖町", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Hokkaido-Toya_Lake-xl.jpg"},
+    photo: {"file": "assets/photos/toya.webp", "title": "Hokkaido-Toya Lake-xl", "author": "洞爺湖町", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Hokkaido-Toya_Lake-xl.jpg"},
     scene: 'sea',
     lat: 42.566, lng: 140.818,
     kinds: ['nature', 'onsen'],
@@ -500,7 +500,7 @@ SPOTS.push(
         ja: '遊歩道のすぐそばに噴気や熱湯があり、硫黄のにおいも強めです。子どもとは手をつなぎ、遊歩道から出ないようにしましょう。'
       }
     },
-    photo: {"file": "assets/photos/noboribetsu.jpg", "title": "Jigokudani (Hell Valley), Noboribetsu Onsen, Hokkaido, April 2023 05", "author": "Calistemon", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Jigokudani_(Hell_Valley),_Noboribetsu_Onsen,_Hokkaido,_April_2023_05.jpg"},
+    photo: {"file": "assets/photos/noboribetsu.webp", "title": "Jigokudani (Hell Valley), Noboribetsu Onsen, Hokkaido, April 2023 05", "author": "Calistemon", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Jigokudani_(Hell_Valley),_Noboribetsu_Onsen,_Hokkaido,_April_2023_05.jpg"},
     scene: 'onsen',
     lat: 42.497, lng: 141.149,
     kinds: ['onsen', 'nature'],
@@ -562,7 +562,7 @@ SPOTS.push(
         ja: '夏でも早朝の山の上は肌寒いので、暖かい服を。展望デッキでは子どもを柵の内側に。'
       }
     },
-    photo: {"file": "assets/photos/tomamu-unkai.jpg", "title": "UNKAI TERRACE", "author": "Kentaro Ohno", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:UNKAI_TERRACE.jpg"},
+    photo: {"file": "assets/photos/tomamu-unkai.webp", "title": "UNKAI TERRACE", "author": "Kentaro Ohno", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:UNKAI_TERRACE.jpg"},
     scene: 'clouds',
     lat: 43.067, lng: 142.646,
     kinds: ['clouds'],
@@ -623,7 +623,7 @@ SPOTS.push(
         ja: '夕方以降は会場がとても混み、足元も凍っています。小さな子どもとは手をつなぎ、しっかり防寒して、ときどき屋内で休みましょう。'
       }
     },
-    photo: {"file": "assets/photos/sapporo-snow-festival.jpg", "title": "SapporoFestival8", "author": "Materialscientist", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:SapporoFestival8.JPG"},
+    photo: {"file": "assets/photos/sapporo-snow-festival.webp", "title": "SapporoFestival8", "author": "Materialscientist", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:SapporoFestival8.JPG"},
     scene: 'night',
     lat: 43.060, lng: 141.351,
     kinds: ['snow', 'night'],
@@ -685,7 +685,7 @@ SPOTS.push(
         ja: '日が暮れると湖畔はとても寒く、足元も滑ります。子どもはしっかり防寒し、氷のすべり台や階段では手をつなぎましょう。'
       }
     },
-    photo: {"file": "assets/photos/shikotsu-hyoto.jpg", "title": "千歳・支笏湖氷濤まつり2015（Lake Shikotsu Ice Festival 2015） - panoramio (3)", "author": "t-konno", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A2015%EF%BC%88Lake_Shikotsu_Ice_Festival_2015%EF%BC%89_-_panoramio_(3).jpg"},
+    photo: {"file": "assets/photos/shikotsu-hyoto.webp", "title": "千歳・支笏湖氷濤まつり2015（Lake Shikotsu Ice Festival 2015） - panoramio (3)", "author": "t-konno", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A2015%EF%BC%88Lake_Shikotsu_Ice_Festival_2015%EF%BC%89_-_panoramio_(3).jpg"},
     scene: 'night',
     lat: 42.775, lng: 141.404,
     kinds: ['snow', 'night', 'nature'],
