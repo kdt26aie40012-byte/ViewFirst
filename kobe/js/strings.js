@@ -146,6 +146,20 @@
       zh: '若照上述時間停留，將趕不上末班。',
       ja: '上の時間まで景色を見ていると、最終便に間に合いません。'
     },
+    kCardClosed: { en: 'Service or venue closed this day', ko: '이날 운휴·휴무 있음', zh: '當天有停駛或休館', ja: 'この日は運休・休業あり' },
+    kCardLast: { en: 'Watch the last service back', ko: '돌아오는 막차 주의', zh: '注意回程末班', ja: '帰りの最終便に注意' },
+    kStayFit: {
+      en: 'To catch the last service, you can stay at the view for about {n} min.',
+      ko: '막차에 맞추면 풍경을 볼 수 있는 시간은 약 {n}분입니다.',
+      zh: '若要趕上末班，可欣賞風景的時間約 {n} 分鐘。',
+      ja: '最終便に合わせると、景色を見られるのは約{n}分です。'
+    },
+    kStayNone: {
+      en: 'Even leaving right after you arrive, you would miss the last service back.',
+      ko: '도착하자마자 출발해도 돌아오는 막차를 놓칩니다.',
+      zh: '即使抵達後立刻離開，也趕不上回程末班。',
+      ja: '着いてすぐ戻っても、帰りの最終便に間に合いません。'
+    },
     kMissLastWarn: {
       en: 'Shorten your stay at the viewpoint, or arrange a taxi for the way back.',
       ko: '전망 지점 체류 시간을 줄이거나 돌아올 때 택시를 이용하세요.',

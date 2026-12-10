@@ -141,13 +141,31 @@ function photoCredit(photo) {
     '<a href="' + esc(photo.licenseUrl) + '" target="_blank" rel="noopener">' + esc(photo.license) + '</a> / Wikimedia Commons';
 }
 
+// 一覧のカードに、その日の運休・休業や最終便の注意を出す（詳細を開かなくても分かるように）
+function dayStatus(spot, date, hotel) {
+  var plan = buildPlan(spot, hotel || spotHotel(spot), date);
+  if (plan.transitProblem || plan.ret.closed || (spot.venue && plan.venue && plan.venue.closed)) return 'closed';
+  return plan.missLast ? 'last' : '';
+}
+function dayBadge(spot, date, hotel) {
+  var st = dayStatus(spot, date, hotel);
+  if (st === 'closed') return '<span class="badge danger">⚠ ' + t('kCardClosed') + '</span>';
+  if (st === 'last') return '<span class="badge caution">⚠ ' + t('kCardLast') + '</span>';
+  return '';
+}
+// 並び順：見頃でその日に行ける景色 → 見頃だが運休などあり → 見頃外
+function spotRank(spot, date) {
+  var ok = inSeason(spot, date.m);
+  return (ok ? 2 : 0) + (dayStatus(spot, date) === 'closed' ? 0 : 1);
+}
+
 function spotCard(spot, reasons) {
   var date = curDate();
   var ok = inSeason(spot, date.m);
   return (
     '<a class="card" href="#/spot/' + spot.id + '">' +
     '<div class="art">' + spotImage(spot) +
-    '<div class="badges"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span>' + kidsBadge(spot) + '</div></div>' +
+    '<div class="badges"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span>' + kidsBadge(spot) + dayBadge(spot, date) + '</div></div>' +
     '<div class="card-body"><p class="area">' + esc(L(spot.area)) + ' · ' + t('time_' + spot.time) + '</p>' +
     '<h3>' + esc(L(spot.name)) + '</h3>' +
     '<p class="card-route">' + esc(routeSummary(spot)) + '</p>' +
@@ -227,8 +245,9 @@ function renderHome() {
   var b = browseState();
   var month = curDate().m;
   var pool = b.inSeasonOnly ? SPOTS.filter(function (s) { return inSeason(s, month); }) : SPOTS;
+  var d0 = curDate();
   var list = pool.filter(function (s) { return inCategory(s, b); }).sort(function (x, y) {
-    return (inSeason(y, month) ? 1 : 0) - (inSeason(x, month) ? 1 : 0);
+    return spotRank(y, d0) - spotRank(x, d0);
   });
   var label = function (id) { return id === 'all' ? t('allViews') : t((b.mode === 'kind' ? 'kind_' : 'season_') + id); };
   var lines = {};
@@ -303,7 +322,7 @@ function timeline(spot, plan, hotel) {
     items.push({
       at: plan.ret.latest, order: 5, cls: plan.missLast ? 'tl-problem' : 'tl-last',
       html: '<b>' + t('kLatestBack') + '</b><p class="muted">' + (plan.ret.limitBy ? t('kLimitBy', { line: L(plan.ret.limitBy.name) }) : '') + '</p>' +
-        (plan.missLast ? '<p class="leg-problem">⚠ ' + t('kMissLast') + '</p>' : '')
+        (plan.missLast ? '<p class="leg-problem">⚠ ' + t('kMissLast') + (/^(ja|zh)$/.test(P().lang) ? '' : ' ') + (plan.ret.latest > plan.target ? t('kStayFit', { n: plan.ret.latest - plan.target }) : t('kStayNone')) + '</p>' : '')
     });
   }
   var html = items.sort(function (a, b) { return a.at - b.at || a.order - b.order; }).map(function (i) {
@@ -517,14 +536,15 @@ function rankSpots() {
   var scored = pool.map(function (spot) {
     var kind = spot.kinds.indexOf(c.kind) !== -1, season = inSeason(spot, month);
     var time = c.time === 'any' || spot.time === c.time;
+    var open = dayStatus(spot, curDate()) !== 'closed';
     var reasons = [];
     if (kind) reasons.push(t('reasonKind'));
     if (season) reasons.push(t('reasonSeason'));
     if (time && c.time !== 'any') reasons.push(t('reasonTime'));
     if (kids && (!spot.kids || spot.kids.level === 'ok')) reasons.push(t('reasonKids'));
-    return { spot: spot, kind: kind, season: season, time: time, reasons: reasons, score: (kind ? 3 : 0) + (season ? 2 : 0) + (time ? 1 : 0) };
+    return { spot: spot, kind: kind, season: season, time: time, reasons: reasons, open: open, score: (kind ? 3 : 0) + (season ? 2 : 0) + (time ? 1 : 0) + (open ? 2 : 0) };
   }).sort(function (a, b) { return b.score - a.score; });
-  var exact = scored.filter(function (r) { return r.kind && r.season && r.time; }).slice(0, 3);
+  var exact = scored.filter(function (r) { return r.kind && r.season && r.time && r.open; }).slice(0, 3);
   var near = exact.length ? [] : scored.filter(function (r) { return r.kind || r.season; }).slice(0, 3);
   return { exact: exact, near: near };
 }
@@ -578,9 +598,12 @@ function renderTrips() {
       ? '<ul class="trips">' + trips.map(function (trip) {
           var spot = findSpot(trip.spotId);
           var h = hotelById(trip.hotel) || hotelById(spot.hotels[0]);
+          var td = parseDate(trip.date);
+          var leave = td ? t('leaveAt') + ' ' + formatMinutes(buildPlan(spot, h, td).out.depart) + ' · ' : '';
           return '<li class="trip"><a class="trip-art" href="#/spot/' + spot.id + '/' + trip.date + '">' + spotImage(spot) + '</a>' +
             '<a class="trip-body" href="#/spot/' + spot.id + '/' + trip.date + '"><span class="trip-date">' + trip.date + '</span>' +
-            '<b>' + esc(L(spot.name)) + '</b><span class="muted">' + esc(L(h.short || h.name)) + '</span></a>' +
+            '<b>' + esc(L(spot.name)) + '</b><span class="muted">' + leave + esc(L(h.short || h.name)) + '</span>' +
+            (td ? '<span class="trip-badges">' + dayBadge(spot, td, h) + '</span>' : '') + '</a>' +
             '<button type="button" class="ghost" data-action="remove-trip" data-value="' + trip.id + '">' + t('remove') + '</button></li>';
         }).join('') + '</ul>'
       : '<p class="panel muted">' + t('noTrips') + '</p>') +
@@ -628,7 +651,7 @@ function renderReport() {
     '<section class="panel"><h2>' + t('kBySource') + '</h2>' +
     '<p class="muted small">' + t('kUtmHelp') + '</p>' + table(countBy(ev, 'src')) + '</section>' +
     '<section class="panel"><h2>' + t('kByHotel') + '</h2>' + table(countBy(ev.filter(function (e) { return e.name === 'open_hotel'; }), 'hotel'), function (id) { return hotelById(id) ? L(hotelById(id).name) : id; }) + '</section>' +
-    '<section class="panel"><h2>' + t('kByLang') + '</h2>' + table(countBy(ev, 'lang')) + '</section>' +
+    '<section class="panel"><h2>' + t('kByLang') + '</h2>' + table(countBy(ev, 'lang'), function (code) { var l = LANGS.filter(function (x) { return x.code === code; })[0]; return l ? l.label : code; }) + '</section>' +
     '</main>';
 }
 

@@ -117,6 +117,14 @@ function header(showBack) {
 // ---------- デモ広告 ----------
 var AD_URL = 'https://kdt26aie40012-byte.github.io/ViewFirst/';
 var KOBE_URL = 'https://kdt26aie40012-byte.github.io/ViewFirst/kobe/'; // ヘッダーの広告は神戸版へ
+// 全国版の景色のうち、神戸版でくわしく計画できるもの（全国版の id → 神戸版の id）
+var KOBE_SPOTS = { kikuseidai: 'kobe-maya', meriken: 'kobe-meriken', nunobiki: 'kobe-nunobiki-falls', kitano: 'kobe-kitano', arima: 'kobe-arima' };
+function kobePanel(spot) {
+  var id = KOBE_SPOTS[spot.id];
+  if (!id) return '';
+  return '<section class="panel kobe-link"><h2>' + esc(t('kobePlanTitle')) + '</h2><p class="muted">' + esc(t('kobePlanBody')) + '</p>' +
+    '<div class="actions"><a class="primary" href="kobe/#/spot/' + id + '/' + state.date + '">' + esc(t('kobePlanCta')) + ' →</a></div></section>';
+}
 var AD_EVERY = 5; // 景色カード5枚ごとに広告を1枚はさむ
 
 // 広告の夕暮れの湖と山のイラスト（ViewFirst 広告.html と同じ絵）
@@ -137,11 +145,11 @@ var AD_SCENE =
 // ヘッダー（ロゴと「保存した旅程」の間）に置く横長の広告
 function headerAd() {
   return (
-    '<a class="ad-bar" href="' + KOBE_URL + '" target="_blank" rel="noopener sponsored" aria-label="' + esc(t('adLabel') + ': ' + t('adHeadline')) + '">' +
+    '<a class="ad-bar" href="' + KOBE_URL + '" target="_blank" rel="noopener sponsored" aria-label="' + esc(t('adLabel') + ': ' + t('adKobeHeadline')) + '">' +
     '<span class="ad-thumb">' + AD_SCENE + '</span>' +
     '<span class="ad-tag">' + t('adLabel') + '</span>' +
-    '<span class="ad-text">' + esc(t('adHeadline')) + '</span>' +
-    '<span class="ad-cta">' + esc(t('adCta')) + ' →</span>' +
+    '<span class="ad-text">' + esc(t('adKobeHeadline')) + '</span>' +
+    '<span class="ad-cta">' + esc(t('adKobeCta')) + ' →</span>' +
     '</a>'
   );
 }
@@ -406,6 +414,7 @@ function renderSpot(id, date) {
     '<a class="primary" href="' + mapsDirections(spot.dest) + '" target="_blank" rel="noopener">🧭 ' + t('directions') + '</a>' +
     '<button type="button" class="ghost' + (saved ? ' saved' : '') + '" data-action="save" data-value="' + spot.id + '" aria-pressed="' + saved + '">' + t(saved ? 'savedTrip' : 'saveTrip') + '</button>' +
     '</div></section>' +
+    kobePanel(spot) +
 
     '<section class="panel"><h2>' + t('staysTitle') + '</h2><ul class="list">' +
     plan.stays.map(function (s) {

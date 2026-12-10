@@ -5,7 +5,8 @@
 // ・運行・営業ルールの形は engine.js の ruleFor を参照。
 var VERIFIED = '2026-12-10';
 
-function N(ja, en, ko, zh) { return { ja: ja, en: en, ko: ko || en, zh: zh || en }; }
+// 停留所・駅名：中国語の訳がないときは、現地の案内表示と照合しやすい日本語表記（漢字）を出す
+function N(ja, en, ko, zh) { return { ja: ja, en: en, ko: ko || en, zh: zh || ja }; }
 function WALK(mins, from, to, est) { return { mode: 'walk', ride: mins, est: !!est, from: from, to: to }; }
 
 var BG_PHOTO = {

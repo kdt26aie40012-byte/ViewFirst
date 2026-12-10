@@ -69,3 +69,7 @@ body::before {
 .leg-problem.soft { color: var(--caution); font-weight: 600; }
 .timeline .tl-unknown::before { background: var(--caution); }
 .venue.unknown { color: var(--caution); }
+
+/* 保存した旅程：その日の運休・最終便の注意 */
+.trip-badges:empty { display: none; }
+.trip-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }

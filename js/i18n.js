@@ -190,6 +190,21 @@ var STRINGS = {
     zh: '此為使用示範資料的原型。交通時間與季節皆為估計值，出發前請確認官方資訊。',
     ja: 'デモデータを使った試作版です。所要時間や見頃は目安なので、旅行前に公式情報を確認してください。'
   },
+  adKobeHeadline: {
+    en: 'Kobe, timed to the last ride home.',
+    ko: '고베: 돌아오는 막차 케이블카까지 거꾸로 계산.',
+    zh: '神戶：連回程末班纜車都幫你倒推。',
+    ja: '神戸の夜景も温泉も、帰りの最終便まで逆算。'
+  },
+  adKobeCta: { en: 'Open Kobe edition', ko: '고베판 열기', zh: '開啟神戶版', ja: '神戸版を開く' },
+  kobePlanTitle: { en: 'Plan this view in detail', ko: '이 풍경을 자세히 계획하기', zh: '詳細規劃這個風景', ja: 'この景色をくわしく計画する' },
+  kobePlanBody: {
+    en: 'The Kobe edition works back from real bus, cable car and ropeway timetables — first and last services, closures, and real hotels and restaurants.',
+    ko: '고베판은 실제 버스·케이블카·로프웨이 시간표(첫차·막차·운휴)와 실제 숙소·음식점으로 거꾸로 계산합니다.',
+    zh: '神戶版依據真實的公車、纜車與空中纜車時刻（首班、末班、停駛）及真實住宿與餐廳來倒推。',
+    ja: '神戸版では、実際のバス・ケーブル・ロープウェーの始発と最終便、運休日、実在の宿と店まで使って逆算します。'
+  },
+  kobePlanCta: { en: 'Open in Kobe edition', ko: '고베판에서 열기', zh: '在神戶版開啟', ja: '神戸版で開く' },
   kobeEdition: { en: 'Kobe edition (in-depth demo)', ko: '고베판 (심층 데모)', zh: '神戶版（深度示範）', ja: '神戸版（1地域を深く作り込んだデモ）' },
   // 対話
   chatHello: {
