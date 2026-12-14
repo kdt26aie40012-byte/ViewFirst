@@ -73,5 +73,32 @@ var GearLLM = (function () {
     });
   }
 
-  return { explain: explain, modelSize: function () { return pick().size; } };
+  // 汎用：決まった事実（facts）だけをもとに、見る人の言語で説明させる（旅程・食事カード・安全情報で使う）
+  // rules … 守らせること（英語の文の配列）。facts … 説明のもとにする事実（見る人の言語の文の配列）
+  function ask(lang, role, rules, facts, onText, onProgress) {
+    return load(onProgress).then(function (w) {
+      var system = [role, 'Answer in ' + (LANG_NAME[lang] || 'English') + ' only, in plain friendly words, in at most 8 short sentences.',
+        'Use only the facts given. Do not invent places, times, prices, rules or weather. If a fact says information could not be retrieved, say so plainly and tell them to check the official source.'].concat(rules).join('\n');
+      return w.createChatCompletion({
+        messages: [{ role: 'system', content: system }, { role: 'user', content: 'Facts:\n- ' + facts.join('\n- ') }],
+        max_tokens: 420, temperature: 0.3, stream: true,
+        chat_template_kwargs: { enable_thinking: false }
+      });
+    }).then(function (stream) {
+      var text = '';
+      var it = stream[Symbol.asyncIterator]();
+      function next() {
+        return it.next().then(function (r) {
+          if (r.done) return text.replace(/\*\*/g, '');
+          var d = r.value.choices && r.value.choices[0] && r.value.choices[0].delta;
+          text += (d && d.content) || '';
+          onText(text.replace(/\*\*/g, ''));
+          return next();
+        });
+      }
+      return next();
+    });
+  }
+
+  return { explain: explain, ask: ask, modelSize: function () { return pick().size; } };
 })();

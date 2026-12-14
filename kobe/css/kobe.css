@@ -91,3 +91,9 @@ body::before {
 .bf-dot { display: inline-block; width: 1.5em; text-align: center; font-weight: 700; }
 .bf-dot.s0 { color: var(--ok); } .bf-dot.s1 { color: var(--caution); } .bf-dot.s2 { color: var(--danger); } .bf-dot.u { color: var(--muted); }
 .season .bf-short { display: block; margin: 4px 0; color: var(--ink); font-weight: 600; }
+
+/* AIアシスタント（保存した旅程・食事カード・安全情報） */
+.ai-hub .tabs { margin-top: 10px; }
+.ai-hub a.tab { text-decoration: none; }
+.ai-panel .primary { min-height: 44px; }
+.ai-out { white-space: pre-wrap; background: var(--ok-soft); color: var(--ink); border-radius: 12px; padding: 10px 14px; margin: 10px 0 0; }

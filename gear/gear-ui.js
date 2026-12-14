@@ -263,7 +263,7 @@ var GearPanel = (function () {
       var om = all[0], wx = all[1], al = all[2];
       if (gone()) return;
       var alertTags = al && al.known ? al.tags || [] : [];
-      var alertLine = !al ? '' : '<p class="' + (al.known ? (al.active.length ? 'gear-alert' : 'muted small') : 'gear-err') + '">⚠ ' + esc(al.known ? al.text : KobeSafety.unknownText()) + ' <a href="#/safety">' + esc(tx('kw_safety')) + '</a></p>';
+      var alertLine = !al ? '' : '<p class="' + (al.known ? (al.active.length ? 'gear-alert' : 'muted small') : 'gear-err') + '">⚠ ' + esc(al.known ? al.text : KobeSafety.unknownText()) + ' <a href="#/ai/safety">' + esc(tx('kw_safety')) + '</a></p>';
       ctx.om = om.ok;
       if (om.ok) {
         alertTags.forEach(function (x) { if (om.tags.indexOf(x) === -1) om.tags.push(x); });

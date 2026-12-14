@@ -27,6 +27,20 @@
       zh: '風景 {s} 處・真實住宿 {h} 間・真實店家與設施 {p} 處・交通 {l} 條路線',
       ja: '景色{s}か所 ・ 実在の宿{h}軒 ・ 実在の店・施設{p}か所 ・ 交通{l}路線'
     },
+    kAiNav: { en: 'AI assistant', ko: 'AI 어시스턴트', zh: 'AI助理', ja: 'AIアシスタント' },
+    kAiLead: {
+      en: 'An AI that runs on this device helps with your saved trips, food card and safety information (nothing you enter is sent out). Plans, the Japanese card sentences and official information are shown as they are; the AI only explains them.',
+      ko: '이 기기 안에서 작동하는 AI가 저장한 일정·식사 카드·안전 정보를 돕습니다 (입력 내용은 외부로 보내지 않습니다). 일정 계산·카드의 일본어 문장·공식 정보는 그대로 보여 주고 AI는 설명만 맡습니다.',
+      zh: '在此裝置內執行的AI協助您處理已儲存的行程、飲食卡與安全資訊（輸入內容不會外傳）。行程計算、卡片上的日文句子與官方資訊會照原樣顯示，AI只負責說明。',
+      ja: 'この端末の中で動くAIが、保存した旅程・食事カード・安全情報を手伝います（入力は外に送りません）。旅程の計算・カードの日本語の文・公式の情報はそのまま表示し、AIは説明だけを受け持ちます。'
+    },
+    kAiTrips: { en: 'Ask the AI to sum up my trips', ko: 'AI에게 일정 정리 부탁하기', zh: '請AI整理我的行程', ja: 'AIに旅程をまとめてもらう' },
+    kAiFood: { en: 'Ask the AI how to use the food card', ko: 'AI에게 식사 카드 사용법 듣기', zh: '請AI說明飲食卡用法', ja: 'AIに食事カードの使い方を説明してもらう' },
+    kAiSafety: { en: 'Ask the AI to summarise the safety information', ko: 'AI에게 안전 정보 요약 부탁하기', zh: '請AI摘要安全資訊', ja: 'AIに安全情報を要約してもらう' },
+    kAiModel: { en: 'The AI model downloads once ({size}).', ko: 'AI 모델은 처음 한 번만 내려받습니다 ({size}).', zh: '首次需下載AI模型（{size}）。', ja: '初回だけAIのモデルをダウンロードします（{size}）。' },
+    kAiLoading: { en: 'Preparing the AI… {p}%', ko: 'AI 준비 중… {p}%', zh: 'AI準備中… {p}%', ja: 'AIを準備しています… {p}%' },
+    kAiFail: { en: 'The AI could not start. Everything shown on this page is still valid without it.', ko: 'AI를 시작하지 못했습니다. 이 페이지의 표시는 AI 없이도 그대로 유효합니다.', zh: 'AI無法啟動。本頁顯示的內容不依賴AI，仍可照常使用。', ja: 'AIを準備できませんでした。この画面の表示はAIを使わずに出しているので、そのまま使えます。' },
+    kAiCaution: { en: 'The AI can make mistakes. Treat what is shown on the page (plans, card sentences, official information) as the reference.', ko: 'AI 설명은 틀릴 수 있습니다. 화면의 표시(일정·카드 문장·공식 정보)를 기준으로 하세요.', zh: 'AI的說明可能有誤，請以畫面上的內容（行程、卡片句子、官方資訊）為準。', ja: 'AIの説明はまちがうことがあります。画面の表示（旅程・カードの文・公式の情報）を正としてください。' },
     kSafetyNav: { en: 'Safety', ko: '안전', zh: '安全', ja: '安全情報' },
     kReportNav: { en: 'Data', ko: '데이터', zh: '數據', ja: '計測' },
     kNationwide: { en: 'Nationwide edition', ko: '전국판', zh: '全國版', ja: '全国版' },

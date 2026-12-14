@@ -204,5 +204,38 @@ var KobeSafety = (function () {
     });
   }
 
-  return { load: load, forSpot: forSpot, unknownText: unknownText, render: render, title: function () { return s('title'); } };
+  // AI に渡す事実（見る人の言語の文）。取得できなかったこと・古いことも、そのまま事実として渡す（「危険なし」と言わせない）
+  function facts() {
+    return Promise.all([load(), quakes()]).then(function (r) {
+      var d = r[0], q = r[1], w = d.warnings || {}, out = [];
+      if (d.error || !w.ok) out.push(s('fail'));
+      else {
+        if (d.stale) out.push(s('stale', { t: hm(d.fetchedAt) }));
+        // 同じ警報・注意報が出ている区をまとめる（小さい AI が区ごとの長い一覧を取り違えないように）
+        var groups = {}, order = [];
+        (w.wards || []).forEach(function (x) {
+          var act = x.kinds.filter(function (k) { return k.active; }).map(function (k) { return kindName(k.name); });
+          if (!act.length) return;
+          var key = act.join(', ');
+          if (!groups[key]) { groups[key] = []; order.push(key); }
+          groups[key].push(pick(WARD[x.code]));
+        });
+        order.forEach(function (key) { out.push(key + ' — ' + groups[key].join(', ') + ' (' + groups[key].length + ')'); });
+        if (!order.length && !d.stale) out.push(s('warnNone'));
+        out.push(s('issued', { t: hm(w.reportDatetime) }));
+      }
+      if (!q.ok) out.push(s('quakeTitle') + ': ' + s('failAny'));
+      else if (!q.list.length) out.push(s('quakeNone', { t: q.at.toTimeString().slice(0, 5) }));
+      else q.list.forEach(function (x) { out.push(s('quakeRow', { at: hm(x.at), place: x.place, mag: x.mag, i: x.maxi })); });
+      var b = d.wbgt || {};
+      // 暑さ指数：提供期間外かどうかは古さに関係なく分かる。期間中で古い・取れないときだけ「取得できない」
+      // 提供期間外のときは AI に渡さない（「危険がないという意味ではない」を AI が逆の意味に言いかえたため。画面には出す）
+      if (!b.ok || (b.status === 'in_period' && d.stale)) out.push(s('heatTitle') + ': ' + s('failAny'));
+      else if (b.status === 'in_period') out.push(s('heatTitle'));
+      out.push(s('bearBody'), s('evacBody'), s('emergency'));
+      return out;
+    });
+  }
+
+  return { load: load, forSpot: forSpot, unknownText: unknownText, render: render, facts: facts, title: function () { return s('title'); } };
 })();

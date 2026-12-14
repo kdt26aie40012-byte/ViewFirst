@@ -1,7 +1,8 @@
 // 画面の描画とルーティング（神戸版）
 // 全国版（../js/app.js）をもとに、1地域を深く作り込んだ版。
 // ・時間の逆算は区間ごと（engine.js）。宿・店・交通は実在のもので、出典と確認日を持つ（data.js）。
-// ・計測は同意を得た人だけ（analytics.js）。#/report で DMO 向けの集計を見られる。
+// ・計測は同意を得た人だけ（analytics.js）。集計は関係者向けの別ページ report.html で見る（一般の画面には出さない）。
+// ・右上は「AIアシスタント」（保存した旅程・食事カード・安全情報）と言語選択だけ。
 var ALLERGY_SENTENCE = {
   ja: '私は{list}のアレルギーがあります。この料理に入っていますか？',
   meaning: {
@@ -75,13 +76,10 @@ function kidsBadge(spot) {
 function header(showBack) {
   return (
     '<header class="bar">' +
-    (showBack ? '<a class="back" href="#/">' + t('back') + '</a>'
+    (showBack ? '<a class="back" href="' + (window.VF_REPORT_ONLY ? './' : '#/') + '">' + t('back') + '</a>'
       : '<a class="brand" href="#/"><span class="logo">ViewFirst <span class="logo-city">' + esc(t('kCity')) + '</span></span><span class="sub">' + esc(t('kSub')) + '</span></a>') +
     '<nav>' +
-    navLink('#/trips', '★', t('myTrips')) +
-    navLink('#/food', '🍽', t('dietNav')) +
-    navLink('#/safety', '⚠', t('kSafetyNav')) +
-    navLink('#/report', '📊', t('kReportNav')) +
+    (window.VF_REPORT_ONLY ? '' : navLink('#/ai/trips', '🤖', t('kAiNav'))) +
     '<button class="langbtn" type="button" data-action="lang" aria-label="' + t('langButton') + '">🌐 ' + esc(currentLang().short) + '</button>' +
     '</nav></header>'
   );
@@ -470,7 +468,7 @@ function renderSpot(id, date) {
     foods.map(function (f) { return '<li><div><b>' + esc(L(f.name)) + '</b><p class="muted">' + esc(L(f.desc)) + '</p></div></li>'; }).join('') +
     '</ul>' +
     (kids ? '<p class="note kids">👨‍👩‍👧 ' + t('kidsFoodNote') + '</p>' : '') +
-    '<div class="actions"><a class="ghost" href="#/food">🪪 ' + t('dietTitle') + '</a></div>' +
+    '<div class="actions"><a class="ghost" href="#/ai/food">🪪 ' + t('dietTitle') + '</a></div>' +
     '</section>' +
 
     GearPanel.html(P().lang) +
@@ -597,8 +595,8 @@ function renderFood() {
   var cards = staffCards();
   app.innerHTML =
     header(true) +
-    '<main class="wrap narrow">' +
-    '<section class="panel intro"><h1 class="detail-title">' + t('dietTitle') + '</h1>' +
+    '<main class="wrap narrow">' + aiTabs('food') +
+    '<section class="panel"><h2>' + t('dietTitle') + '</h2>' +
     '<p class="lead">' + t('dietNote') + '</p></section>' +
     '<section class="panel"><h2>' + t('dietPick') + '</h2><div class="choices">' +
     DIET_ITEMS.map(function (d) {
@@ -617,7 +615,72 @@ function renderFood() {
           return '<p class="ja" lang="ja">' + esc(c.ja) + '</p>' + (P().lang === 'ja' ? '' : '<p class="meaning">' + t('meaning') + ': ' + esc(c.meaning) + '</p>');
         }).join('<hr>') + '</section>'
       : '<p class="panel muted">' + t('noneSelected') + '</p>') +
+    aiPanel('food') +
     '</main>';
+}
+
+// ---------- AIアシスタント（保存した旅程・食事カード・安全情報） ----------
+// 中身（旅程の計算・食事カードの決まった日本語の文・公式の安全情報）はこれまでどおりルールと公式情報で出し、
+// AI（../gear/gear-llm.js。この端末の中で動く）はそれをもとに見る人の言語で説明するだけ
+var AI_TABS = [['trips', '★', 'myTrips'], ['food', '🍽', 'dietNav'], ['safety', '⚠', 'kSafetyNav']];
+function aiTabs(active) {
+  return '<section class="panel intro ai-hub"><h1 class="detail-title">🤖 ' + t('kAiNav') + '</h1>' +
+    '<p class="muted small">' + t('kAiLead') + '</p>' +
+    '<div class="tabs" role="tablist">' + AI_TABS.map(function (x) {
+      var on = x[0] === active;
+      return '<a role="tab" aria-selected="' + on + '" class="tab' + (on ? ' active' : '') + '" href="#/ai/' + x[0] + '">' + x[1] + ' ' + esc(t(x[2])) + '</a>';
+    }).join('') + '</div></section>';
+}
+function aiPanel(kind) {
+  var label = { trips: 'kAiTrips', food: 'kAiFood', safety: 'kAiSafety' }[kind];
+  return '<section class="panel ai-panel"><button type="button" class="primary" data-action="ai-run" data-value="' + kind + '">🤖 ' + t(label) + '</button>' +
+    '<p class="muted small">' + t('kAiModel', { size: GearLLM.modelSize() }) + '</p><p class="ai-out" id="ai-out" hidden></p></section>';
+}
+// AI に渡す事実（見る人の言語）と、守らせること
+function aiFacts(kind) {
+  if (kind === 'trips') {
+    var trips = P().trips.filter(function (trip) { return findSpot(trip.spotId); }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    if (!trips.length) return Promise.resolve([t('noTrips')]);
+    return Promise.resolve(trips.map(function (trip) {
+      var spot = findSpot(trip.spotId), h = hotelById(trip.hotel) || hotelById(spot.hotels[0]), td = parseDate(trip.date);
+      if (!td) return trip.date + ': ' + L(spot.name);
+      var st = dayStatus(spot, td, h);
+      // 時刻・宿は AI に渡さない（小さい AI が時刻や場所を言い直して取り違えたため）。時刻は画面の一覧（ルールで計算）を正とする
+      return trip.date + ': ' + L(spot.name) + (st === 'closed' ? ' / ' + t('kCardClosed') : st === 'last' ? ' / ' + t('kCardLast') : '') +
+        (spot.warnings && spot.warnings.length ? ' / ' + L(spot.warnings[0]) : '');
+    }));
+  }
+  if (kind === 'food') {
+    var cards = staffCards();
+    if (!cards.length) return Promise.resolve([t('noneSelected')]);
+    return Promise.resolve(cards.map(function (c) { return t('meaning') + ': ' + c.meaning; }));
+  }
+  return KobeSafety.facts();
+}
+var AI_ROLE = {
+  trips: ['You help a traveller in Kobe get ready for their saved trips.', ['The times and places are already shown on the page above. Do not repeat, calculate or change any time or place.', 'For each trip, mention the view by name and give one or two practical reminders based on its warnings (for example, a warning about the last service means: keep an eye on the time and leave the viewpoint early).', 'Remind them to check operating days and the last service back on the official sites.']],
+  food: ['You help a traveller with dietary needs use a card that they show to restaurant staff in Japan.', ['The traveller does not need to speak Japanese: they only show the card on their phone, the staff read it and answer. Do not tell the traveller to say or ask anything in Japanese.', 'The Japanese sentences on the card are fixed and are shown on the screen. Never quote, write, change or translate Japanese sentences for the card.', 'Each fact is the meaning of one sentence on the card, written from the traveller to the staff.', 'Explain what the card asks the staff and how to show it.', 'Never say that a dish or restaurant is safe. Tell them to confirm with the staff, and for allergies to be careful about cross-contact.']],
+  safety: ['You summarise official safety information for a traveller in Kobe.', ['If a fact says the information may be out of date or could not be retrieved, say that first.', 'Each warnings fact lists the warnings, then the wards they apply to. Name only those wards for those warnings; do not apply a warning to other wards.', 'Do not add warnings that are not in the facts. Never say there is no danger when information could not be retrieved or may be out of date.', 'End by telling them to follow official announcements and to call 119 or 110 in an emergency.']]
+};
+function runAi(kind, btn) {
+  var out = document.getElementById('ai-out');
+  if (!out) return;
+  btn.disabled = true;
+  out.hidden = false;
+  out.textContent = t('kAiLoading', { p: 0 });
+  Analytics.track('ai_run', { kind: kind });
+  aiFacts(kind).then(function (facts) {
+    return GearLLM.ask(P().lang, AI_ROLE[kind][0], AI_ROLE[kind][1], facts, function (text) { out.textContent = text; }, function (p) {
+      out.textContent = t('kAiLoading', { p: p });
+    });
+  }).then(function (text) {
+    out.textContent = text + '\n\n' + t('kAiCaution');
+    btn.disabled = false;
+  }).catch(function (e) {
+    console.warn('[AI]', e);
+    out.textContent = t('kAiFail');
+    btn.disabled = false;
+  });
 }
 
 // ---------- 保存した旅程 ----------
@@ -625,8 +688,8 @@ function renderTrips() {
   var trips = P().trips.filter(function (trip) { return findSpot(trip.spotId); }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
   app.innerHTML =
     header(true) +
-    '<main class="wrap narrow">' +
-    '<section class="panel intro"><h1 class="detail-title">' + t('myTrips') + '</h1>' +
+    '<main class="wrap narrow">' + aiTabs('trips') +
+    '<section class="panel"><h2>' + t('myTrips') + '</h2>' +
     '<p class="muted">' + t('localOnly') + '</p></section>' +
     (trips.length
       ? '<ul class="trips">' + trips.map(function (trip) {
@@ -641,6 +704,7 @@ function renderTrips() {
             '<button type="button" class="ghost" data-action="remove-trip" data-value="' + trip.id + '">' + t('remove') + '</button></li>';
         }).join('') + '</ul>'
       : '<p class="panel muted">' + t('noTrips') + '</p>') +
+    aiPanel('trips') +
     '<div class="grid trip-slots">' + dmoSlot(1) + dmoSlot(2) + '</div>' +
     '</main>';
 }
@@ -702,7 +766,7 @@ function downloadCsv() {
 // ---------- プライバシーポリシー・出典 ----------
 // 安全情報（気象警報・注意報、地震、暑さ指数、クマ、避難情報）。中身は js/safety.js
 function renderSafety() {
-  app.innerHTML = header(true) + '<main class="wrap narrow"><div id="safety-root"></div>' + footer() + '</main>';
+  app.innerHTML = header(true) + '<main class="wrap narrow">' + aiTabs('safety') + aiPanel('safety') + '<div id="safety-root"></div>' + footer() + '</main>';
   KobeSafety.render(document.getElementById('safety-root'));
 }
 
@@ -734,12 +798,16 @@ function render() {
   document.documentElement.lang = currentLang().html;
   document.title = 'ViewFirst ' + t('kCity') + ' — ' + t('kSub');
   var parts = (location.hash.replace(/^#/, '') || '/').split('/');
+  if (window.VF_REPORT_ONLY) { renderReport(); return; }   // 関係者向けの計測ページ（report.html）
+  if (parts[1] === 'trips' || parts[1] === 'food' || parts[1] === 'safety') { location.replace('#/ai/' + parts[1]); return; }   // 前の URL
+  if (parts[1] === 'ai') {
+    var tab = parts[2] === 'food' ? 'food' : parts[2] === 'safety' ? 'safety' : 'trips';
+    if (tab === 'food') renderFood(); else if (tab === 'safety') renderSafety(); else renderTrips();
+    app.insertAdjacentHTML('beforeend', consentBanner());
+    return;
+  }
   if (parts[1] === 'spot') renderSpot(decodeURIComponent(parts[2] || ''), parts[3]);
   else if (parts[1] === 'chat') renderChat();
-  else if (parts[1] === 'food') renderFood();
-  else if (parts[1] === 'trips') renderTrips();
-  else if (parts[1] === 'report') renderReport();
-  else if (parts[1] === 'safety') renderSafety();
   else if (parts[1] === 'privacy') renderPrivacy();
   else if (parts[1] === 'credits') renderCredits();
   else if (!parts[1]) renderHome();
@@ -775,6 +843,7 @@ app.addEventListener('click', function (e) {
       location.hash = '#/language';
       return;
     case 'consent': Analytics.setConsent(value === 'yes'); break;
+    case 'ai-run': runAi(value, el); return;
     case 'csv': downloadCsv(); return;
     case 'clear-events': Analytics.clear(); break;
     case 'kind': state.chat.kind = value; state.chat.step = 1; break;
