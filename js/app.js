@@ -107,8 +107,7 @@ function header(showBack) {
       : '<a class="brand" href="#/"><span class="logo">' + esc(t('appName')) + '</span><span class="sub">' + esc(t('appSub')) + '</span></a>') +
     headerAd() +
     '<nav>' +
-    navLink('#/trips', '★', t('myTrips')) +
-    navLink('#/food', '🍽', t('dietNav')) +
+    navLink('#/ai/trips', '🤖', t('aiNav')) +
     '<button class="langbtn" type="button" data-action="lang" aria-label="' + t('langButton') + '">🌐 ' + esc(currentLang().short) + '</button>' +
     '</nav></header>'
   );
@@ -479,7 +478,7 @@ function renderSpot(id, date) {
     (kids ? '<p class="note kids">👨‍👩‍👧 ' + t('kidsFoodNote') + '</p>' : '') +
     '<p class="muted small">' + t('openNote') + '</p>' +
     '<div class="actions"><a class="ghost" href="' + mapsSearch(foodQuery) + '" target="_blank" rel="noopener">🍽 ' + t('findFood') + '</a>' +
-    '<a class="ghost" href="#/food">🪪 ' + t('dietTitle') + '</a></div>' +
+    '<a class="ghost" href="#/ai/food">🪪 ' + t('dietTitle') + '</a></div>' +
     '</section>' +
 
     GearPanel.html(P().lang) +
@@ -617,8 +616,8 @@ function renderFood() {
 
   app.innerHTML =
     header(true) +
-    '<main class="wrap narrow">' +
-    '<section class="panel intro"><h1 class="detail-title">' + t('dietTitle') + '</h1>' +
+    '<main class="wrap narrow">' + aiTabs('food') +
+    '<section class="panel"><h2>' + t('dietTitle') + '</h2>' +
     '<p class="lead">' + t('dietNote') + '</p></section>' +
     '<section class="panel"><h2>' + t('dietPick') + '</h2><div class="choices">' +
     DIET_ITEMS.map(function (d) {
@@ -640,6 +639,7 @@ function renderFood() {
         '<div class="actions"><button type="button" class="primary" data-action="save-card">🖼 ' + t('saveImage') + '</button></div>' +
         '<div id="card-image" class="card-image" hidden></div>'
       : '<p class="panel muted">' + t('noneSelected') + '</p>') +
+    aiPanel('food') +
     '</main>';
 }
 
@@ -734,12 +734,64 @@ function saveCardImage() {
   }, 'image/png');
 }
 
+// ---------- AIアシスタント（保存した旅程・食事カード） ----------
+// 神戸版（kobe/js/app.js）と同じ作り。中身（旅程・食事カードの決まった日本語の文）はこれまでどおりで、
+// AI（gear/gear-llm.js。この端末の中で動く）は見る人の言語で説明するだけ。全国版には安全情報のタブは無い
+var AI_TABS = [['trips', '★', 'myTrips'], ['food', '🍽', 'dietNav']];
+function aiTabs(active) {
+  return '<section class="panel intro ai-hub"><h1 class="detail-title">🤖 ' + t('aiNav') + '</h1>' +
+    '<p class="muted small">' + t('aiLead') + '</p>' +
+    '<div class="tabs" role="tablist">' + AI_TABS.map(function (x) {
+      var on = x[0] === active;
+      return '<a role="tab" aria-selected="' + on + '" class="tab' + (on ? ' active' : '') + '" href="#/ai/' + x[0] + '">' + x[1] + ' ' + esc(t(x[2])) + '</a>';
+    }).join('') + '</div></section>';
+}
+function aiPanel(kind) {
+  return '<section class="panel ai-panel"><button type="button" class="primary" data-action="ai-run" data-value="' + kind + '">🤖 ' + t(kind === 'food' ? 'aiFood' : 'aiTrips') + '</button>' +
+    '<p class="muted small">' + t('aiModel', { size: GearLLM.modelSize() }) + '</p><p class="ai-out" id="ai-out" hidden></p></section>';
+}
+// AI に渡す事実。旅程は日付・景色・注意だけ（時刻は渡さない。神戸版で、小さい AI が時刻を言い直して取り違えたため）
+function aiFacts(kind) {
+  if (kind === 'food') {
+    var cards = staffCards();
+    return cards.length ? cards.map(function (c) { return t('meaning') + ': ' + c.meaning; }) : [t('noneSelected')];
+  }
+  var trips = P().trips.filter(function (trip) { return findSpot(trip.spotId); }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  if (!trips.length) return [t('noTrips')];
+  return trips.map(function (trip) {
+    var spot = findSpot(trip.spotId), m = Number(trip.date.slice(5, 7));
+    return trip.date + ': ' + L(spot.name) + ' (' + L(spot.pref) + ' · ' + L(spot.area) + ') / ' + t(inSeason(spot, m) ? 'inSeason' : 'offSeason') +
+      (spot.warnings && spot.warnings.length ? ' / ' + L(spot.warnings[0]) : '');
+  });
+}
+var AI_ROLE = {
+  trips: ['You help a traveller in Japan get ready for their saved trips.', ['Times and places are already shown on the page. Do not invent or calculate any time, price or route.', 'For each trip, mention the view by name and give one or two practical reminders based on its season and warning.', 'Remind them to check opening hours, transport and the latest local information on official sites.']],
+  food: ['You help a traveller with dietary needs use a card that they show to restaurant staff in Japan.', ['The traveller does not need to speak Japanese: they only show the card on their phone, the staff read it and answer. Do not tell the traveller to say or ask anything in Japanese.', 'The Japanese sentences on the card are fixed and are shown on the screen. Never quote, write, change or translate Japanese sentences for the card.', 'Each fact is the meaning of one sentence on the card, written from the traveller to the staff.', 'Explain what the card asks the staff and how to show it (they can also save it as an image).', 'Never say that a dish or restaurant is safe. Tell them to confirm with the staff, and for allergies to be careful about cross-contact.']]
+};
+function runAi(kind, btn) {
+  var out = document.getElementById('ai-out');
+  if (!out) return;
+  btn.disabled = true;
+  out.hidden = false;
+  out.textContent = t('aiLoading', { p: 0 });
+  GearLLM.ask(P().lang, AI_ROLE[kind][0], AI_ROLE[kind][1], aiFacts(kind), function (text) { out.textContent = text; }, function (p) {
+    out.textContent = t('aiLoading', { p: p });
+  }).then(function (text) {
+    out.textContent = text + '\n\n' + t('aiCaution');
+    btn.disabled = false;
+  }).catch(function (e) {
+    console.warn('[AI]', e);
+    out.textContent = t('aiFail');
+    btn.disabled = false;
+  });
+}
+
 function renderTrips() {
   var trips = P().trips.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
   app.innerHTML =
     header(true) +
-    '<main class="wrap narrow">' +
-    '<section class="panel intro"><h1 class="detail-title">' + t('myTrips') + '</h1>' +
+    '<main class="wrap narrow">' + aiTabs('trips') +
+    '<section class="panel"><h2>' + t('myTrips') + '</h2>' +
     '<p class="muted">' + t('localOnly') + '</p></section>' +
     (trips.length
       ? '<ul class="trips">' + trips.map(function (trip) {
@@ -751,6 +803,7 @@ function renderTrips() {
             '<button type="button" class="ghost" data-action="remove-trip" data-value="' + trip.id + '">' + t('remove') + '</button></li>';
         }).join('') + '</ul>'
       : '<p class="panel muted">' + t('noTrips') + '</p>') +
+    aiPanel('trips') +
     tripAds() +
     '</main>';
 }
@@ -778,8 +831,8 @@ function render() {
   var parts = (location.hash.replace(/^#/, '') || '/').split('/');
   if (parts[1] === 'spot') renderSpot(parts[2], parts[3]);
   else if (parts[1] === 'chat') renderChat();
-  else if (parts[1] === 'food') renderFood();
-  else if (parts[1] === 'trips') renderTrips();
+  else if (parts[1] === 'ai') { if (parts[2] === 'food') renderFood(); else renderTrips(); }
+  else if (parts[1] === 'food' || parts[1] === 'trips') location.replace('#/ai/' + parts[1]);   // 前の URL
   else if (parts[1] === 'credits') renderCredits();
   else renderHome();
 }
@@ -829,6 +882,7 @@ app.addEventListener('click', function (e) {
       break;
     case 'remove-trip': Store.update(function (p) { p.trips = p.trips.filter(function (trip) { return trip.id !== value; }); }); break;
     case 'save-card': saveCardImage(); return;
+    case 'ai-run': runAi(value, el); return;
   }
   render();
 });
