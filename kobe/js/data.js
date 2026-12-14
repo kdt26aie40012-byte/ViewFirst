@@ -827,17 +827,17 @@ SPOTS.push(
   },
   {
     id: 'kobe-harborland',
-    name: N('ハーバーランドの夕景と観覧車', 'Harborland Sunset & Ferris Wheel', '하버랜드의 석양과 관람차', '港灣樂園夕景與摩天輪'),
+    name: N('ハーバーランドの夜景と観覧車', 'Harborland Night View & Ferris Wheel', '하버랜드의 야경과 관람차', '港灣樂園夜景與摩天輪'),
     area: N('ハーバーランド', 'Harborland', '하버랜드', '港灣樂園'),
     photo: { file: 'assets/photos/harborland.webp', title: 'Kobe\'s Harborland, Hyogo, Japan -- Night View of Mosaic Ferris Wheel', author: 'Brett Fagan', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en', page: 'https://commons.wikimedia.org/wiki/File:Kobe%27s_Harborland,_Hyogo,_Japan_--_Night_View_of_Mosaic_Ferris_Wheel.jpg' },
     scene: 'port', lat: 34.6796, lng: 135.1846,
     kinds: ['sea', 'night'], time: 'evening',
     best: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-    bestText: N('通年（公式に見頃の記載はなし）。日没後はモザイク大観覧車が約12万個のLEDで光る。', 'All year (no official best season). After sunset the Mosaic Ferris wheel lights up with about 120,000 LEDs.', '연중 (공식 추천 시기 없음). 일몰 후 모자이크 대관람차가 약 12만 개의 LED로 빛납니다.', '全年（官方未載明最佳季節）。日落後Mosaic大摩天輪以約12萬顆LED點亮。'),
-    summary: N('海に面したモール umie MOSAIC のデッキから、ポートタワーと港の夕暮れ。観覧車は約10分で一周。', 'Watch the sun go down over the harbor and Port Tower from the deck of umie MOSAIC. The Ferris wheel takes about 10 minutes per turn.', '바다에 면한 umie MOSAIC의 데크에서 포트 타워와 항구의 해질녘을. 관람차는 약 10분에 한 바퀴.', '從面海的umie MOSAIC露台欣賞港塔與港口的黃昏。摩天輪轉一圈約10分鐘。'),
+    bestText: N('通年（公式に見頃の記載はなし）。日没後、モザイク大観覧車が約12万個のLEDで光る。旅程は、空が暗くなって明かりが映える日没の約30分後に着くように組んでいる。', 'All year (no official best season). After sunset the Mosaic Ferris wheel lights up with about 120,000 LEDs. The plan has you arrive about 30 minutes after sunset, once the sky is dark and the lights stand out.', '연중 (공식 추천 시기 없음). 일몰 후 모자이크 대관람차가 약 12만 개의 LED로 빛납니다. 일정은 하늘이 어두워져 불빛이 돋보이는 일몰 약 30분 후에 도착하도록 짰습니다.', '全年（官方未載明最佳季節）。日落後Mosaic大摩天輪以約12萬顆LED點亮。行程安排在天色變暗、燈光最醒目的日落約30分鐘後抵達。'),
+    summary: N('海に面したモール umie MOSAIC のデッキから、光るモザイク大観覧車とポートタワー、水面に映る港の明かりを見る。観覧車は約10分で一周し、乗れば上から港の夜景も見渡せる。', 'From the waterfront deck of umie MOSAIC, see the glowing Mosaic Ferris wheel, Port Tower and the harbor lights reflected on the water. The wheel takes about 10 minutes per turn — ride it for a view over the night harbor.', '바다에 면한 umie MOSAIC의 데크에서 빛나는 모자이크 대관람차와 포트 타워, 수면에 비치는 항구의 불빛을 봅니다. 관람차는 약 10분에 한 바퀴로, 타면 위에서 항구의 야경도 내려다볼 수 있습니다.', '從面海的umie MOSAIC露台，欣賞發光的Mosaic大摩天輪、神戶塔與倒映在水面的港口燈光。摩天輪轉一圈約10分鐘，搭乘還能從高處俯瞰港口夜景。'),
     viewpoint: N('umie MOSAIC のデッキ／モザイク大観覧車', 'umie MOSAIC deck / Mosaic Ferris wheel', 'umie MOSAIC 데크/모자이크 대관람차', 'umie MOSAIC露台／Mosaic大摩天輪'),
     dest: 'umie モザイク',
-    timing: { ref: 'sunset', offset: -10 }, stayMins: 60,
+    timing: { ref: 'sunset', offset: 30 }, stayMins: 60,   // 夜景：空が暗くなる日没の約30分後に着く
     venue: {
       name: N('モザイク大観覧車', 'Mosaic Ferris wheel', '모자이크 대관람차', 'Mosaic大摩天輪'),
       fee: N('800円（3歳以上）', '¥800 (age 3 and over)', '800엔 (3세 이상)', '800日圓（3歲以上）'),
