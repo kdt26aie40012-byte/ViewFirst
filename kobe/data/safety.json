@@ -1,0 +1,156 @@
+{
+ "fetchedAt": "2026-12-14T14:42:21+09:00",
+ "warnings": {
+  "ok": true,
+  "error": null,
+  "reportDatetime": "2026-12-14T10:57:00+09:00",
+  "infoType": "発表",
+  "headline": "兵庫県では、強風や高波に注意してください。",
+  "url": "https://www.data.jma.go.jp/developer/xml/data/20261214015756_0_VPWW54_280000.xml",
+  "wards": [
+   {
+    "code": "2810100",
+    "name": "神戸市東灘区",
+    "kinds": [
+     {
+      "name": "強風注意報",
+      "status": "継続",
+      "active": true
+     },
+     {
+      "name": "波浪注意報",
+      "status": "継続",
+      "active": true
+     }
+    ]
+   },
+   {
+    "code": "2810200",
+    "name": "神戸市灘区",
+    "kinds": [
+     {
+      "name": "強風注意報",
+      "status": "継続",
+      "active": true
+     },
+     {
+      "name": "波浪注意報",
+      "status": "継続",
+      "active": true
+     }
+    ]
+   },
+   {
+    "code": "2810500",
+    "name": "神戸市兵庫区",
+    "kinds": [
+     {
+      "name": "強風注意報",
+      "status": "継続",
+      "active": true
+     },
+     {
+      "name": "波浪注意報",
+      "status": "継続",
+      "active": true
+     }
+    ]
+   },
+   {
+    "code": "2810600",
+    "name": "神戸市長田区",
+    "kinds": [
+     {
+      "name": "強風注意報",
+      "status": "継続",
+      "active": true
+     },
+     {
+      "name": "波浪注意報",
+      "status": "継続",
+      "active": true
+     }
+    ]
+   },
+   {
+    "code": "2810700",
+    "name": "神戸市須磨区",
+    "kinds": [
+     {
+      "name": "強風注意報",
+      "status": "継続",
+      "active": true
+     },
+     {
+      "name": "波浪注意報",
+      "status": "継続",
+      "active": true
+     }
+    ]
+   },
+   {
+    "code": "2810800",
+    "name": "神戸市垂水区",
+    "kinds": [
+     {
+      "name": "強風注意報",
+      "status": "継続",
+      "active": true
+     },
+     {
+      "name": "波浪注意報",
+      "status": "継続",
+      "active": true
+     }
+    ]
+   },
+   {
+    "code": "2810900",
+    "name": "神戸市北区",
+    "kinds": [
+     {
+      "name": "強風注意報",
+      "status": "継続",
+      "active": true
+     }
+    ]
+   },
+   {
+    "code": "2811000",
+    "name": "神戸市中央区",
+    "kinds": [
+     {
+      "name": "強風注意報",
+      "status": "継続",
+      "active": true
+     },
+     {
+      "name": "波浪注意報",
+      "status": "継続",
+      "active": true
+     }
+    ]
+   },
+   {
+    "code": "2811100",
+    "name": "神戸市西区",
+    "kinds": [
+     {
+      "name": "強風注意報",
+      "status": "継続",
+      "active": true
+     }
+    ]
+   }
+  ]
+ },
+ "wbgt": {
+  "ok": true,
+  "status": "out_of_period",
+  "lastIssued": "2026-10-22T00:25+09:00"
+ },
+ "sources": {
+  "warnings": "気象庁 防災情報XML（https://xml.kishou.go.jp/xmlpull.html）",
+  "wbgt": "環境省 熱中症予防情報サイト（https://www.wbgt.env.go.jp/）"
+ }
+}

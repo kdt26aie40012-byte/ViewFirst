@@ -283,7 +283,7 @@ function spotCard(spot, reasons) {
   return (
     '<a class="card" href="#/spot/' + spot.id + '">' +
     '<div class="art">' + spotImage(spot) +
-    '<div class="badges"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span>' + kidsBadge(spot) + '</div></div>' +
+    '<div class="badges"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span>' + kidsBadge(spot) + nowBadge(spot) + '</div></div>' +
     '<div class="card-body"><p class="area">' + spotPlace(spot) + ' · ' + t('time_' + spot.time) + '</p>' +
     '<h3>' + esc(L(spot.name)) + '</h3>' +
     (reasons && reasons.length ? '<ul class="reasons">' + reasons.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' : '') +
@@ -327,7 +327,7 @@ function browseState() {
   var p = P();
   var mode = p.browse === 'kind' ? 'kind' : 'season';
   var ids = mode === 'kind' ? KINDS : SEASONS.map(function (se) { return se.id; });
-  return { mode: mode, category: ids.indexOf(p.category) !== -1 ? p.category : 'all', ids: ids, inSeasonOnly: !!p.inSeasonOnly };
+  return { mode: mode, category: ids.indexOf(p.category) !== -1 ? p.category : 'all', ids: ids, inSeasonOnly: !!p.inSeasonOnly, nowOnly: !!p.nowOnly };
 }
 
 function inCategory(spot, b) {
@@ -335,12 +335,53 @@ function inCategory(spot, b) {
   return b.mode === 'kind' ? spot.kinds.indexOf(b.category) !== -1 : spotSeasons(spot).indexOf(b.category) !== -1;
 }
 
+// ---------- 今の時間に合わせる ----------
+// 日本時間のいま（旅行者の端末が海外の時刻でも、日本の時刻で考える）
+function nowJST() {
+  var d = new Date(Date.now() + 9 * 3600 * 1000);
+  return { str: d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+}
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+// いちばん近い宿エリアから今出て、その景色の時間帯に間に合うか（全国版は運行時刻のデータが無いので目安）
+//  夜明けの景色：日の出の60分前〜90分後 / 日中：日の出（早くても8時）〜日没（遅くても17時。多くの施設が閉まる）
+//  夕方〜夜：日没30分前〜（日没か目標の遅いほう）の150分後
+//  着いてから20分以上見られ、時間帯が始まるまで60分以上待たず、今月が見頃の月に入っているものを残す
+function nowPlanNational(spot, dateStr, now) {
+  var p = dateParts(dateStr), sun = sunTimes(p.y, p.m, p.d, spot.lat, spot.lng);
+  var plan = computePlan(spot, dateStr);
+  var start, end;
+  if (spot.time === 'dawn') { start = sun.rise - 60; end = sun.rise + 90; }
+  else if (spot.time === 'day') { start = Math.max(sun.rise, 8 * 60); end = Math.min(sun.set, 17 * 60); }
+  else { start = sun.set - 30; end = Math.max(sun.set, plan.target) + 150; }
+  var mins = Math.min.apply(null, spot.stays.map(function (s) { return s.mins; }));
+  var arrive = now + mins;
+  // 全国版は運行・営業のデータが無いので、見頃の月でない景色（冬のラベンダー畑・冬期閉鎖の知床五湖など）は「見られない」とする
+  var ok = inSeason(spot, p.m) && Math.max(arrive, start) + 20 <= end && start - arrive <= 60;
+  return { ok: ok, arrive: arrive, start: start, end: end, wait: Math.max(0, start - arrive) };
+}
+function nowFilter() {
+  var now = nowJST(), res = {};
+  state.date = now.str;
+  SPOTS.forEach(function (s) { res[s.id] = nowPlanNational(s, now.str, now.min); });
+  state.now = { at: now.min, res: res };
+  return res;
+}
+function nowBadge(spot) {
+  var r = state.now && state.now.res[spot.id];
+  if (!r || !r.ok) return '';
+  return '<span class="badge now">🕒 ' + esc(t(r.wait > 0 ? 'nowWait' : 'nowBadge', { a: formatMinutes(r.arrive), s: formatMinutes(r.start), e: formatMinutes(r.end) })) + '</span>';
+}
+
 function renderHome() {
   var b = browseState();
+  var nowRes = b.nowOnly ? nowFilter() : null;
+  if (!b.nowOnly) state.now = null;
   var month = dateParts(state.date).m;
-  var pool = b.inSeasonOnly ? SPOTS.filter(function (s) { return inSeason(s, month); }) : SPOTS;
-  // 見頃の景色を先に並べる
+  var pool = SPOTS.filter(function (s) { return (!b.inSeasonOnly || inSeason(s, month)) && (!nowRes || nowRes[s.id].ok); });
+  // 見頃の景色を先に並べる（今の時間に合わせるときは、すぐ見られる景色 → 早く終わる景色の順）
   var list = pool.filter(function (s) { return inCategory(s, b); }).sort(function (x, y) {
+    if (nowRes) return (nowRes[x.id].wait - nowRes[y.id].wait) || (nowRes[x.id].end - nowRes[y.id].end);
     return (inSeason(y, month) ? 1 : 0) - (inSeason(x, month) ? 1 : 0);
   });
   var label = function (id) { return id === 'all' ? t('allViews') : t((b.mode === 'kind' ? 'kind_' : 'season_') + id); };
@@ -352,6 +393,8 @@ function renderHome() {
     '<a class="primary" href="#/chat">💬 ' + t('startChat') + '</a></section>' +
     '<section class="panel settings">' + dateField() + partyField() +
     '<label class="switch"><input type="checkbox" id="in-season-only"' + (b.inSeasonOnly ? ' checked' : '') + '><span>' + t('inSeasonOnly') + '</span></label>' +
+    '<label class="switch"><input type="checkbox" id="now-only"' + (b.nowOnly ? ' checked' : '') + '><span>' + t('nowOnly') + '</span></label>' +
+    (b.nowOnly ? '<p class="muted small now-note">🕒 ' + esc(t('nowNote', { t: formatMinutes(state.now.at), d: state.date.slice(5).replace('-', '/') })) + '</p>' : '') +
     '</section>' +
     '<div class="segmented" role="group">' +
     ['season', 'kind'].map(function (m) {
@@ -365,7 +408,7 @@ function renderHome() {
     }).join('') + '</div>' +
     (list.length
       ? '<div class="grid">' + withAds(list, function (s) { return spotCard(s); }) + '</div>'
-      : '<p class="panel muted">' + t('noMatches') + '</p>') +
+      : '<p class="panel muted">' + t(b.nowOnly ? 'nowNone' : 'noMatches') + '</p>') +
     footer() +
     '</main>';
 }
@@ -381,6 +424,7 @@ function renderSpot(id, date) {
 
   var warnings = [];
   if (kids && spot.kids && spot.kids.note && spot.kids.level !== 'avoid') warnings.push(L(spot.kids.note));
+  if (kids && GearEngine.kidsMountain(spot.id)) warnings.push(L(GEAR_TEXT.n_kids_mountain));
   if (early) warnings.push(t(kids ? 'kidsEarly' : 'earlyWarn'));
   if (partySize() > TAXI_SEATS && spot.stays.some(function (s) { return s.mode === 'taxi'; })) warnings.push(t('bigGroup', { n: partySize() }));
   if (!ok) warnings.push(t('offSeasonWarn'));
@@ -438,11 +482,16 @@ function renderSpot(id, date) {
     '<a class="ghost" href="#/food">🪪 ' + t('dietTitle') + '</a></div>' +
     '</section>' +
 
+    GearPanel.html(P().lang) +
+
     '<section class="panel warn"><h2>⚠ ' + t('safety') + '</h2><ul>' +
     warnings.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') +
     '</ul></section>' +
     footer() +
     '</main>';
+  // 服装・装備の欄（gear/）。旅行日の予報は見る人が入れる
+  GearPanel.mount({ spot: spot, lang: P().lang, date: state.date, today: todayString(), kids: kids, kobe: false,
+    visit: { from: plan.target - 30, to: plan.target + 90 } });   // 見る時間帯（目安）の予報で考える
 }
 
 // 出発・到着・日の出/日没を時刻順に並べる（到着が日没の後になる景色でも順番が逆転しない）
@@ -790,6 +839,11 @@ app.addEventListener('change', function (e) {
     render();
     return;
   }
+  if (e.target.id === 'now-only') {
+    Store.update(function (p) { p.nowOnly = e.target.checked; });
+    render();
+    return;
+  }
   if (e.target.id === 'date' && e.target.value) {
     state.date = e.target.value;
     // 日付つきURLで開いている計画は、変更した日付に合わせる
@@ -805,3 +859,13 @@ function toggle(list, value) {
 }
 
 render();
+
+// 「今の時間に合わせる」で一覧を開いているあいだは、1分ごとに時刻を確かめ、見られる景色が変わったら描き直す
+setInterval(function () {
+  if (!P().nowOnly || !state.now || document.visibilityState !== 'visible') return;
+  var parts = (location.hash.replace(/^#/, '') || '/').split('/');
+  if (parts[1]) return;
+  var before = JSON.stringify(state.now.res), y = window.scrollY;
+  nowFilter();
+  if (JSON.stringify(state.now.res) !== before) { render(); window.scrollTo(0, y); }
+}, 60 * 1000);

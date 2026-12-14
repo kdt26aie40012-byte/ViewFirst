@@ -73,3 +73,21 @@ body::before {
 /* 保存した旅程：その日の運休・最終便の注意 */
 .trip-badges:empty { display: none; }
 .trip-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
+/* 安全情報（#/safety） */
+.safety-fail { color: var(--danger); font-weight: 600; }
+.safety-wards li { display: block; }
+.safety-wards .badge { margin: 2px 4px 2px 0; }
+.note.safety-emergency { background: var(--danger-soft); color: var(--danger); padding: 10px 14px; border-radius: 12px; font-weight: 600; }
+
+/* バリアフリー評価 */
+.badge.bf { white-space: nowrap; }
+.bf-short { font-size: 0.78rem; color: var(--muted); }
+.badges .bf-short { display: block; margin-top: 2px; background: rgba(255,255,255,0.92); border-radius: 6px; padding: 1px 6px; color: var(--ink); }
+.bf-detail { background: rgba(20, 36, 51, 0.05); border-radius: 12px; padding: 10px 14px; margin: 8px 0 4px; }
+.bf-detail h3 { margin: 0 0 6px; font-size: 1rem; }
+.bf-items { list-style: none; margin: 0 0 6px; padding: 0; }
+.bf-items li + li { margin-top: 4px; }
+.bf-dot { display: inline-block; width: 1.5em; text-align: center; font-weight: 700; }
+.bf-dot.s0 { color: var(--ok); } .bf-dot.s1 { color: var(--caution); } .bf-dot.s2 { color: var(--danger); } .bf-dot.u { color: var(--muted); }
+.season .bf-short { display: block; margin: 4px 0; color: var(--ink); font-weight: 600; }

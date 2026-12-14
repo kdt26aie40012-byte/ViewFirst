@@ -80,6 +80,7 @@ function header(showBack) {
     '<nav>' +
     navLink('#/trips', '★', t('myTrips')) +
     navLink('#/food', '🍽', t('dietNav')) +
+    navLink('#/safety', '⚠', t('kSafetyNav')) +
     navLink('#/report', '📊', t('kReportNav')) +
     '<button class="langbtn" type="button" data-action="lang" aria-label="' + t('langButton') + '">🌐 ' + esc(currentLang().short) + '</button>' +
     '</nav></header>'
@@ -159,13 +160,20 @@ function spotRank(spot, date) {
   return (ok ? 2 : 0) + (dayStatus(spot, date) === 'closed' ? 0 : 1);
 }
 
+// 「今の時間に合わせる」のとき、カードに「今出れば○:○○着・○:○○まで」を出す
+function nowBadge(spot) {
+  var r = state.now && state.now.res[spot.id];
+  if (!r || !r.ok) return '';
+  return '<span class="badge now">🕒 ' + esc(t(r.wait > 0 ? 'kNowWait' : 'kNowBadge', { a: formatMinutes(r.arrive), s: formatMinutes(r.start), e: formatMinutes(r.end) })) + (r.unknown ? ' ⚠' : '') + '</span>';
+}
+
 function spotCard(spot, reasons) {
   var date = curDate();
   var ok = inSeason(spot, date.m);
   return (
     '<a class="card" href="#/spot/' + spot.id + '">' +
     '<div class="art">' + spotImage(spot) +
-    '<div class="badges"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span>' + kidsBadge(spot) + dayBadge(spot, date) + '</div></div>' +
+    '<div class="badges"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span>' + (P().bfNeed ? Barrierfree.badge(spot.id) : '') + kidsBadge(spot) + dayBadge(spot, date) + nowBadge(spot) + '</div></div>' +
     '<div class="card-body"><p class="area">' + esc(L(spot.area)) + ' · ' + t('time_' + spot.time) + '</p>' +
     '<h3>' + esc(L(spot.name)) + '</h3>' +
     '<p class="card-route">' + esc(routeSummary(spot)) + '</p>' +
@@ -234,19 +242,34 @@ function browseState() {
   var p = P();
   var mode = p.browse === 'kind' ? 'kind' : 'season';
   var ids = mode === 'kind' ? KINDS : SEASONS.map(function (se) { return se.id; });
-  return { mode: mode, category: ids.indexOf(p.category) !== -1 ? p.category : 'all', ids: ids, inSeasonOnly: !!p.inSeasonOnly };
+  return { mode: mode, category: ids.indexOf(p.category) !== -1 ? p.category : 'all', ids: ids, inSeasonOnly: !!p.inSeasonOnly, nowOnly: !!p.nowOnly };
 }
 function inCategory(spot, b) {
   if (b.category === 'all') return true;
   return b.mode === 'kind' ? spot.kinds.indexOf(b.category) !== -1 : spotSeasons(spot).indexOf(b.category) !== -1;
 }
 
+// 「今の時間に合わせる」：日本時間のいま、選んだ宿（拠点）から出て見られる景色だけにする（engine.js の nowPlan）
+// 日付は今日に合わせる。結果は景色ごとに state.now に入れ、カードの「今出れば○:○○着」に使う
+function nowFilter() {
+  var now = nowJST();
+  if (state.date !== now.str) setDate(now.str);
+  var d = curDate(), res = {};
+  SPOTS.forEach(function (s) { res[s.id] = nowPlan(s, spotHotel(s), d, now.min); });
+  state.now = { at: now.min, res: res };
+  return res;
+}
+
 function renderHome() {
   var b = browseState();
+  var nowRes = b.nowOnly ? nowFilter() : null;
+  if (!b.nowOnly) state.now = null;
   var month = curDate().m;
-  var pool = b.inSeasonOnly ? SPOTS.filter(function (s) { return inSeason(s, month); }) : SPOTS;
+  var pool = SPOTS.filter(function (s) { return (!b.inSeasonOnly || inSeason(s, month)) && (!nowRes || nowRes[s.id].ok); });
   var d0 = curDate();
   var list = pool.filter(function (s) { return inCategory(s, b); }).sort(function (x, y) {
+    // 今の時間に合わせるときは、すぐ見られる景色 → 見られる時間が早く終わる景色の順
+    if (nowRes) return (nowRes[x.id].wait - nowRes[y.id].wait) || (nowRes[x.id].end - nowRes[y.id].end);
     return spotRank(y, d0) - spotRank(x, d0);
   });
   var label = function (id) { return id === 'all' ? t('allViews') : t((b.mode === 'kind' ? 'kind_' : 'season_') + id); };
@@ -262,6 +285,9 @@ function renderHome() {
     dateNotice() +
     '<section class="panel settings">' + dateField() + partyField() +
     '<label class="switch"><input type="checkbox" id="in-season-only"' + (b.inSeasonOnly ? ' checked' : '') + '><span>' + t('inSeasonOnly') + '</span></label>' +
+    '<label class="switch"><input type="checkbox" id="now-only"' + (b.nowOnly ? ' checked' : '') + '><span>' + t('kNowOnly') + '</span></label>' +
+    '<label class="switch"><input type="checkbox" id="bf-need"' + (P().bfNeed ? ' checked' : '') + '><span>♿ ' + esc(Barrierfree.toggleLabel()) + '</span></label>' +
+    (b.nowOnly ? '<p class="muted small now-note">🕒 ' + esc(t('kNowNote', { t: formatMinutes(state.now.at), d: state.date.slice(5).replace('-', '/') })) + '</p>' : '') +
     '</section>' +
     '<div class="segmented" role="group">' +
     ['season', 'kind'].map(function (m) {
@@ -273,7 +299,7 @@ function renderHome() {
       var on = id === b.category;
       return '<button type="button" role="tab" aria-selected="' + on + '" class="tab' + (on ? ' active' : '') + '" data-action="category" data-value="' + id + '">' + esc(label(id)) + ' <span class="count">' + count + '</span></button>';
     }).join('') + '</div>' +
-    (list.length ? '<div class="grid">' + withSlots(list, function (s) { return spotCard(s); }) + '</div>' : '<p class="panel muted">' + t('noMatches') + '</p>') +
+    (list.length ? '<div class="grid">' + withSlots(list, function (s) { return spotCard(s); }) + '</div>' : '<p class="panel muted">' + t(b.nowOnly ? 'kNowNone' : 'noMatches') + '</p>') +
     footer() +
     '</main>';
 }
@@ -379,6 +405,7 @@ function renderSpot(id, date) {
   if (plan.missLast) warnings.push(t('kMissLastWarn'));
   if (plan.transitUnknown) warnings.push(t('kUnknownWarn'));
   if (kids && spot.kids && spot.kids.note && spot.kids.level !== 'avoid') warnings.push(L(spot.kids.note));
+  if (kids && GearEngine.kidsMountain(spot.id)) warnings.push(L(GEAR_TEXT.n_kids_mountain));
   if (!ok) warnings.push(t('offSeasonWarn'));
   warnings = warnings.concat(spot.warnings.map(L));
 
@@ -399,7 +426,9 @@ function renderSpot(id, date) {
     '<h1 class="detail-title">' + esc(L(spot.name)) + '</h1>' +
     '<p class="lead">' + esc(L(spot.summary)) + '</p>' +
     '<p class="season"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span> ' +
+    (P().bfNeed ? Barrierfree.badge(spot.id) + ' ' : '') +
     t('bestSeason') + ': ' + esc(L(spot.bestText)) + '</p>' +
+    (P().bfNeed ? Barrierfree.detail(spot.id) : '') +   // バリアフリーが必要なときは、見頃の説明の下に詳しい説明
     venueLine(spot, plan) +
     '</section>' +
 
@@ -444,6 +473,8 @@ function renderSpot(id, date) {
     '<div class="actions"><a class="ghost" href="#/food">🪪 ' + t('dietTitle') + '</a></div>' +
     '</section>' +
 
+    GearPanel.html(P().lang) +
+
     '<section class="panel warn"><h2>⚠ ' + t('safety') + '</h2><ul>' +
     warnings.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') +
     '</ul></section>' +
@@ -454,6 +485,9 @@ function renderSpot(id, date) {
     '</ul></section>' +
     footer() +
     '</main>';
+  // 服装・装備の欄（../gear/）。神戸の予報は気象庁から自動で取る（js/weather.js）
+  GearPanel.mount({ spot: spot, lang: P().lang, date: d.str, today: todayString(), kids: kids, kobe: true, track: Analytics.track,
+    visit: { from: plan.target - 30, to: plan.viewEnd } });   // 見る時間帯（着く30分前〜見終わり）の予報で考える
 }
 
 // 景色・交通・宿・店の出典をまとめる（同じURLは1回だけ）
@@ -666,6 +700,12 @@ function downloadCsv() {
 }
 
 // ---------- プライバシーポリシー・出典 ----------
+// 安全情報（気象警報・注意報、地震、暑さ指数、クマ、避難情報）。中身は js/safety.js
+function renderSafety() {
+  app.innerHTML = header(true) + '<main class="wrap narrow"><div id="safety-root"></div>' + footer() + '</main>';
+  KobeSafety.render(document.getElementById('safety-root'));
+}
+
 function renderPrivacy() {
   app.innerHTML = header(true) + '<main class="wrap narrow"><section class="panel intro"><h1 class="detail-title">' + t('kPrivacyTitle') + '</h1>' +
     ['kPv1', 'kPv2', 'kPv3', 'kPv4', 'kPv5'].map(function (k) { return '<h3>' + t(k + 'h') + '</h3><p>' + t(k) + '</p>'; }).join('') +
@@ -699,6 +739,7 @@ function render() {
   else if (parts[1] === 'food') renderFood();
   else if (parts[1] === 'trips') renderTrips();
   else if (parts[1] === 'report') renderReport();
+  else if (parts[1] === 'safety') renderSafety();
   else if (parts[1] === 'privacy') renderPrivacy();
   else if (parts[1] === 'credits') renderCredits();
   else if (!parts[1]) renderHome();
@@ -778,6 +819,18 @@ app.addEventListener('change', function (e) {
     render();
     return;
   }
+  if (e.target.id === 'bf-need') {
+    Store.update(function (p) { p.bfNeed = e.target.checked; });
+    Analytics.track('bf_toggle', { on: e.target.checked });
+    render();
+    return;
+  }
+  if (e.target.id === 'now-only') {
+    Store.update(function (p) { p.nowOnly = e.target.checked; });
+    Analytics.track('now_filter', { on: e.target.checked });
+    render();
+    return;
+  }
   if (e.target.id === 'date' && e.target.value) {
     setDate(e.target.value);
     var m = location.hash.match(/^#\/spot\/([^/]+)/);
@@ -792,3 +845,14 @@ function toggle(list, value) {
 }
 
 render();
+
+// 「今の時間に合わせる」をオンにして一覧を開いているあいだは、1分ごとに時刻を確かめ、見られる景色が変わったら描き直す
+setInterval(function () {
+  if (!P().nowOnly || !state.now || document.visibilityState !== 'visible') return;
+  var parts = (location.hash.replace(/^#/, '') || '/').split('/');
+  if (parts[1] && parts[1] !== '') return;
+  var before = JSON.stringify(state.now.res);
+  var y = window.scrollY;
+  nowFilter();
+  if (JSON.stringify(state.now.res) !== before) { render(); window.scrollTo(0, y); }
+}, 60 * 1000);

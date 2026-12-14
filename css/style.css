@@ -330,6 +330,9 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .badge.on { background: var(--ok-soft); color: var(--ok); }
 .badge.off { background: #ECE8E1; color: var(--muted); }
 .badge.caution { background: var(--caution-soft); color: var(--caution); }
+/* 「今の時間に合わせる」で出す、今出たときの到着時刻 */
+.badge.now { background: #E3EEF9; color: #1D4F7A; }
+.now-note { flex-basis: 100%; margin: 0; }
 .badge.danger { background: var(--danger-soft); color: var(--danger); }
 
 /* 詳細 */

@@ -17,7 +17,7 @@ SPOTS.push(
     },
     photo: {"file": "assets/photos/fushimi-inari.webp", "title": "Double torii path at Fushimi Inari Taisha Shrine, Kyoto, Japan", "author": "Basile Morin", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Double_torii_path_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg"},
     scene: 'town',
-    lat: 34.967, lng: 135.773,
+    lat: 34.9670, lng: 135.7748,
     kinds: ['history'],
     time: 'dawn',
     best: ALL_MONTHS,

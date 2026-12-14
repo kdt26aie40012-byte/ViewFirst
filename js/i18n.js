@@ -251,6 +251,11 @@ var STRINGS = {
   season_winter: { en: 'Winter', ko: '겨울', zh: '冬', ja: '冬' },
   season_allyear: { en: 'All year', ko: '연중', zh: '全年', ja: '通年' },
   inSeasonOnly: { en: 'Only views in season on my travel date', ko: '여행일에 제철인 풍경만', zh: '只顯示旅行日當季的景色', ja: '旅行日に見頃の景色だけ' },
+  nowOnly: { en: 'Match the time now', ko: '지금 시간에 맞추기', zh: '配合現在時間', ja: '今の時間に合わせる' },
+  nowNote: { en: 'As of {t} Japan time today ({d}): only views you can reach in their best time if you leave the nearest stay area now. Travel times are estimates; check transport yourself.', ko: '오늘({d}) 일본 시간 {t} 기준: 가장 가까운 숙소 지역에서 지금 출발해 제때 볼 수 있는 풍경만 보여 줍니다. 이동 시간은 기준이며 교통편은 직접 확인하세요.', zh: '以今天（{d}）日本時間 {t} 為準：只顯示從最近的住宿區現在出發、來得及在最佳時段觀賞的景色。交通時間為參考，班次請自行確認。', ja: '今日（{d}）の日本時間 {t} 時点。いちばん近い宿エリアから今出て、見ごろの時間帯に間に合う景色だけを出しています。移動時間は目安なので、交通機関の運行は確かめてください。' },
+  nowBadge: { en: 'Leave now: arrive ~{a}, until ~{e}', ko: '지금 출발: {a}경 도착 · {e}경까지', zh: '現在出發：約 {a} 抵達・約到 {e}', ja: '今出れば {a}ごろ着・{e}ごろまで' },
+  nowWait: { en: 'Leave now: arrive ~{a}, best from ~{s}', ko: '지금 출발: {a}경 도착 · {s}경부터', zh: '現在出發：約 {a} 抵達・約 {s} 起最佳', ja: '今出れば {a}ごろ着・{s}ごろから' },
+  nowNone: { en: 'No views can be reached in their best time if you leave now. Turn off “Match the time now” to plan for later.', ko: '지금 출발해서 제때 볼 수 있는 풍경이 없습니다. 나중 일정을 짜려면 “지금 시간에 맞추기”를 끄세요.', zh: '現在出發已沒有來得及在最佳時段觀賞的景色。若要規劃之後的行程，請關閉「配合現在時間」。', ja: 'いまから出て見ごろに間に合う景色はありません。あとの予定を立てるなら「今の時間に合わせる」を外してください。' },
   noMatches: {
     en: 'No views match. Try another category or turn off the in-season filter.',
     ko: '맞는 풍경이 없습니다. 다른 분류를 고르거나 제철 필터를 끄세요.',

@@ -4,10 +4,16 @@
 // 景色の写真は数が多いので最初には保存せず、一度表示したものだけ保存する
 // GitHub Pages はファイルを10分間ブラウザに残させるので、取得のたびにサーバーへ更新を確認する（cache: 'no-cache'）
 // 公開するたびに CACHE の番号を上げると、開いている画面も新しい版に自動で切り替わる
-var CACHE = 'viewfirst-v12';
+var CACHE = 'viewfirst-v13';
 var SHELL = [
   './',
   'index.html',
+  'gear/gear.css',
+  'gear/gear-data.js',
+  'gear/gear-engine.js',
+  'gear/gear-weather.js',
+  'gear/gear-llm.js',
+  'gear/gear-ui.js',
   'manifest.webmanifest',
   'css/style.css',
   'assets/unkai.webp',

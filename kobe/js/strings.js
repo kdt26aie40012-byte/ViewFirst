@@ -27,6 +27,7 @@
       zh: '風景 {s} 處・真實住宿 {h} 間・真實店家與設施 {p} 處・交通 {l} 條路線',
       ja: '景色{s}か所 ・ 実在の宿{h}軒 ・ 実在の店・施設{p}か所 ・ 交通{l}路線'
     },
+    kSafetyNav: { en: 'Safety', ko: '안전', zh: '安全', ja: '安全情報' },
     kReportNav: { en: 'Data', ko: '데이터', zh: '數據', ja: '計測' },
     kNationwide: { en: 'Nationwide edition', ko: '전국판', zh: '全國版', ja: '全国版' },
     kDemoNote: {
@@ -147,6 +148,21 @@
       ja: '上の時間まで景色を見ていると、最終便に間に合いません。'
     },
     kCardClosed: { en: 'Service or venue closed this day', ko: '이날 운휴·휴무 있음', zh: '當天有停駛或休館', ja: 'この日は運休・休業あり' },
+    kNowOnly: { en: 'Match the time now', ko: '지금 시간에 맞추기', zh: '配合現在時間', ja: '今の時間に合わせる' },
+    kNowNote: {
+      en: 'As of {t} Japan time today ({d}): only views you can still reach and see if you leave your chosen stay now, and still get back.',
+      ko: '오늘({d}) 일본 시간 {t} 기준: 고른 숙소에서 지금 출발해 볼 수 있고 돌아올 수도 있는 풍경만 보여 줍니다.',
+      zh: '以今天（{d}）日本時間 {t} 為準：只顯示從所選住宿現在出發，還來得及觀賞並能回程的景色。',
+      ja: '今日（{d}）の日本時間 {t} 時点。選んだ宿から今出て、間に合って見られ、帰りの最終便にも間に合う景色だけを出しています。'
+    },
+    kNowBadge: { en: 'Leave now: arrive {a}, see until {e}', ko: '지금 출발: {a} 도착 · {e}까지', zh: '現在出發：{a} 抵達・可看到 {e}', ja: '今出れば {a} 着・{e} まで' },
+    kNowWait: { en: 'Leave now: arrive {a}, best from {s}', ko: '지금 출발: {a} 도착 · {s}부터', zh: '現在出發：{a} 抵達・{s} 起最佳', ja: '今出れば {a} 着・{s} から' },
+    kNowNone: {
+      en: 'No views can be reached in time if you leave now. Turn off “Match the time now” to plan for later.',
+      ko: '지금 출발해서 제시간에 볼 수 있는 풍경이 없습니다. 나중 일정을 짜려면 “지금 시간에 맞추기”를 끄세요.',
+      zh: '現在出發已沒有來得及觀賞的景色。若要規劃之後的行程，請關閉「配合現在時間」。',
+      ja: 'いまから出て間に合う景色はありません。あとの予定を立てるなら「今の時間に合わせる」を外してください。'
+    },
     kCardLast: { en: 'Watch the last service back', ko: '돌아오는 막차 주의', zh: '注意回程末班', ja: '帰りの最終便に注意' },
     kStayFit: {
       en: 'To catch the last service, you can stay at the view for about {n} min.',

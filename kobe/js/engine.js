@@ -147,6 +147,69 @@ function routeFor(spot, hotel) {
   return spot.routes.filter(function (r) { return r.hub === hotel.hub; })[0] || spot.routes[0];
 }
 
+// ---------- いまの時間に合わせる ----------
+// 日本時間のいま（旅行者の端末が海外の時刻でも、神戸の時刻で考える）
+function nowJST() {
+  var d = new Date(Date.now() + 9 * 3600 * 1000);
+  var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+  return { str: d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+}
+
+// 行き（いまから出る）：区間を順にたどる。始発前なら始発を待ち、最終を過ぎた区間があれば乗れない
+// 待ち時間は planOutbound と同じく運行間隔ぶんを見込む
+function planForward(legs, now, date) {
+  var t = now, unknown = false;
+  for (var i = 0; i < legs.length; i++) {
+    var leg = legs[i];
+    if (isTransit(leg)) {
+      var rule = ruleFor(leg.service, date, leg);
+      if (rule.closed) return { fail: 'closed', leg: leg };
+      if (rule.unknown) unknown = true;
+      if (rule.first && t < toMin(rule.first)) t = toMin(rule.first);
+      if (rule.last && t > toMin(rule.last)) return { fail: 'afterLast', leg: leg };
+      t += rule.every || leg.every || 0;
+    }
+    t += leg.ride;
+  }
+  return { arrive: t, unknown: unknown };
+}
+
+// いまから宿（拠点）を出て、その景色を見られるか
+//  見られる時間帯：夕方〜夜の景色＝日没30分前から、施設の閉まる時刻・帰りの最終に間に合う時刻まで
+//                  日中の景色＝日の出（または施設が開く時刻）から日没（または施設の最終入場）まで
+//  条件：着いてから少なくとも MIN_STAY 分（景色ごとの滞在時間がそれより短ければその分）見られ、
+//        見られる時間帯が始まるまで 60分以上待たないこと
+var NOW_MIN_STAY = 20, NOW_MAX_WAIT = 60;
+function nowPlan(spot, hotel, date, now) {
+  var plan = buildPlan(spot, hotel, date);
+  var sun = sunTimes(date.y, date.m, date.d, spot.lat, spot.lng);
+  var evening = spot.time !== 'day';
+  var start = evening ? (plan.refKey === 'sunset' ? plan.sunRef : plan.target) - 30 : sun.rise;
+  var end = evening ? plan.viewEnd + 120 : sun.set;
+  var venueUnknown = false;
+  if (spot.venue) {
+    var v = plan.venue;
+    if (v.closed) return { ok: false, reason: 'closed' };
+    if (v.unknown) venueUnknown = true;
+    else {
+      var vEnd = v.lastEntry || v.lo || v.close ? toMin(v.lastEntry || v.lo || v.close) : null;
+      // 施設が夕景の時間より前に閉まる日（冬の須磨浦山上遊園など）は、開いている時間を「見られる時間」にする
+      if (evening && vEnd !== null && vEnd <= start && v.open) start = toMin(v.open);
+      if (v.open) start = Math.max(start, toMin(v.open));
+      if (vEnd !== null) end = Math.min(end, vEnd);
+    }
+  }
+  if (plan.ret.closed) return { ok: false, reason: 'closed' };
+  if (plan.ret.latest !== null && plan.ret.latest !== undefined) end = Math.min(end, plan.ret.latest);
+  var go = planForward(plan.legs, now, date);
+  if (go.fail) return { ok: false, reason: go.fail };
+  var stay = Math.min(spot.stayMins || 60, NOW_MIN_STAY);
+  var from = Math.max(go.arrive, start);
+  if (from + stay > end) return { ok: false, reason: 'late', arrive: go.arrive, end: end };
+  if (start - go.arrive > NOW_MAX_WAIT) return { ok: false, reason: 'early', arrive: go.arrive, start: start };
+  return { ok: true, arrive: go.arrive, start: start, end: end, wait: Math.max(0, start - go.arrive), unknown: go.unknown || venueUnknown || !!plan.ret.unknown };
+}
+
 // 1つの景色について、選んだ宿からの計画をまとめて作る
 function buildPlan(spot, hotel, date) {
   var sun = sunTimes(date.y, date.m, date.d, spot.lat, spot.lng);

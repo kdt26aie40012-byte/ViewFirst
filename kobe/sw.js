@@ -4,7 +4,7 @@
 // 景色の写真は数が多いので最初には保存せず、一度表示したものだけ保存する
 // GitHub Pages はファイルを10分間ブラウザに残させるので、取得のたびにサーバーへ更新を確認する（cache: 'no-cache'）
 // 公開するたびに CACHE の番号を上げると、開いている画面も新しい版に自動で切り替わる
-var CACHE = 'viewfirst-kobe-v2';
+var CACHE = 'viewfirst-kobe-v3';
 var SHELL = [
   './',
   'index.html',
@@ -15,6 +15,17 @@ var SHELL = [
   'js/engine.js',
   'js/analytics.js',
   'js/app.js',
+  'js/jma-telops.js',
+  'js/weather.js',
+  'js/safety.js',
+  'js/barrierfree-data.js',
+  'js/barrierfree.js',
+  '../gear/gear.css',
+  '../gear/gear-data.js',
+  '../gear/gear-engine.js',
+  '../gear/gear-weather.js',
+  '../gear/gear-llm.js',
+  '../gear/gear-ui.js',
   '../css/style.css',
   '../assets/icon-512.png',
   '../assets/icon.svg',

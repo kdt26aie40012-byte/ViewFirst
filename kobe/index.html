@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&display=swap">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="css/kobe.css">
+  <link rel="stylesheet" href="../gear/gear.css">
 </head>
 <body>
   <div id="app"></div>
@@ -34,6 +35,17 @@
   <script src="js/data.js"></script>
   <script src="js/engine.js"></script>
   <script src="js/analytics.js"></script>
+  <!-- 装備AI（服装・装備の欄）と、気象庁から神戸の天気を取る部品 -->
+  <script src="../gear/gear-data.js"></script>
+  <script src="../gear/gear-engine.js"></script>
+  <script src="../gear/gear-weather.js"></script>
+  <script src="../gear/gear-llm.js"></script>
+  <script src="../gear/gear-ui.js"></script>
+  <script src="js/jma-telops.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/safety.js"></script>
+  <script src="js/barrierfree-data.js"></script>
+  <script src="js/barrierfree.js"></script>
   <script src="js/app.js"></script>
   <script>
     if ('serviceWorker' in navigator && window.isSecureContext) {
