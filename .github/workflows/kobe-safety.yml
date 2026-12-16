@@ -1,6 +1,12 @@
 # 神戸版の安全情報（気象警報・注意報、暑さ指数）を10分ごとに公式の一次情報から取り、kobe/data/safety.json を更新する
 # 内容が変わったときと、1時間ごとの生存確認のときだけコミットする（tools/fetch_kobe_safety.py が判断する）
-# GitHub の定期実行は混み具合で数分〜数十分遅れることがある。画面は取得日時が古いと「古い可能性」と出す
+#
+# GitHub の定期実行（schedule）は混雑時や利用の少ないリポジトリでは大きく間引かれる（2026-12-15〜16 は2日で2回しか動かなかった）。
+# そのため、1回の実行の中で10分おきに5回取り（約45分）、終わる前に自分で次の実行（workflow_dispatch）を予約して、途切れずに続ける。
+#   ・GITHUB_TOKEN で呼んだ workflow_dispatch は次の実行を起動できる（GitHub の決まり）。外部のサービスやトークンは使わない
+#   ・concurrency により、動くのは常に1つ・待つのは1つだけ（schedule の実行と重なっても増えない）
+#   ・schedule は、続けての予約が途切れたときの予備
+#   ・止めたいときは、GitHub の Actions → kobe-safety → 「Disable workflow」
 name: kobe-safety
 
 on:
@@ -10,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: kobe-safety
@@ -18,22 +25,30 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Fetch official safety information
-        run: python tools/fetch_kobe_safety.py
-      - name: Commit if updated
+      - name: Fetch official safety information every 10 minutes (5 times)
         run: |
           git config user.name "kobe-safety-bot"
           git config user.email "kobe-safety-bot@users.noreply.github.com"
-          git add kobe/data/safety.json
-          if git diff --cached --quiet; then
-            echo "no change"
-          else
-            git commit -m "神戸版の安全情報を更新（気象庁・環境省）"
-            git push
-          fi
+          for i in 1 2 3 4 5; do
+            git pull --quiet --rebase origin "${GITHUB_REF_NAME}" || true
+            python tools/fetch_kobe_safety.py || echo "fetch failed"
+            git add kobe/data/safety.json
+            if git diff --cached --quiet; then
+              echo "no change"
+            else
+              git commit -m "神戸版の安全情報を更新（気象庁・環境省）"
+              git push || { git pull --rebase origin "${GITHUB_REF_NAME}" && git push; } || echo "push failed"
+            fi
+            if [ "$i" -lt 5 ]; then sleep 600; fi
+          done
+      - name: Queue the next run
+        if: success() || failure()   # 手で取り消した（cancelled）ときは予約しない
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run kobe-safety.yml --ref "${GITHUB_REF_NAME}"
