@@ -41,13 +41,15 @@ var GearWeather = (function () {
   }
   function cacheSet(key, v) { try { sessionStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* 保存できない端末でも動く */ } }
 
+  var inflight = {};   // 取得中の予報（景色のページで天気の欄と服装・装備の欄が同時に呼んでも1回だけ取る）
   function fetchDay(spot, elev, date) {
     var key = 'vf-om-' + spot.lat + ',' + spot.lng + ',' + elev + ',' + date;
     var kept = cacheGet(key);
     if (kept) return Promise.resolve(kept);
+    if (inflight[key]) return inflight[key];
     var url = API + '?latitude=' + spot.lat + '&longitude=' + spot.lng + (elev !== null ? '&elevation=' + elev : '') +
       '&hourly=' + HOURLY + '&daily=' + DAILY + '&wind_speed_unit=ms&timezone=Asia%2FTokyo&start_date=' + date + '&end_date=' + date;
-    return fetch(url).then(function (r) {
+    var req = fetch(url).then(function (r) {
       return r.json().then(function (j) {
         if (!r.ok || j.error) throw new Error(j.reason || ('HTTP ' + r.status));
         if (!j.hourly || !j.daily || !j.hourly.time || j.hourly.time.length < 24) throw new Error('unexpected format');
@@ -56,6 +58,10 @@ var GearWeather = (function () {
         return v;
       });
     });
+    inflight[key] = req;
+    var done = function () { delete inflight[key]; };
+    req.then(done, done);
+    return req;
   }
 
   /**

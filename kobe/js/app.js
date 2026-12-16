@@ -29,10 +29,7 @@ var app = document.getElementById('app');
 
 // ---------- 共通 ----------
 function P() { return Store.get(); }
-function todayString() {
-  var d = new Date();
-  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-}
+function todayString() { return nowJST().str; }   // 日本時間の今日（端末が海外の時刻でも、天気予報・旅程と同じ日付にそろえる）
 function pad(n) { return (n < 10 ? '0' : '') + n; }
 function L(obj) { return typeof obj === 'string' ? obj : (obj[P().lang] || obj.en || obj.ja); }
 function t(key, vars) {
@@ -772,9 +769,10 @@ function aiFacts(kind) {
 // その日に止まっている路線・施設（dayStatus が closed のときの中身）
 function closedReasons(spot, hotel, date) {
   var plan = buildPlan(spot, hotel, date), out = [];
-  plan.out.steps.forEach(function (s) { if (s.problem === 'closed') out.push(L(s.leg.name) + ': ' + t('kNoServiceDay')); });
+  plan.out.steps.forEach(function (s) { if (s.problem && s.problem !== 'unknown') out.push(L(s.leg.name) + ': ' + problemText(s)); });
   if (spot.venue && plan.venue && plan.venue.closed) out.push(t('kVenueClosed', { name: L(spot.venue.name) }));
   if (plan.ret.closed && !out.length) out.push(t('kBackClosed', { line: L(plan.ret.leg.name) }));
+  if (!out.length) out.push(t('kCardClosed'));
   return out.filter(function (x, i) { return out.indexOf(x) === i; });
 }
 var AI_ROLE = {

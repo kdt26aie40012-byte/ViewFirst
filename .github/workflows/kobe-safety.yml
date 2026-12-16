@@ -1,12 +1,16 @@
 # 神戸版の安全情報（気象警報・注意報、暑さ指数）を10分ごとに公式の一次情報から取り、kobe/data/safety.json を更新する
-# 内容が変わったときと、1時間ごとの生存確認のときだけコミットする（tools/fetch_kobe_safety.py が判断する）
+# 内容が変わったときと、生存確認（50分ごと）のときだけコミットする（tools/fetch_kobe_safety.py が判断する）
 #
 # GitHub の定期実行（schedule）は混雑時や利用の少ないリポジトリでは大きく間引かれる（2026-12-15〜16 は2日で2回しか動かなかった）。
-# そのため、1回の実行の中で10分おきに5回取り（約45分）、終わる前に自分で次の実行（workflow_dispatch）を予約して、途切れずに続ける。
+# そのため、1回の実行の中で10分おきに最大5回取り（約45分）、終わる前に自分で次の実行（workflow_dispatch）を予約して、途切れずに続ける。
 #   ・GITHUB_TOKEN で呼んだ workflow_dispatch は次の実行を起動できる（GitHub の決まり）。外部のサービスやトークンは使わない
 #   ・concurrency により、動くのは常に1つ・待つのは1つだけ（schedule の実行と重なっても増えない）
 #   ・schedule は、続けての予約が途切れたときの予備
-#   ・止めたいときは、GitHub の Actions → kobe-safety → 「Disable workflow」
+#   ・気象庁が重いときも予約まで届くよう、取得1回に150秒、取得のステップ全体に50分の上限を付ける（ジョブの上限60分で
+#     取り消されると、次を予約できずに止まるため）。予約は失敗したら3回まで試す
+#   ・準備（checkout など）ですぐ失敗したときは、5分待ってから予約する（短い間隔で失敗をくり返さないため）
+#   ・手で取り消した実行は次を予約しない。止めたいときは、GitHub の Actions → kobe-safety → 「Disable workflow」
+#   ・safety.json はこの bot だけが書く。毎回 origin の最新に合わせてから取るので、ほかのコミットと衝突しない
 name: kobe-safety
 
 on:
@@ -27,28 +31,41 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      - name: Remember start time
+        run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Fetch official safety information every 10 minutes (5 times)
+      - name: Fetch official safety information every 10 minutes (up to 5 times)
+        id: loop
+        timeout-minutes: 50
         run: |
           git config user.name "kobe-safety-bot"
           git config user.email "kobe-safety-bot@users.noreply.github.com"
           for i in 1 2 3 4 5; do
-            git pull --quiet --rebase origin "${GITHUB_REF_NAME}" || true
-            python tools/fetch_kobe_safety.py || echo "fetch failed"
+            git fetch --quiet origin "${GITHUB_REF_NAME}" && git reset --quiet --hard "origin/${GITHUB_REF_NAME}" || echo "sync failed"
+            timeout 150 python tools/fetch_kobe_safety.py || echo "fetch failed"
             git add kobe/data/safety.json
             if git diff --cached --quiet; then
               echo "no change"
             else
-              git commit -m "神戸版の安全情報を更新（気象庁・環境省）"
-              git push || { git pull --rebase origin "${GITHUB_REF_NAME}" && git push; } || echo "push failed"
+              git commit --quiet -m "神戸版の安全情報を更新（気象庁・環境省）"
+              git push --quiet origin "HEAD:${GITHUB_REF_NAME}" || echo "push failed (next round starts from origin again)"
             fi
-            if [ "$i" -lt 5 ]; then sleep 600; fi
+            # 45分を超えたら、次の取得はせずに予約へ進む
+            if [ "$i" -lt 5 ] && [ $(( $(date +%s) - STARTED )) -lt 2100 ]; then sleep 600; else break; fi
           done
       - name: Queue the next run
         if: success() || failure()   # 手で取り消した（cancelled）ときは予約しない
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run kobe-safety.yml --ref "${GITHUB_REF_NAME}"
+        run: |
+          # 取得のステップまで進まずにすぐ失敗したときは、5分待つ
+          if [ "${{ steps.loop.outcome }}" != "success" ] && [ "${{ steps.loop.outcome }}" != "failure" ]; then sleep 300; fi
+          for n in 1 2 3; do
+            gh workflow run kobe-safety.yml --ref "${GITHUB_REF_NAME}" && exit 0
+            sleep 20
+          done
+          echo "could not queue the next run; the schedule will start one later"
+          exit 1

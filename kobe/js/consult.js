@@ -70,7 +70,7 @@ var Consult = (function () {
   var INTENT = {
     recommend: ['おすすめ', 'オススメ', 'お勧め', 'どこに行', 'どこへ行', 'どこがいい', 'recommend', 'suggest', 'where should', 'best view', '추천', '어디', '推薦', '推荐', '哪裡', '哪里', '去哪'],
     trips: ['旅程', '予定', '保存', 'trip', 'itinerar', 'schedule', 'saved', '일정', '여정', '行程', '計畫', '计划'],
-    weather: ['天気', '雨', '雪', '風', '晴', '曇', '台風', 'weather', ' rain', 'rainy', 'snow', 'wind', 'forecast', 'sunny', 'cloud', '날씨', '비가', '비 ', '눈이', '바람', '태풍', '天氣', '下雨', '颱風', '晴天'],
+    weather: ['天気', '雨', '雪', '強風', '風が', '風は', '風速', '晴', '曇', '台風', '颳風', '風大', '風很', 'weather', ' rain', 'rainy', 'snow', 'wind', 'forecast', 'sunny', 'cloud', '날씨', '비가', '비 ', '눈이', '바람', '태풍', '天氣', '下雨', '颱風', '晴天'],
     last: ['最終', '終電', '帰り', '何時まで', 'last', 'return', 'get back', 'way back', '막차', '돌아', '末班', '回程'],
     food: ['食', 'ごはん', 'ご飯', 'アレルギー', 'ベジ', 'ハラル', 'レストラン', 'お店', 'food', ' eat ', ' eat?', 'eating', 'restaurant', 'allerg', 'vegetarian', 'vegan', 'halal', 'meal', '음식', '식당', '식사', '알레르기', '먹', '채식', '할랄', '吃', '餐', '過敏', '过敏', '素食', '清真'],
     safety: ['安全', '警報', '注意報', '地震', '津波', '災害', '避難', 'クマ', '熊', 'safety', 'safe', 'warning', 'alert', 'earthquake', 'tsunami', 'bear', 'emergency', '안전', '경보', '지진', '쓰나미', '곰', '피난', '警报', '海嘯', '避難']
@@ -120,7 +120,7 @@ var Consult = (function () {
   function ansTrips(spot) {
     var tg = targets(spot);
     if (!tg.list.length) return Promise.resolve(p(s('noTrips')));
-    return Promise.resolve((tg.note ? p(tg.note) : '') + wrap(tg.list.map(function (x) {
+    return Promise.resolve(note(tg) + wrap(tg.list.map(function (x) {
       var plan = buildPlan(x.spot, x.hotel, x.date);
       if (dayStatus(x.spot, x.date, x.hotel) === 'closed') return head(x) + '<br>⚠ ' + esc(closedReasons(x.spot, x.hotel, x.date).join(' '));
       return head(x) + '<br>' + esc(s('tripLine', { hotel: L(x.hotel.short || x.hotel.name), dep: formatMinutes(plan.out.depart), arr: formatMinutes(plan.target) })) + ' ' + lastText(plan);
@@ -136,17 +136,18 @@ var Consult = (function () {
   function ansLast(spot) {
     var tg = targets(spot);
     if (!tg.list.length) return Promise.resolve(p(s('noTrips')));
-    return Promise.resolve((tg.note ? p(tg.note) : '') + wrap(tg.list.map(function (x) {
+    return Promise.resolve(note(tg) + wrap(tg.list.map(function (x) {
       return head(x) + '<br>' + lastText(buildPlan(x.spot, x.hotel, x.date));
     })));
   }
   function ansWeather(spot) {
     var tg = targets(spot);
     if (!tg.list.length) return ansRecommend(s('wxNoTarget', { d: curDate().str }));
+    var pre = note(tg);
     return Promise.all(tg.list.map(function (x) {
       var plan = buildPlan(x.spot, x.hotel, x.date);
       return GearWeather.forSpot(x.spot, x.date.str, visitOf(plan)).then(function (om) { return head(x) + '<br>' + weatherFitHtml(x.spot, om); });
-    })).then(function (items) { return (tg.note ? p(tg.note) : '') + wrap(items); });
+    })).then(function (items) { return pre + wrap(items); });
   }
   // おすすめ：見頃・その日の運行・天気予報（屋外か屋内か）から点数を付けて上位3つ
   function ansRecommend(note) {
@@ -170,7 +171,7 @@ var Consult = (function () {
         else if (r.fit.level === 'bad') why.push(s('why_bad'));
         if (r.plan.missLast) why.push(s('why_last'));
         return '<b><a href="#/spot/' + r.spot.id + '/' + d.str + '">' + esc(L(r.spot.name)) + '</a></b> — ' + esc(why.join(' · ')) +
-          (r.fit.level === 'unknown' ? '' : '<br>' + weatherFitHtml(r.spot, r.om));
+          (noWx ? '' : '<br>' + weatherFitHtml(r.spot, r.om));   // 一部だけ予報が取れなかった景色にも「取得できませんでした」を出す
       }), '<p class="muted small">' + esc(s('recPlan')) + ' <a href="#/ai/plan">' + esc(t('kAiPlanTab')) + '</a></p>');
     });
   }
@@ -200,8 +201,20 @@ var Consult = (function () {
     return Promise.all([ansTrips(spot), ansWeather(spot)]).then(function (r) { return r[0] + r[1]; });
   }
 
+  // 「旅程が無いので旅行日で答えます」の前置きは、1つの答えに1回だけ出す
+  var noteShown = false;
+  function note(tg) {
+    if (!tg.note || noteShown) return '';
+    noteShown = true;
+    return p(tg.note);
+  }
   function answer(text) {
     var dt = detect(text);
+    noteShown = false;
+    // 保存した旅程も景色の指定も無いとき、天気の答えはおすすめになるので、おすすめと同時に聞かれたら1つにする
+    if (dt.intents.indexOf('recommend') !== -1 && dt.intents.indexOf('weather') !== -1 && !targets(dt.spot).list.length) {
+      dt.intents = dt.intents.filter(function (k) { return k !== 'weather'; });
+    }
     var jobs = dt.intents.map(function (k) {
       return k === 'recommend' ? ansRecommend() : k === 'trips' ? ansTrips(dt.spot) : k === 'weather' ? ansWeather(dt.spot) :
         k === 'last' ? ansLast(dt.spot) : k === 'food' ? ansFood(dt.spot) : ansSafety();
@@ -232,7 +245,8 @@ var Consult = (function () {
     log.push(e);
     if (log.length > 20) log.shift();
     rerender();
-    answer(text).then(function (h) { e.html = h; }, function (err) { console.warn('[Consult]', err); e.html = p(s('unknown')); }).then(function () {
+    Promise.resolve().then(function () { return answer(text); }).then(function (h) { e.html = h; }   // 途中の例外でも「調べています…」のまま止めない
+      , function (err) { console.warn('[Consult]', err); e.html = p(s('unknown')); }).then(function () {
       var el = document.getElementById('ca-' + e.id);
       if (el) { el.innerHTML = e.html; el.scrollIntoView({ block: 'nearest' }); }
     });
@@ -242,7 +256,8 @@ var Consult = (function () {
     var input = document.getElementById('consult-q');
     if (!input) return;
     input.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); ask(input.value, rerender); }
+      // Safari は変換を確定した Enter で isComposing が false になるので、keyCode 229 も見る
+      if (ev.key === 'Enter' && !ev.isComposing && ev.keyCode !== 229) { ev.preventDefault(); ask(input.value, rerender); }
     });
     var last = document.querySelector('.consult-log .consult-a:last-child');
     if (last) last.scrollIntoView({ block: 'nearest' });

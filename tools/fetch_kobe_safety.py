@@ -32,7 +32,7 @@ JST = timezone(timedelta(hours=9))
 FEED = "https://www.data.jma.go.jp/developer/xml/feed/extra_l.xml"
 WBGT_CSV = "https://www.wbgt.env.go.jp/prev15WG/dl/yohou_63518.csv"
 UA = {"User-Agent": "ViewFirst-Kobe-safety (+https://github.com/kdt26aie40012-byte/ViewFirst)"}
-HEARTBEAT = timedelta(hours=1)
+HEARTBEAT = timedelta(minutes=50)   # 画面の「古い可能性」（90分）より十分短くする（10分刻みの実行と Pages の反映待ちを見込む）
 ATOM = "{http://www.w3.org/2005/Atom}"
 KOBE_WARDS = {"2810100", "2810200", "2810500", "2810600", "2810700", "2810800", "2810900", "2811000", "2811100"}
 

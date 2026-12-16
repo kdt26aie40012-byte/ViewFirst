@@ -132,7 +132,12 @@ var KobeSafety = (function () {
           groups[k.name].push(x.code);
         });
       });
-      if (!order.length) return null;
+      if (!order.length) {
+        // 警報が出ていない（解除された）ときは「知らせ済み」を消す。次に同じ種類・同じ区の警報が出たときも、また知らせる
+        dismissed = {};
+        try { localStorage.removeItem(SEEN_KEY); } catch (e) { /* 保存できない端末では何もしない */ }
+        return null;
+      }
       order.sort();
       var key = order.map(function (n) { return n + ':' + groups[n].sort().join(','); }).join('|');
       if (dismissed[key] || seenKeys().indexOf(key) !== -1) return null;
@@ -142,7 +147,7 @@ var KobeSafety = (function () {
     });
   }
   // 画面上部（ヘッダーの下）に帯を出す。安全情報の画面を開いているときは、見たものとして知らせ済みにする
-  var current = null;
+  var current = null, announced = null;
   function notify(root, onSafetyPage) {
     return currentAlert().then(function (a) {
       var old = root.querySelector('.safety-alert');
@@ -151,7 +156,9 @@ var KobeSafety = (function () {
       if (!a) return;
       if (onSafetyPage) { markSeen(a.key); return; }
       var bar = root.querySelector('.bar');
-      var html = '<div class="safety-alert' + (a.special ? ' special' : '') + '" role="alert">' +
+      var first = announced !== a.key;
+      announced = a.key;
+      var html = '<div class="safety-alert' + (a.special ? ' special' : '') + '"' + (first ? ' role="alert"' : '') + '>' +
         '<p><b>⚠ ' + esc(s('alertHead')) + '</b><br>' + a.lines.map(esc).join('<br>') + '<br><span class="small">' + esc(s('issued', { t: a.t })) + '</span></p>' +
         '<div class="safety-alert-actions"><a class="primary" href="#/ai/safety">' + esc(s('alertOpen')) + '</a>' +
         '<button type="button" class="ghost" data-action="safety-dismiss">' + esc(s('alertClose')) + '</button></div></div>';
@@ -239,15 +246,23 @@ var KobeSafety = (function () {
     return h + '<p class="small">' + link(URL_JMA_WARN, s('jmaLink')) + '</p></section>';
   }
 
+  // 日本時間の「時:分」（端末の時刻帯に左右されない）
+  function jstTime(date) { return new Date(date.getTime() + 9 * 3600 * 1000).toISOString().slice(11, 16); }
+  // 今日（日本時間）の暑さ指数の最高の文。値が無ければ null
+  function heatToday(b) {
+    var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    var vals = (b.series || []).filter(function (x) { return x.at.slice(0, 10) === today; }).map(function (x) { return x.wbgt; });
+    if (!vals.length) return null;
+    var v = Math.max.apply(null, vals);
+    return s('heatToday', { v: v.toFixed(1), lv: wbgtLevel(v), t: hm(b.issued) });
+  }
   function heatSection(d) {
     var b = d.wbgt || {}, h = '<section class="panel"><h2>🌡 ' + esc(s('heatTitle')) + '</h2>';
     if (!b.ok || d.stale) h += '<p class="safety-fail">' + esc(s('failAny')) + '</p>';
     else if (b.status !== 'in_period') h += '<p>' + esc(s('heatOut')) + '</p>';
     else {
-      var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-      var vals = (b.series || []).filter(function (x) { return x.at.slice(0, 10) === today; }).map(function (x) { return x.wbgt; });
-      if (vals.length) { var v = Math.max.apply(null, vals); h += '<p><b>' + esc(s('heatToday', { v: v.toFixed(1), lv: wbgtLevel(v), t: hm(b.issued) })) + '</b></p>'; }
-      else h += '<p class="safety-fail">' + esc(s('failAny')) + '</p>';
+      var line = heatToday(b);
+      h += line ? '<p><b>' + esc(line) + '</b></p>' : '<p class="safety-fail">' + esc(s('failAny')) + '</p>';
     }
     return h + '<p class="small">' + link('https://www.wbgt.env.go.jp/' + (lang() === 'ja' ? '' : 'en/'), s('heatLink')) + '</p></section>';
   }
@@ -255,7 +270,7 @@ var KobeSafety = (function () {
   function quakeSection(q) {
     var h = '<section class="panel"><h2>🌐 ' + esc(s('quakeTitle')) + '</h2>';
     if (!q.ok) h += '<p class="safety-fail">' + esc(s('failAny')) + '</p>';
-    else if (!q.list.length) h += '<p>' + esc(s('quakeNone', { t: q.at.toTimeString().slice(0, 5) })) + '</p>';
+    else if (!q.list.length) h += '<p>' + esc(s('quakeNone', { t: jstTime(q.at) })) + '</p>';
     else h += '<ul class="list">' + q.list.map(function (x) { return '<li>' + esc(s('quakeRow', { at: hm(x.at), place: x.place, mag: x.mag, i: x.maxi })) + '</li>'; }).join('') + '</ul>';
     return h + '<p class="small">' + link('https://www.jma.go.jp/bosai/map.html#contents=earthquake_map', s('quakeLink')) + ' · ' + link('https://www.jma.go.jp/bosai/map.html#contents=tsunami', s('tsunamiLink')) + '</p></section>';
   }
@@ -301,13 +316,13 @@ var KobeSafety = (function () {
         out.push(s('issued', { t: hm(w.reportDatetime) }));
       }
       if (!q.ok) out.push(s('quakeTitle') + ': ' + s('failAny'));
-      else if (!q.list.length) out.push(s('quakeNone', { t: q.at.toTimeString().slice(0, 5) }));
+      else if (!q.list.length) out.push(s('quakeNone', { t: jstTime(q.at) }));
       else q.list.forEach(function (x) { out.push(s('quakeRow', { at: hm(x.at), place: x.place, mag: x.mag, i: x.maxi })); });
       var b = d.wbgt || {};
       // 暑さ指数：提供期間外かどうかは古さに関係なく分かる。期間中で古い・取れないときだけ「取得できない」
       // 提供期間外のときは AI に渡さない（「危険がないという意味ではない」を AI が逆の意味に言いかえたため。画面には出す）
       if (!b.ok || (b.status === 'in_period' && d.stale)) out.push(s('heatTitle') + ': ' + s('failAny'));
-      else if (b.status === 'in_period') out.push(s('heatTitle'));
+      else if (b.status === 'in_period') out.push(s('heatTitle') + ': ' + (heatToday(b) || s('failAny')));
       out.push(s('bearBody'), s('evacBody'), s('emergency'));
       return out;
     });
