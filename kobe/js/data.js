@@ -944,7 +944,7 @@ SPOTS.push(
     id: 'kobe-maiko',
     name: N('明石海峡大橋の夕暮れとライトアップ', 'Akashi Kaikyo Bridge at Dusk & Lit Up', '아카시 해협 대교의 해질녘과 라이트업', '明石海峽大橋黃昏與點燈'),
     area: N('舞子', 'Maiko', '마이코', '舞子'),
-    photo: { file: 'assets/photos/maiko-bridge-night.webp', title: 'Akashi Kaikyo Bridge Maiko Hyogo Japan (19175872663)', author: 'Stingy Scoundrel from Osaka, Japan', license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain', page: 'https://commons.wikimedia.org/wiki/File:Akashi_Kaikyo_Bridge_Maiko_Hyogo_Japan_(19175872663).jpg' },
+    photo: { file: 'assets/photos/maiko-bridge-night.webp', title: 'Akashi Kaikyo Bridge Maiko Hyogo Japan (19175872663)', author: 'Stingy Scoundrel from Osaka, Japan', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/', page: 'https://commons.wikimedia.org/wiki/File:Akashi_Kaikyo_Bridge_Maiko_Hyogo_Japan_(19175872663).jpg' },
     scene: 'coast', lat: 34.6317, lng: 135.0356,
     kinds: ['sea', 'night'], time: 'evening',
     setting: 'outdoor',
