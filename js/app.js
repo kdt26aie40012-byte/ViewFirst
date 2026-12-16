@@ -608,7 +608,7 @@ function staffCards() {
   if (jaNames.length) {
     cards.push({
       ja: ALLERGY_SENTENCE.ja.replace('{list}', jaNames.join('・')),
-      meaning: L(ALLERGY_SENTENCE.meaning).replace('{list}', langNames.join(', '))
+      meaning: L(ALLERGY_SENTENCE.meaning).replace('{list}', langNames.join({ ja: '・', zh: '、' }[P().lang] || ', '))   // 日本語・中国語はその言語の区切り
     });
   }
   return cards;

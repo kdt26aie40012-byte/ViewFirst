@@ -639,7 +639,8 @@ function staffCards() {
   var langNames = allergies.map(function (i) { return L(ALLERGENS[i]); });
   var jaNames = allergies.map(function (i) { return ALLERGENS[i].ja; });
   var cards = DIET_ITEMS.filter(function (d) { return diet.indexOf(d.id) !== -1; }).map(function (d) { return { ja: d.ja, meaning: L(d.meaning) }; });
-  if (jaNames.length) cards.push({ ja: ALLERGY_SENTENCE.ja.replace('{list}', jaNames.join('・')), meaning: L(ALLERGY_SENTENCE.meaning).replace('{list}', langNames.join(', ')) });
+  var sep = { ja: '・', zh: '、' }[P().lang] || ', ';   // 日本語・中国語はその言語の区切りにする
+  if (jaNames.length) cards.push({ ja: ALLERGY_SENTENCE.ja.replace('{list}', jaNames.join('・')), meaning: L(ALLERGY_SENTENCE.meaning).replace('{list}', langNames.join(sep)) });
   return cards;
 }
 function renderFood() {
@@ -698,7 +699,10 @@ function aiFacts(kind) {
       if (!td) return trip.date + ': ' + L(spot.name);
       var st = dayStatus(spot, td, h);
       // 時刻・宿は AI に渡さない（小さい AI が時刻や場所を言い直して取り違えたため）。時刻は画面の一覧（ルールで計算）を正とする
-      return trip.date + ': ' + L(spot.name) + (st === 'closed' ? ' / ' + t('kCardClosed') : st === 'last' ? ' / ' + t('kCardLast') : '') +
+      // 運休・休業の日は、その日に止まっている路線・施設の名前を渡す（景色の一般的な注意「火曜定休」などを渡すと、
+      // 1/12〜3/19 の全面運休の日に AI が「火曜定休のため」と取り違えるおそれがあるため。2026-12-16）
+      if (st === 'closed') return trip.date + ': ' + L(spot.name) + ' / ' + t('kCardClosed') + ' / ' + closedReasons(spot, h, td).join(' ');
+      return trip.date + ': ' + L(spot.name) + (st === 'last' ? ' / ' + t('kCardLast') : '') +
         (spot.warnings && spot.warnings.length ? ' / ' + L(spot.warnings[0]) : '');
     }));
   }
@@ -708,6 +712,14 @@ function aiFacts(kind) {
     return Promise.resolve(cards.map(function (c) { return t('meaning') + ': ' + c.meaning; }));
   }
   return KobeSafety.facts();
+}
+// その日に止まっている路線・施設（dayStatus が closed のときの中身）
+function closedReasons(spot, hotel, date) {
+  var plan = buildPlan(spot, hotel, date), out = [];
+  plan.out.steps.forEach(function (s) { if (s.problem === 'closed') out.push(L(s.leg.name) + ': ' + t('kNoServiceDay')); });
+  if (spot.venue && plan.venue && plan.venue.closed) out.push(t('kVenueClosed', { name: L(spot.venue.name) }));
+  if (plan.ret.closed && !out.length) out.push(t('kBackClosed', { line: L(plan.ret.leg.name) }));
+  return out.filter(function (x, i) { return out.indexOf(x) === i; });
 }
 var AI_ROLE = {
   trips: ['You help a traveller in Kobe get ready for their saved trips.', ['The times and places are already shown on the page above. Do not repeat, calculate or change any time or place.', 'For each trip, mention the view by name and give one or two practical reminders based on its warnings (for example, a warning about the last service means: keep an eye on the time and leave the viewpoint early).', 'Remind them to check operating days and the last service back on the official sites.']],
