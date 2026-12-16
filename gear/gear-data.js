@@ -93,7 +93,7 @@
     'arima': S(360, 'slope', 'onsen', COLD),
     'dotonbori-night': S(5, 'flat', ''),
     'yoshino-sakura': S(600, 'slope', 'climb'),
-    'fushimi-inari': S(50, 'trail', 'climb'),
+    'fushimi-inari': S(50, 'trail', ''),   // 景色の千本鳥居はふもと近くで歩きやすい（山頂まで登る注意は景色の kids.note にある）。2026-12-16 climb を外した
     'arashiyama': S(40, 'flat', ''),
     // 中国
     'itsukushima': S(5, 'flat', 'sea'),
@@ -119,7 +119,7 @@
     'ritsurin': S(10, 'flat', ''),
     'naoshima': S(5, 'flat', 'sea noshade'),
     'kotohira': S(250, 'slope', 'climb'),
-    'shiudeyama': S(340, 'slope', 'summit sea climb'),
+    'shiudeyama': S(340, 'slope', 'summit sea'),   // 山頂の駐車場まで車・乗り合いタクシーで行ける（歩いて登るのは選べる道の1つ）。2026-12-16 climb を外した
     // 九州・沖縄
     'takachiho': S(250, 'trail', 'river', COLD),
     'daikanbo': S(935, 'flat', 'summit dark', WIN),
