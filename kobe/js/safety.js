@@ -271,9 +271,10 @@ var KobeSafety = (function () {
   function facts() {
     return Promise.all([load(), quakes()]).then(function (r) {
       var d = r[0], q = r[1], w = d.warnings || {}, out = [];
-      if (d.error || !w.ok) out.push(s('fail'));
+      // 取れない・古いことは out.lead にも入れ、画面では AI の説明の先頭にコードで出す（AI に任せると後回しにしたため）
+      if (d.error || !w.ok) { out.push(s('fail')); out.lead = s('fail'); }
       else {
-        if (d.stale) out.push(s('stale', { t: hm(d.fetchedAt) }));
+        if (d.stale) { out.push(s('stale', { t: hm(d.fetchedAt) })); out.lead = s('stale', { t: hm(d.fetchedAt) }); }
         // 同じ警報・注意報が出ている区をまとめる（小さい AI が区ごとの長い一覧を取り違えないように）
         var groups = {}, order = [];
         (w.wards || []).forEach(function (x) {

@@ -82,6 +82,7 @@ var GearLLM = (function () {
       return w.createChatCompletion({
         messages: [{ role: 'system', content: system }, { role: 'user', content: 'Facts:\n- ' + facts.join('\n- ') }],
         max_tokens: 420, temperature: 0.3, stream: true,
+        repeat_penalty: 1.15,   // 同じ文のくり返しを抑える（2026-12-16 の試験で、韓国語の説明が同じ文を何度もくり返したため）
         chat_template_kwargs: { enable_thinking: false }
       });
     }).then(function (stream) {

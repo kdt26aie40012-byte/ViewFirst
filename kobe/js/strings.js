@@ -29,10 +29,10 @@
     },
     kAiNav: { en: 'AI assistant', ko: 'AI 어시스턴트', zh: 'AI助理', ja: 'AIアシスタント' },
     kAiLead: {
-      en: 'An AI that runs on this device helps with your saved trips, food card and safety information (nothing you enter is sent out). Plans, the Japanese card sentences and official information are shown as they are; the AI only explains them.',
-      ko: '이 기기 안에서 작동하는 AI가 저장한 일정·식사 카드·안전 정보를 돕습니다 (입력 내용은 외부로 보내지 않습니다). 일정 계산·카드의 일본어 문장·공식 정보는 그대로 보여 주고 AI는 설명만 맡습니다.',
-      zh: '在此裝置內執行的AI協助您處理已儲存的行程、飲食卡與安全資訊（輸入內容不會外傳）。行程計算、卡片上的日文句子與官方資訊會照原樣顯示，AI只負責說明。',
-      ja: 'この端末の中で動くAIが、保存した旅程・食事カード・安全情報を手伝います（入力は外に送りません）。旅程の計算・カードの日本語の文・公式の情報はそのまま表示し、AIは説明だけを受け持ちます。'
+      en: 'An AI that runs on this device helps with your saved trips and food card (nothing you enter is sent out). Plans and the Japanese card sentences are shown as they are; the AI only explains them. Safety information is official information shown as it is, without AI explanations.',
+      ko: '이 기기 안에서 작동하는 AI가 저장한 일정·식사 카드를 돕습니다 (입력 내용은 외부로 보내지 않습니다). 일정 계산·카드의 일본어 문장은 그대로 보여 주고 AI는 설명만 맡습니다. 안전 정보는 공식 정보를 그대로 보여 주며 AI 설명은 붙이지 않습니다.',
+      zh: '在此裝置內執行的AI協助您處理已儲存的行程與飲食卡（輸入內容不會外傳）。行程計算與卡片上的日文句子會照原樣顯示，AI只負責說明。安全資訊直接顯示官方資訊，不附AI說明。',
+      ja: 'この端末の中で動くAIが、保存した旅程・食事カードを手伝います（入力は外に送りません）。旅程の計算・カードの日本語の文はそのまま表示し、AIは説明だけを受け持ちます。安全情報は公式の情報をそのまま表示し、AIの説明は付けません。'
     },
     kAiTrips: { en: 'Ask the AI to sum up my trips', ko: 'AI에게 일정 정리 부탁하기', zh: '請AI整理我的行程', ja: 'AIに旅程をまとめてもらう' },
     kAiFood: { en: 'Ask the AI how to use the food card', ko: 'AI에게 식사 카드 사용법 듣기', zh: '請AI說明飲食卡用法', ja: 'AIに食事カードの使い方を説明してもらう' },

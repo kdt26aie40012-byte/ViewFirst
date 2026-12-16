@@ -702,8 +702,9 @@ function aiFacts(kind) {
       // 運休・休業の日は、その日に止まっている路線・施設の名前を渡す（景色の一般的な注意「火曜定休」などを渡すと、
       // 1/12〜3/19 の全面運休の日に AI が「火曜定休のため」と取り違えるおそれがあるため。2026-12-16）
       if (st === 'closed') return trip.date + ': ' + L(spot.name) + ' / ' + t('kCardClosed') + ' / ' + closedReasons(spot, h, td).join(' ');
-      return trip.date + ': ' + L(spot.name) + (st === 'last' ? ' / ' + t('kCardLast') : '') +
-        (spot.warnings && spot.warnings.length ? ' / ' + L(spot.warnings[0]) : '');
+      // 景色の一般的な注意（点検運休の期間など）は渡さない。「この日に限らない」と印を付けても、小さい AI が別の時期の点検運休を
+      // その日の運休と書いたため（2026-12-16）。その日の運休・最終便の注意だけを渡す。注意の中身は画面の景色のページを正とする
+      return trip.date + ': ' + L(spot.name) + (st === 'last' ? ' / ' + t('kCardLast') : '');
     }));
   }
   if (kind === 'food') {
@@ -722,9 +723,9 @@ function closedReasons(spot, hotel, date) {
   return out.filter(function (x, i) { return out.indexOf(x) === i; });
 }
 var AI_ROLE = {
-  trips: ['You help a traveller in Kobe get ready for their saved trips.', ['The times and places are already shown on the page above. Do not repeat, calculate or change any time or place.', 'For each trip, mention the view by name and give one or two practical reminders based on its warnings (for example, a warning about the last service means: keep an eye on the time and leave the viewpoint early).', 'Remind them to check operating days and the last service back on the official sites.']],
-  food: ['You help a traveller with dietary needs use a card that they show to restaurant staff in Japan.', ['The traveller does not need to speak Japanese: they only show the card on their phone, the staff read it and answer. Do not tell the traveller to say or ask anything in Japanese.', 'The Japanese sentences on the card are fixed and are shown on the screen. Never quote, write, change or translate Japanese sentences for the card.', 'Each fact is the meaning of one sentence on the card, written from the traveller to the staff.', 'Explain what the card asks the staff and how to show it.', 'Never say that a dish or restaurant is safe. Tell them to confirm with the staff, and for allergies to be careful about cross-contact.']],
-  safety: ['You summarise official safety information for a traveller in Kobe.', ['If a fact says the information may be out of date or could not be retrieved, say that first.', 'Each warnings fact lists the warnings, then the wards they apply to. Name only those wards for those warnings; do not apply a warning to other wards.', 'Do not add warnings that are not in the facts. Never say there is no danger when information could not be retrieved or may be out of date.', 'End by telling them to follow official announcements and to call 119 or 110 in an emergency.']]
+  trips: ['You help a traveller in Kobe get ready for their saved trips.', ['The times and places are already shown on the page above. Do not repeat, calculate or change any time or place.', 'For each trip, mention the view by name. If the fact says something about that day (closed, or the last service back), explain it simply (for example, the last service: keep an eye on the time and leave the viewpoint early).', 'If a fact says a service or venue is closed that day, say plainly that it is closed on that date. Do not soften it with may or might.', 'If a trip has nothing about that day, do not invent closures or problems for it. Just remind them to check the weather and the view page for notes.', 'Remind them to check operating days and the last service back on the official sites.']],
+  food: ['You help a traveller with dietary needs use a card that they show to restaurant staff in Japan.', ['The traveller does not need to speak Japanese: they only show the card on their phone, the staff read it themselves and answer (for example yes or no, or by pointing). Nobody reads the card aloud to the traveller. Describe it only as: show the card, the staff look at it and answer you. Never use words meaning read aloud or read out. Do not tell the traveller to say or ask anything in Japanese.', 'The Japanese sentences on the card are fixed and are shown on the screen. Never quote, write, change or translate Japanese sentences for the card.', 'Each fact is the meaning of one sentence on the card, written from the traveller to the staff.', 'Explain what the card asks the staff and how to show it.', 'Never say that a dish or restaurant is safe. Tell them to confirm with the staff, and for allergies to be careful about cross-contact.']],
+  safety: ['You summarise official safety information for a traveller in Kobe.', ['If a fact says the information may be out of date or could not be retrieved, say that first.', 'Each warnings fact lists the warnings, then the wards they apply to. Name only those wards for those warnings; do not apply a warning to other wards.', 'Each fact stands alone. Do not attach a date or time from one fact to another fact.', 'Never judge or estimate how dangerous things are. Never say it is safe, that the risk is low, or that there is no problem.', 'Do not add warnings that are not in the facts. Never say there is no danger when information could not be retrieved or may be out of date.', 'End by telling them to follow official announcements and to call 119 or 110 in an emergency.']]
 };
 function runAi(kind, btn) {
   var out = document.getElementById('ai-out');
@@ -733,11 +734,15 @@ function runAi(kind, btn) {
   out.hidden = false;
   out.textContent = t('kAiLoading', { p: 0 });
   Analytics.track('ai_run', { kind: kind });
+  var lead = '';
   aiFacts(kind).then(function (facts) {
+    lead = facts.lead || '';
     return GearLLM.ask(P().lang, AI_ROLE[kind][0], AI_ROLE[kind][1], facts, function (text) { out.textContent = text; }, function (p) {
       out.textContent = t('kAiLoading', { p: p });
     });
   }).then(function (text) {
+    // 「情報が古い可能性」「取得できない」は、AI が後回しにしたり言いかえたりしたので、コードで先頭に必ず出す（2026-12-16）
+    if (lead) text = lead + '\n\n' + text;
     out.textContent = text + '\n\n' + t('kAiCaution');
     btn.disabled = false;
   }).catch(function (e) {
@@ -829,8 +834,10 @@ function downloadCsv() {
 
 // ---------- プライバシーポリシー・出典 ----------
 // 安全情報（気象警報・注意報、地震、暑さ指数、クマ、避難情報）。中身は js/safety.js
+// AI の説明は出さない（2026-12-16）：端末の中の小さい AI で試したところ、決まりで禁じても「地震による被害の心配はない」と書いたため。
+// 安全情報は公式の情報をそのまま見せる。AI に渡す事実（KobeSafety.facts）と AI_ROLE.safety は、より確かな AI にしたときのために残す
 function renderSafety() {
-  app.innerHTML = header(true) + '<main class="wrap narrow">' + aiTabs('safety') + aiPanel('safety') + '<div id="safety-root"></div>' + footer() + '</main>';
+  app.innerHTML = header(true) + '<main class="wrap narrow">' + aiTabs('safety') + '<div id="safety-root"></div>' + footer() + '</main>';
   KobeSafety.render(document.getElementById('safety-root'));
 }
 
