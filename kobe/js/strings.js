@@ -34,6 +34,25 @@
       zh: '在此裝置內執行的AI協助您處理已儲存的行程與飲食卡（輸入內容不會外傳）。行程計算與卡片上的日文句子會照原樣顯示，AI只負責說明。安全資訊直接顯示官方資訊，不附AI說明。',
       ja: 'この端末の中で動くAIが、保存した旅程・食事カードを手伝います（入力は外に送りません）。旅程の計算・カードの日本語の文はそのまま表示し、AIは説明だけを受け持ちます。安全情報は公式の情報をそのまま表示し、AIの説明は付けません。'
     },
+    kAiPlanTab: { en: 'Plan a trip together', ko: '함께 일정 짜기', zh: '一起規劃行程', ja: '旅程を一緒に考える' },
+    kPlanLead: {
+      en: 'Answer a few questions to find a view and build its plan. This works by fixed rules (no AI): times are calculated from official timetables and opening hours, the same as on each view page.',
+      ko: '몇 가지 질문에 답하면 풍경을 찾고 일정을 짭니다. AI가 아니라 정해진 규칙으로 동작하며, 시각은 각 풍경 페이지와 같이 공식 시간표·영업시간으로 계산합니다.',
+      zh: '回答幾個問題，找出風景並排好行程。此功能依固定規則運作（不使用AI），時間與各風景頁相同，依官方時刻表與營業時間計算。',
+      ja: 'いくつかの質問に答えると、景色を選んで旅程を組み立てます。AI ではなく決まったルールで動き、時刻は景色のページと同じく公式の時刻表・営業時間から計算します。'
+    },
+    kPlanWhich: { en: 'Which view shall we plan?', ko: '어느 풍경으로 일정을 짤까요?', zh: '要用哪個風景排行程呢？', ja: 'どの景色で旅程を作りますか？' },
+    kPlanPick: { en: 'Plan: {name}', ko: '{name}(으)로 일정 짜기', zh: '用「{name}」排行程', ja: '{name}で旅程を作る' },
+    kPlanIntro: {
+      en: 'Here is a plan for {name} on {d}. Pick where you stay and the times change.',
+      ko: '{d} {name} 일정입니다. 숙소를 고르면 시각이 바뀝니다.',
+      zh: '這是{d}前往{name}的行程。選擇住宿後時間會跟著改變。',
+      ja: '{d} に{name}へ行く旅程です。宿を選ぶと時刻が変わります。'
+    },
+    kPlanDetail: { en: 'See the view page', ko: '풍경 페이지에서 자세히 보기', zh: '到風景頁查看詳情', ja: '景色のページで詳しく見る' },
+    kPlanOther: { en: 'Choose another view', ko: '다른 풍경 고르기', zh: '選其他風景', ja: '別の景色にする' },
+    kAlertOn: { en: 'Warnings are in effect in Kobe', ko: '고베시에 경보가 발표 중입니다', zh: '神戶市發布了警報', ja: '神戸市に警報が出ています' },
+    kAlertSpecial: { en: 'Emergency warning in effect in Kobe', ko: '고베시에 특별경보가 발표 중입니다', zh: '神戶市發布了特別警報', ja: '神戸市に特別警報が出ています' },
     kAiTrips: { en: 'Ask the AI to sum up my trips', ko: 'AI에게 일정 정리 부탁하기', zh: '請AI整理我的行程', ja: 'AIに旅程をまとめてもらう' },
     kAiFood: { en: 'Ask the AI how to use the food card', ko: 'AI에게 식사 카드 사용법 듣기', zh: '請AI說明飲食卡用法', ja: 'AIに食事カードの使い方を説明してもらう' },
     kAiSafety: { en: 'Ask the AI to summarise the safety information', ko: 'AI에게 안전 정보 요약 부탁하기', zh: '請AI摘要安全資訊', ja: 'AIに安全情報を要約してもらう' },

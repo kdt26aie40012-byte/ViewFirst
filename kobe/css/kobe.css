@@ -111,3 +111,14 @@ body::before {
 .safety-alert p { flex: 1 1 240px; margin: 0; }
 .safety-alert-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .safety-alert-actions .primary, .safety-alert-actions .ghost { min-height: 44px; }
+
+/* 警報・特別警報が出ているあいだ、AIアシスタントのボタンと安全情報のタブを赤くする */
+.navbtn.alert { background: var(--danger); color: #fff; border-color: var(--danger); border-radius: 999px; }
+.tab.alert { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); font-weight: 700; }
+.tab.alert.active { background: var(--danger); color: #fff; }
+.navbtn.special, .tab.special { box-shadow: 0 0 0 3px rgba(161, 42, 30, 0.35); }
+
+/* 旅程を一緒に考える */
+.plan-note { margin: 0 0 12px; }
+.chat-plan { margin: 8px 0 12px; }
+.plan-notes { margin: 10px 0 0; padding-left: 1.2em; color: var(--caution); }

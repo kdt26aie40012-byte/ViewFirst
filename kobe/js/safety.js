@@ -158,6 +158,18 @@ var KobeSafety = (function () {
       if (bar) bar.insertAdjacentHTML('afterend', html); else root.insertAdjacentHTML('afterbegin', html);
     });
   }
+  // いま神戸市に出ている中でいちばん重いもの：'special'（特別警報）/ 'warning'（警報）/ null（注意報だけ・なし・取れない・古い）
+  function level() {
+    return load().then(function (d) {
+      var w = d.warnings;
+      if (d.error || d.stale || !w || !w.ok) return null;
+      var names = [];
+      (w.wards || []).forEach(function (x) { x.kinds.forEach(function (k) { if (k.active) names.push(k.name); }); });
+      if (names.some(function (n) { return /特別警報$/.test(n); })) return 'special';
+      if (names.some(function (n) { return /警報$/.test(n); })) return 'warning';
+      return null;
+    });
+  }
   function dismiss(root) {
     if (current) markSeen(current.key);
     var el = root.querySelector('.safety-alert');
@@ -301,5 +313,5 @@ var KobeSafety = (function () {
     });
   }
 
-  return { load: load, notify: notify, dismiss: dismiss, forSpot: forSpot, unknownText: unknownText, render: render, facts: facts, title: function () { return s('title'); } };
+  return { load: load, notify: notify, dismiss: dismiss, level: level, forSpot: forSpot, unknownText: unknownText, render: render, facts: facts, title: function () { return s('title'); } };
 })();

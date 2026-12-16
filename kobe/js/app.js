@@ -79,13 +79,13 @@ function header(showBack) {
     (showBack ? '<a class="back" href="' + (window.VF_REPORT_ONLY ? './' : '#/') + '">' + t('back') + '</a>'
       : '<a class="brand" href="#/"><span class="logo">ViewFirst <span class="logo-city">' + esc(t('kCity')) + '</span></span><span class="sub">' + esc(t('kSub')) + '</span></a>') +
     '<nav>' +
-    (window.VF_REPORT_ONLY ? '' : navLink('#/ai/trips', '🤖', t('kAiNav'))) +
+    (window.VF_REPORT_ONLY ? '' : navLink('#/ai/safety', '🤖', t('kAiNav'), ' data-safety-nav')) +
     '<button class="langbtn" type="button" data-action="lang" aria-label="' + t('langButton') + '">🌐 ' + esc(currentLang().short) + '</button>' +
     '</nav></header>'
   );
 }
-function navLink(href, icon, label) {
-  return '<a class="navbtn" href="' + href + '" aria-label="' + esc(label) + '"><span class="ic" aria-hidden="true">' + icon + '</span><span class="lbl">' + esc(label) + '</span></a>';
+function navLink(href, icon, label, attrs) {
+  return '<a class="navbtn" href="' + href + '"' + (attrs || '') + ' aria-label="' + esc(label) + '"><span class="ic" aria-hidden="true">' + icon + '</span><span class="lbl">' + esc(label) + '</span></a>';
 }
 
 function footer() {
@@ -284,7 +284,7 @@ function renderHome() {
     '<section class="hero"><p class="region">' + t('kRegion') + '</p>' +
     '<h1>' + esc(t('kTagline')) + '</h1>' +
     '<p class="hero-stats">' + t('kStats', { s: SPOTS.length, h: Object.keys(HOTELS).length, p: Object.keys(PLACES).length, l: Object.keys(lines).length }) + '</p>' +
-    '<a class="primary" href="#/chat">💬 ' + t('startChat') + '</a></section>' +
+    '<a class="primary" href="#/ai/plan">💬 ' + t('startChat') + '</a></section>' +
     dateNotice() +
     '<section class="panel settings">' + dateField() + partyField() +
     '<label class="switch"><input type="checkbox" id="in-season-only"' + (b.inSeasonOnly ? ' checked' : '') + '><span>' + t('inSeasonOnly') + '</span></label>' +
@@ -558,9 +558,12 @@ function renderNotFound(id) {
 
 // ---------- 対話 ----------
 // 好み → 旅行日 → 時間帯 → 人数 → 結果。条件に合う景色がないときは、そう伝えたうえで条件を緩めた候補を出す
+// 「旅程を一緒に考える」（AIアシスタントのタブ）。AI（LLM）は使わず、決まったルールで動く
+// 好み → 旅行日 → 時間帯 → 人数 → 候補 → 選んだ景色の旅程（景色の画面と同じ計算：engine.js の buildPlan）
 function renderChat() {
   var c = state.chat;
-  var html = header(true) + '<main class="wrap narrow chat">';
+  var html = header(true) + '<main class="wrap narrow chat">' + aiTabs('plan') +
+    '<p class="muted small plan-note">' + t('kPlanLead') + '</p>';
   var steps = [
     {
       ask: t('kChatHello'),
@@ -589,20 +592,59 @@ function renderChat() {
   }
   if (c.step >= steps.length) {
     var result = rankSpots();
+    var shown = result.exact.length ? result.exact : result.near;
     if (result.exact.length) {
       html += bot(t('chatResult'));
-      html += '<div class="grid">' + result.exact.map(function (r) { return spotCard(r.spot, r.reasons); }).join('') + '</div>';
     } else {
       html += bot(t('kChatNone', { kind: t('kind_' + c.kind), month: curDate().m }));
-      if (result.near.length) {
-        html += bot(t('kChatNear'));
-        html += '<div class="grid">' + result.near.map(function (r) { return spotCard(r.spot, r.reasons); }).join('') + '</div>';
+      if (result.near.length) html += bot(t('kChatNear'));
+    }
+    if (shown.length) {
+      html += '<div class="grid">' + shown.map(function (r) { return spotCard(r.spot, r.reasons); }).join('') + '</div>';
+      var picked = c.pick && findSpot(c.pick);
+      if (!picked) {
+        html += bot(t('kPlanWhich'));
+        html += choices(shown.map(function (r) { return { value: r.spot.id, label: t('kPlanPick', { name: L(r.spot.name) }), action: 'plan-pick' }; }));
+      } else {
+        html += me(t('kPlanPick', { name: L(picked.name) }));
+        html += chatPlan(picked);
       }
     }
-    html += '<button type="button" class="ghost" data-action="restart">↺ ' + t('restart') + '</button>';
+    html += '<div class="actions">' + (c.pick ? '<button type="button" class="ghost" data-action="plan-other">' + t('kPlanOther') + '</button>' : '') +
+      '<button type="button" class="ghost" data-action="restart">↺ ' + t('restart') + '</button></div>';
   }
   app.innerHTML = html + '</main>';
   window.scrollTo(0, document.body.scrollHeight);
+  var ps = c.step >= 4 && c.pick && findSpot(c.pick);
+  if (ps) { var pp = buildPlan(ps, spotHotel(ps), curDate()); mountWeatherFit(ps, curDate().str, { from: pp.target - 30, to: pp.viewEnd }); }
+}
+
+// 選んだ景色の旅程（景色の画面と同じルールで計算し、時刻の並び・運賃の合計・天気の適否・その日の注意を出す）
+function chatPlan(spot) {
+  var d = curDate(), hotel = spotHotel(spot), plan = buildPlan(spot, hotel, d), kids = hasKids();
+  var notes = [];
+  if (plan.transitProblem) notes.push(t('kTransitWarn', { taxi: spot.taxi ? t('kTaxiAlt', { n: spot.taxi.mins, from: L(spot.taxi.from) }) : '' }));
+  if (plan.missLast) notes.push(t('kMissLastWarn'));
+  if (plan.transitUnknown) notes.push(t('kUnknownWarn'));
+  if (!inSeason(spot, d.m)) notes.push(t('offSeasonWarn'));
+  if (kids && spot.kids && spot.kids.note) notes.push(L(spot.kids.note));
+  var saved = isSaved(spot.id, d.str);
+  return bot(t('kPlanIntro', { name: L(spot.name), d: d.str })) +
+    '<section class="panel chat-plan">' +
+    '<p class="field-label">' + t('kStayPick') + '</p>' +
+    '<div class="choices hotel-pick">' + spot.hotels.map(function (hid) {
+      var h = hotelById(hid), on = h === hotel;
+      return '<button type="button" class="chip' + (on ? ' selected' : '') + '" aria-pressed="' + on + '" data-action="hotel" data-value="' + spot.id + ':' + hid + '">' + esc(L(h.short || h.name)) + '</button>';
+    }).join('') + '</div>' +
+    '<p class="muted small">' + t('kDayType', { d: d.str, type: t('kDay_' + dayCode(d)) }) + ' ' + dayBadge(spot, d, hotel) + '</p>' +
+    '<ol class="timeline">' + timeline(spot, plan, hotel) + '</ol>' +
+    fareBox(plan) +
+    '<p class="season wx-fit" id="wx-fit" aria-live="polite">' + t('kWxTitle') + ': <span class="muted small">' + t('kWxLoading') + '</span></p>' +
+    (notes.length ? '<ul class="plan-notes">' + notes.map(function (n) { return '<li>⚠ ' + esc(n) + '</li>'; }).join('') + '</ul>' : '') +
+    '<div class="actions">' +
+    '<button type="button" class="primary' + (saved ? ' saved' : '') + '" data-action="save" data-value="' + spot.id + '" aria-pressed="' + saved + '">' + t(saved ? 'savedTrip' : 'saveTrip') + '</button>' +
+    '<a class="ghost" href="#/spot/' + spot.id + '/' + d.str + '">' + t('kPlanDetail') + '</a>' +
+    '</div></section>';
 }
 function bot(text) { return '<p class="bubble bot">' + esc(text) + '</p>'; }
 function me(text) { return '<p class="bubble me">' + esc(text) + '</p>'; }
@@ -675,13 +717,13 @@ function renderFood() {
 // ---------- AIアシスタント（保存した旅程・食事カード・安全情報） ----------
 // 中身（旅程の計算・食事カードの決まった日本語の文・公式の安全情報）はこれまでどおりルールと公式情報で出し、
 // AI（../gear/gear-llm.js。この端末の中で動く）はそれをもとに見る人の言語で説明するだけ
-var AI_TABS = [['trips', '★', 'myTrips'], ['food', '🍽', 'dietNav'], ['safety', '⚠', 'kSafetyNav']];
+var AI_TABS = [['safety', '⚠', 'kSafetyNav'], ['plan', '💬', 'kAiPlanTab'], ['trips', '★', 'myTrips'], ['food', '🍽', 'dietNav']];
 function aiTabs(active) {
   return '<section class="panel intro ai-hub"><h1 class="detail-title">🤖 ' + t('kAiNav') + '</h1>' +
     '<p class="muted small">' + t('kAiLead') + '</p>' +
     '<div class="tabs" role="tablist">' + AI_TABS.map(function (x) {
       var on = x[0] === active;
-      return '<a role="tab" aria-selected="' + on + '" class="tab' + (on ? ' active' : '') + '" href="#/ai/' + x[0] + '">' + x[1] + ' ' + esc(t(x[2])) + '</a>';
+      return '<a role="tab" aria-selected="' + on + '" class="tab' + (on ? ' active' : '') + '" href="#/ai/' + x[0] + '"' + (x[0] === 'safety' ? ' data-safety-nav' : '') + '>' + x[1] + ' ' + esc(t(x[2])) + '</a>';
     }).join('') + '</div></section>';
 }
 function aiPanel(kind) {
@@ -864,6 +906,19 @@ function setDate(str) {
   else { state.dateError = str; state.date = todayString(); }
 }
 
+// 神戸市に警報・特別警報が出ているあいだは、右上の AIアシスタントのボタンと安全情報のタブを赤くする（注意報では赤くしない）
+// 情報が取れない・古いときは赤くしない（「警報なし」とも出さない。安全情報のタブに「取得できません」「古い可能性」が出る）
+function markSafetyAlert() {
+  if (!KobeSafety.level) return;
+  KobeSafety.level().then(function (lv) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-safety-nav]'), function (el) {
+      el.classList.toggle('alert', !!lv);
+      el.classList.toggle('special', lv === 'special');
+      if (lv) el.setAttribute('title', t(lv === 'special' ? 'kAlertSpecial' : 'kAlertOn')); else el.removeAttribute('title');
+    });
+  });
+}
+
 function render() {
   if (!P().lang || location.hash === '#/language') { renderLanguage(); return; }
   document.documentElement.lang = currentLang().html;
@@ -871,21 +926,23 @@ function render() {
   var parts = (location.hash.replace(/^#/, '') || '/').split('/');
   if (window.VF_REPORT_ONLY) { renderReport(); return; }   // 関係者向けの計測ページ（report.html）
   if (parts[1] === 'trips' || parts[1] === 'food' || parts[1] === 'safety') { location.replace('#/ai/' + parts[1]); return; }   // 前の URL
+  if (parts[1] === 'chat') { location.replace('#/ai/plan'); return; }   // 前の URL
   if (parts[1] === 'ai') {
-    var tab = parts[2] === 'food' ? 'food' : parts[2] === 'safety' ? 'safety' : 'trips';
-    if (tab === 'food') renderFood(); else if (tab === 'safety') renderSafety(); else renderTrips();
+    var tab = ['plan', 'trips', 'food'].indexOf(parts[2]) !== -1 ? parts[2] : 'safety';   // 最初に出すのは安全情報
+    if (tab === 'food') renderFood(); else if (tab === 'plan') renderChat(); else if (tab === 'trips') renderTrips(); else renderSafety();
+    markSafetyAlert();
     app.insertAdjacentHTML('beforeend', consentBanner());
     if (KobeSafety.notify) KobeSafety.notify(app, tab === 'safety');
     return;
   }
   if (parts[1] === 'spot') renderSpot(decodeURIComponent(parts[2] || ''), parts[3]);
-  else if (parts[1] === 'chat') renderChat();
   else if (parts[1] === 'privacy') renderPrivacy();
   else if (parts[1] === 'credits') renderCredits();
   else if (!parts[1]) renderHome();
   else renderNotFound(parts[1]);
   app.insertAdjacentHTML('beforeend', consentBanner());
   if (KobeSafety.notify) KobeSafety.notify(app, false);   // 神戸市に警報が出ていたら画面上部に知らせる（同じ内容は2回知らせない）
+  markSafetyAlert();
 }
 
 window.addEventListener('hashchange', function () { state.dateError = null; state.lastViewed = null; render(); window.scrollTo(0, 0); });
@@ -924,7 +981,9 @@ app.addEventListener('click', function (e) {
     case 'date-ok': state.chat.step = 2; break;
     case 'time': state.chat.time = value; state.chat.step = 3; break;
     case 'party-ok': state.chat.step = 4; Analytics.track('chat_done', { kind: state.chat.kind }); break;
-    case 'restart': state.chat = { step: 0, kind: null, time: null }; break;
+    case 'restart': state.chat = { step: 0, kind: null, time: null, pick: null }; break;
+    case 'plan-pick': state.chat.pick = value; Analytics.track('plan_pick', { spot: value }); break;
+    case 'plan-other': state.chat.pick = null; break;
     case 'browse': Store.update(function (p) { p.browse = value; p.category = 'all'; }); break;
     case 'category': Store.update(function (p) { p.category = value; }); break;
     case 'hotel':
@@ -978,7 +1037,7 @@ app.addEventListener('change', function (e) {
     setDate(e.target.value);
     var m = location.hash.match(/^#\/spot\/([^/]+)/);
     if (m) history.replaceState(null, '', '#/spot/' + m[1] + '/' + curDate().str);
-    if (!location.hash.match(/chat/)) render();
+    if (!location.hash.match(/ai\/plan/)) render();
   }
 });
 
@@ -1004,4 +1063,5 @@ setInterval(function () {
 setInterval(function () {
   if (window.VF_REPORT_ONLY || !P().lang || !KobeSafety.notify || document.visibilityState !== 'visible') return;
   KobeSafety.notify(app, /^#\/ai\/safety/.test(location.hash));
+  markSafetyAlert();
 }, 10 * 60 * 1000);
