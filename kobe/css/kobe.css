@@ -143,8 +143,14 @@ body::before {
 @media (max-width: 640px) { .ai-bubble { margin-right: 10px; padding: 4px 8px; font-size: 0.74rem; } }
 @media (max-width: 360px) { .ai-bubble { padding: 3px 6px; font-size: 0.68rem; margin-right: 8px; } }
 
-/* 見頃の横の「時間・バリアフリー」の開閉 */
-.more-toggle { margin-left: 4px; padding: 2px 10px; min-height: 32px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-.more-toggle[aria-expanded="true"] { background: var(--accent-soft); border-color: var(--accent); }
-.spot-more { margin: 6px 0 10px; padding: 10px 12px; border-radius: 12px; background: rgba(15, 28, 40, 0.04); border: 1px solid var(--line); }
-.spot-more > p:first-child { margin-top: 0; }
+/* 見頃の横の「時間・バリアフリー」のプルダウン（選択欄の形。押すとすぐ下に開く） */
+.season-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin: 0 0 6px; }
+.season-row > .badge { margin-top: 9px; }
+.dd { flex: 1 1 260px; min-width: 0; }
+.dd-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 40px; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 0.9rem; font-weight: 600; text-align: left; cursor: pointer; }
+.dd-toggle:hover { border-color: var(--accent); }
+.dd-chev { font-size: 1.1rem; line-height: 1; transition: transform 0.15s ease; }
+.dd.open .dd-toggle { border-color: var(--accent); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.dd.open .dd-chev { transform: rotate(180deg); }
+.dd-panel { margin-top: -1.5px; padding: 10px 12px; border: 1.5px solid var(--accent); border-top: 1px solid var(--line); border-radius: 0 0 10px 10px; background: #fff; box-shadow: 0 6px 16px rgba(5, 10, 18, 0.12); }
+.dd-panel > p:first-child { margin-top: 0; }

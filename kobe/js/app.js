@@ -487,17 +487,18 @@ function renderSpot(id, date) {
     '<p class="area">' + esc(t('kCityFull')) + ' · ' + esc(L(spot.area)) + '</p>' +
     '<h1 class="detail-title">' + esc(L(spot.name)) + '</h1>' +
     '<p class="lead">' + esc(L(spot.summary)) + '</p>' +
-    '<p class="season"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span> ' +
-    (P().bfNeed ? Barrierfree.badge(spot.id) + ' ' : '') +
-    // 見頃の横の開閉：押すと「見る時間・施設の営業時間・バリアフリーの詳しい説明」が出る（ふだんは閉じて画面を短くする）
-    '<button type="button" class="more-toggle" data-action="toggle-more" data-value="' + spot.id + '" aria-expanded="' + moreOpen + '" aria-controls="spot-more">' +
-    '<span aria-hidden="true">' + (moreOpen ? '▲' : '▼') + '</span> ' + t('kMoreToggle') + '</button><br>' +
-    t('bestSeason') + ': ' + esc(L(spot.bestText)) + '</p>' +
-    '<div class="spot-more" id="spot-more"' + (moreOpen ? '' : ' hidden') + '>' +
+    // 見頃の横のプルダウン：押すとすぐ下に「見る時間・施設の営業時間・バリアフリーの詳しい説明」が開く（ふだんは閉じて画面を短くする）
+    '<div class="season-row"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span>' +
+    (P().bfNeed ? Barrierfree.badge(spot.id) : '') +
+    '<div class="dd' + (moreOpen ? ' open' : '') + '">' +
+    '<button type="button" class="dd-toggle" data-action="toggle-more" data-value="' + spot.id + '" aria-expanded="' + moreOpen + '" aria-controls="spot-more">' +
+    '<span>🕒 ' + t('kMoreToggle') + '</span><span class="dd-chev" aria-hidden="true">▾</span></button>' +
+    '<div class="dd-panel" id="spot-more"' + (moreOpen ? '' : ' hidden') + '>' +
     '<p class="venue">🕒 ' + esc(t('kViewWindow', { a: formatMinutes(plan.target), b: formatMinutes(plan.viewEnd), time: t('time_' + spot.time) })) + '</p>' +
     (spot.venue ? (venueWarn ? '' : venueLine(spot, plan)) : '<p class="venue">' + esc(t('kNoVenueHours')) + '</p>') +
     Barrierfree.detail(spot.id) +
-    '</div>' +
+    '</div></div></div>' +
+    '<p class="season">' + t('bestSeason') + ': ' + esc(L(spot.bestText)) + '</p>' +
     (venueWarn ? venueLine(spot, plan) : '') +   // 休み・営業時間外の注意は、閉じていても見えるところに出す
     '<p class="season wx-fit" id="wx-fit" aria-live="polite">' + t('kWxTitle') + ': <span class="muted small">' + t('kWxLoading') + '</span></p>' +
     '</section>' +
@@ -1009,7 +1010,7 @@ app.addEventListener('click', function (e) {
       if (!box) return;
       box.hidden = !box.hidden;
       el.setAttribute('aria-expanded', String(!box.hidden));
-      el.querySelector('span').textContent = box.hidden ? '▼' : '▲';
+      el.parentNode.classList.toggle('open', !box.hidden);
       (state.more = state.more || {})[value] = !box.hidden;
       return;
     case 'consult-send': Consult.ask((document.getElementById('consult-q') || {}).value, render); return;
