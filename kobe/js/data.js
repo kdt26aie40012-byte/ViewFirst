@@ -686,7 +686,7 @@ SPOTS.push(
     name: N('布引ハーブ園の夜景とイルミネーション', 'Nunobiki Herb Gardens: Night View & Lights', '누노비키 허브원 야경과 일루미네이션', '布引香草園夜景與燈飾'),
     area: N('新神戸・布引', 'Shin-Kobe · Nunobiki', '신고베·누노비키', '新神戶・布引'),
     photo: { file: 'assets/photos/herb-garden-night.webp', title: 'Kobe Night View from Nunobiki Herb Garden', author: 'Tim Vickerman', license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain', page: 'https://commons.wikimedia.org/wiki/File:Kobe_Night_View_from_Nunobiki_Herb_Garden.jpg' },
-    scene: 'night', lat: 34.7151, lng: 135.1923,
+    scene: 'night', lat: 34.7172, lng: 135.1912,   // 山頂駅横の展望プラザ（標高約397m。2026-12-16 国土地理院の標高で確認）
     kinds: ['night', 'flowers'], time: 'evening',
     setting: 'outdoor',
     best: [5, 6, 7, 11, 12],
@@ -908,7 +908,7 @@ SPOTS.push(
     name: N('須磨浦山上遊園から見る海', 'The Sea from Sumaura Sanjo Yuen', '스마우라 산조 유엔에서 보는 바다', '從須磨浦山上遊園看海'),
     area: N('須磨', 'Suma', '스마', '須磨'),
     photo: { file: 'assets/photos/sumaura-view.webp', title: 'Sumaura sanjo amusement park05 1920', author: '663highland', license: 'CC BY 2.5', licenseUrl: 'https://creativecommons.org/licenses/by/2.5', page: 'https://commons.wikimedia.org/wiki/File:Sumaura_sanjo_amusement_park05_1920.jpg' },
-    scene: 'coast', lat: 34.6419, lng: 135.0942,
+    scene: 'coast', lat: 34.6409, lng: 135.0957,   // 回転展望閣（鉢伏山の上、標高約240m。2026-12-16 国土地理院の標高で確認）
     kinds: ['sea'], time: 'evening',
     setting: 'both', indoorView: N('回転展望閣の中（3階の喫茶室）', 'inside the revolving observatory (3F café)', '회전 전망각 안(3층 찻집)', '旋轉展望閣內（3樓咖啡廳）'),
     best: [11, 12, 1],
