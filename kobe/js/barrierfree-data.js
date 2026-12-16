@@ -106,7 +106,7 @@
       score: { step: null, slope: null, ride: null, view: null, toilet: null },
       short: T('デッキ・観覧車の車いす情報は公式になし', 'No official wheelchair info for the deck or Ferris wheel', '데크·관람차의 휠체어 정보는 공식에 없음', '露台與摩天輪無輪椅官方資訊'),
       items: {},
-      notes: [T('神戸ハーバーランド総合インフォメーションで車いすを無料で借りられる（10:00〜17:30、身分証が必要。KOBEどこでも車いす）。観覧車の乗り場の段差やトイレは公式の情報がない。車いすで乗れるかは観覧車（078-382-7100）へ問い合わせを。', 'Kobe Harborland Information lends wheelchairs free of charge (10:00–17:30, ID required; Kobe city scheme). There is no official information on steps at the Ferris wheel boarding area or on toilets. Ask the Ferris wheel (078-382-7100) whether wheelchairs can board.', '고베 하버랜드 종합 인포메이션에서 휠체어를 무료로 빌릴 수 있습니다(10:00~17:30, 신분증 필요). 관람차 승강장의 단차나 화장실은 공식 정보가 없습니다. 휠체어 탑승 가능 여부는 관람차(078-382-7100)에 문의하세요.', '神戶Harborland綜合服務處可免費借輪椅（10:00～17:30，需身分證）。摩天輪乘車處的高低差與廁所沒有官方資訊。能否坐輪椅搭乘請洽摩天輪（078-382-7100）。')],
+      notes: [T('神戸ハーバーランド総合インフォメーションで車いすを無料で借りられる（10:00〜17:30、身分証が必要。KOBEどこでも車いす）。観覧車の乗り場の段差やトイレは公式の情報がない。車いすで乗れるかは観覧車（078-382-7100）へ問い合わせを。', 'Kobe Harborland Information lends wheelchairs free of charge (10:00–17:30, ID required; Kobe city scheme). There is no official information on steps at the Ferris wheel boarding area or on toilets. Ask the Ferris wheel (078-382-7100) whether wheelchairs can board.', '고베 하버랜드 종합 인포메이션에서 휠체어를 무료로 빌릴 수 있습니다(10:00~17:30, 신분증 필요. 고베 어디서나 휠체어). 관람차 승강장의 단차나 화장실은 공식 정보가 없습니다. 휠체어 탑승 가능 여부는 관람차(078-382-7100)에 문의하세요.', '神戶Harborland綜合服務處可免費借輪椅（10:00～17:30，需身分證。KOBE到處都有輪椅）。摩天輪乘車處的高低差與廁所沒有官方資訊。能否坐輪椅搭乘請洽摩天輪（078-382-7100）。')],
       sources: [{ label: 'umie モザイク大観覧車', url: 'https://umie.jp/features/mosaickanransya' }, KOBE_CHAIR]
     },
     'kobe-nankinmachi': {

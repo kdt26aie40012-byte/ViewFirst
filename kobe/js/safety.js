@@ -162,7 +162,11 @@ var KobeSafety = (function () {
         '<p><b>⚠ ' + esc(s('alertHead')) + '</b><br>' + a.lines.map(esc).join('<br>') + '<br><span class="small">' + esc(s('issued', { t: a.t })) + '</span></p>' +
         '<div class="safety-alert-actions"><a class="primary" href="#/ai/safety">' + esc(s('alertOpen')) + '</a>' +
         '<button type="button" class="ghost" data-action="safety-dismiss">' + esc(s('alertClose')) + '</button></div></div>';
+      var y = window.scrollY;
       if (bar) bar.insertAdjacentHTML('afterend', html); else root.insertAdjacentHTML('afterbegin', html);
+      // 下までスクロールしている画面（対話など）で、上に帯が入って見ている位置がずれないようにする
+      var el = root.querySelector('.safety-alert');
+      if (y > 0 && el) window.scrollTo(0, y + el.offsetHeight);
     });
   }
   // いま神戸市に出ている中でいちばん重いもの：'special'（特別警報）/ 'warning'（警報）/ null（注意報だけ・なし・取れない・古い）
