@@ -262,6 +262,21 @@ function nowFilter() {
   return res;
 }
 
+function homeDropdown(b) {
+  var open = !!(state.more && state.more.home);
+  var on = [];
+  if (b.nowOnly) on.push(t('kNowShort'));
+  if (P().bfNeed) on.push(t('kBfShort'));
+  return '<div class="dd dd-settings' + (open ? ' open' : '') + '">' +
+    '<button type="button" class="dd-toggle" data-action="toggle-more" data-value="home" aria-expanded="' + open + '" aria-controls="home-more">' +
+    '<span>🕒 ' + t('kMoreToggle') + (on.length ? '<span class="dd-on">' + (/^(ja|zh)$/.test(P().lang) ? '：' : ': ') + esc(on.join(/^(ja|zh)$/.test(P().lang) ? '・' : ', ')) + '</span>' : '') + '</span>' +
+    '<span class="dd-chev" aria-hidden="true">▾</span></button>' +
+    '<div class="dd-panel" id="home-more"' + (open ? '' : ' hidden') + '>' +
+    '<label class="switch"><input type="checkbox" id="now-only"' + (b.nowOnly ? ' checked' : '') + '><span>' + t('kNowOnly') + '</span></label>' +
+    '<label class="switch"><input type="checkbox" id="bf-need"' + (P().bfNeed ? ' checked' : '') + '><span>♿ ' + esc(Barrierfree.toggleLabel()) + '</span></label>' +
+    '</div></div>';
+}
+
 function renderHome() {
   var b = browseState();
   var nowRes = b.nowOnly ? nowFilter() : null;
@@ -283,12 +298,13 @@ function renderHome() {
     '<section class="hero"><p class="region">' + t('kRegion') + '</p>' +
     '<h1>' + esc(t('kTagline')) + '</h1>' +
     '<p class="hero-stats">' + t('kStats', { s: SPOTS.length, h: Object.keys(HOTELS).length, p: Object.keys(PLACES).length, l: Object.keys(lines).length }) + '</p>' +
-    '<a class="primary" href="#/ai/plan">💬 ' + t('startChat') + '</a></section>' +
+    '<a class="primary" href="#/ai/plan">💬 ' + t('kAiPlanTab') + '</a></section>' +   // 開くのは「旅程を一緒に考える」なので名前をそろえる
     dateNotice() +
     '<section class="panel settings">' + dateField() + partyField() +
     '<label class="switch"><input type="checkbox" id="in-season-only"' + (b.inSeasonOnly ? ' checked' : '') + '><span>' + t('inSeasonOnly') + '</span></label>' +
-    '<label class="switch"><input type="checkbox" id="now-only"' + (b.nowOnly ? ' checked' : '') + '><span>' + t('kNowOnly') + '</span></label>' +
-    '<label class="switch"><input type="checkbox" id="bf-need"' + (P().bfNeed ? ' checked' : '') + '><span>♿ ' + esc(Barrierfree.toggleLabel()) + '</span></label>' +
+    // 「今の時間に合わせる」「バリアフリーが必要」は、景色のページと同じ「時間・バリアフリー」のプルダウンにまとめる
+    // 閉じていても、オンになっているものを見出しに出す
+    homeDropdown(b) +
     (b.nowOnly ? '<p class="muted small now-note">🕒 ' + esc(t('kNowNote', { t: formatMinutes(state.now.at), d: state.date.slice(5).replace('-', '/') })) + '</p>' : '') +
     '</section>' +
     '<div class="segmented" role="group">' +
@@ -1006,7 +1022,7 @@ app.addEventListener('click', function (e) {
     case 'ai-run': runAi(value, el); return;
     case 'toggle-more':
       // 描き直さずに開け閉めだけする（予報の欄などを取り直さない）
-      var box = document.getElementById('spot-more');
+      var box = document.getElementById(el.getAttribute('aria-controls'));
       if (!box) return;
       box.hidden = !box.hidden;
       el.setAttribute('aria-expanded', String(!box.hidden));

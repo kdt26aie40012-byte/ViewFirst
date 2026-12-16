@@ -35,9 +35,11 @@
       ja: 'この端末の中で動くAIが、保存した旅程・食事カードを手伝います（入力は外に送りません）。旅程の計算・カードの日本語の文はそのまま表示し、AIは説明だけを受け持ちます。安全情報は公式の情報をそのまま表示し、AIの説明は付けません。'
     },
     kAskBubble: { en: 'Ask me!', ko: '상담해요!', zh: '問我吧！', ja: '相談してね！' },
+    kNowShort: { en: 'Now', ko: '지금 시간', zh: '現在時間', ja: '今の時間' },
+    kBfShort: { en: 'Accessibility', ko: '배리어프리', zh: '無障礙', ja: 'バリアフリー' },
     kMoreToggle: { en: 'Times & accessibility', ko: '시간·배리어프리', zh: '時間・無障礙', ja: '時間・バリアフリー' },
     kViewWindow: { en: 'Viewing time: {a}–{b} ({time})', ko: '보는 시간: {a}~{b} ({time})', zh: '觀賞時間：{a}～{b}（{time}）', ja: '見る時間：{a}〜{b}（{time}）' },
-    kNoVenueHours: { en: 'No set opening hours (outdoors).', ko: '정해진 영업시간이 없습니다(야외).', zh: '沒有固定營業時間（戶外）。', ja: '決まった営業時間はありません（屋外）。' },
+    kNoVenueHours: { en: 'No admission hours for the viewpoint itself. Check the plan below for ride operating hours.', ko: '전망 지점 자체의 입장 시간은 없습니다. 탈것의 운행 시간은 아래 일정에서 확인하세요.', zh: '觀景點本身沒有入場時間，交通工具的營運時間請見下方行程。', ja: '見る場所そのものに入場の時間の決まりはありません。乗り物の運行時間は下の旅程で確かめてください。' },
     kAiConsultTab: { en: 'Ask', ko: '상담하기', zh: '諮詢', ja: '相談する' },
     kAiPlanTab: { en: 'Plan a trip together', ko: '함께 일정 짜기', zh: '一起規劃行程', ja: '旅程を一緒に考える' },
     kPlanLead: {

@@ -154,3 +154,8 @@ body::before {
 .dd.open .dd-chev { transform: rotate(180deg); }
 .dd-panel { margin-top: -1.5px; padding: 10px 12px; border: 1.5px solid var(--accent); border-top: 1px solid var(--line); border-radius: 0 0 10px 10px; background: #fff; box-shadow: 0 6px 16px rgba(5, 10, 18, 0.12); }
 .dd-panel > p:first-child { margin-top: 0; }
+
+/* 一覧の設定の中のプルダウン（横いっぱい。中の切りかえは縦に並べる） */
+.dd-settings { flex: 1 1 100%; }
+.dd-settings .dd-panel { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.dd-on { color: var(--ok); font-weight: 700; }
