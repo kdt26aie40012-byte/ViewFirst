@@ -76,6 +76,8 @@ function header(showBack) {
     (showBack ? '<a class="back" href="' + (window.VF_REPORT_ONLY ? './' : '#/') + '">' + t('back') + '</a>'
       : '<a class="brand" href="#/"><span class="logo">ViewFirst <span class="logo-city">' + esc(t('kCity')) + '</span></span><span class="sub">' + esc(t('kSub')) + '</span></a>') +
     '<nav>' +
+    // AIアシスタントの左に「相談してね！」の吹き出し（押すと相談するを開く。相談するを開いているときは出さない）
+    (window.VF_REPORT_ONLY || /^#\/ai\/consult/.test(location.hash) ? '' : '<a class="ai-bubble" href="#/ai/consult">' + esc(t('kAskBubble')) + '</a>') +
     (window.VF_REPORT_ONLY ? '' : navLink('#/ai/safety', '🤖', t('kAiNav'), ' data-safety-nav')) +
     '<button class="langbtn" type="button" data-action="lang" aria-label="' + t('langButton') + '">🌐 ' + esc(currentLang().short) + '</button>' +
     '</nav></header>'
@@ -469,6 +471,9 @@ function renderSpot(id, date) {
 
   var foods = spot.foods.filter(function (f) { return !(kids && f.alcohol); });
   var saved = isSaved(spot.id, d.str);
+  // 見頃の横の「時間・バリアフリー」を開いているか。景色ごとに覚える。バリアフリーが必要な人には最初から開く
+  var moreOpen = state.more && spot.id in state.more ? state.more[spot.id] : !!P().bfNeed;
+  var venueWarn = !!spot.venue && venueLine(spot, plan).indexOf('class="venue closed"') !== -1;
   // 店の営業を判定する時刻：景色ごとに「着く前」「見終わった後」などを決めておく
   var mealAt = spot.mealAt ? toMin(spot.mealAt) : spot.mealRel !== undefined ? plan.target + spot.mealRel : spot.time === 'evening' ? plan.viewEnd : 12 * 60;
 
@@ -484,10 +489,17 @@ function renderSpot(id, date) {
     '<p class="lead">' + esc(L(spot.summary)) + '</p>' +
     '<p class="season"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span> ' +
     (P().bfNeed ? Barrierfree.badge(spot.id) + ' ' : '') +
+    // 見頃の横の開閉：押すと「見る時間・施設の営業時間・バリアフリーの詳しい説明」が出る（ふだんは閉じて画面を短くする）
+    '<button type="button" class="more-toggle" data-action="toggle-more" data-value="' + spot.id + '" aria-expanded="' + moreOpen + '" aria-controls="spot-more">' +
+    '<span aria-hidden="true">' + (moreOpen ? '▲' : '▼') + '</span> ' + t('kMoreToggle') + '</button><br>' +
     t('bestSeason') + ': ' + esc(L(spot.bestText)) + '</p>' +
+    '<div class="spot-more" id="spot-more"' + (moreOpen ? '' : ' hidden') + '>' +
+    '<p class="venue">🕒 ' + esc(t('kViewWindow', { a: formatMinutes(plan.target), b: formatMinutes(plan.viewEnd), time: t('time_' + spot.time) })) + '</p>' +
+    (spot.venue ? (venueWarn ? '' : venueLine(spot, plan)) : '<p class="venue">' + esc(t('kNoVenueHours')) + '</p>') +
+    Barrierfree.detail(spot.id) +
+    '</div>' +
+    (venueWarn ? venueLine(spot, plan) : '') +   // 休み・営業時間外の注意は、閉じていても見えるところに出す
     '<p class="season wx-fit" id="wx-fit" aria-live="polite">' + t('kWxTitle') + ': <span class="muted small">' + t('kWxLoading') + '</span></p>' +
-    (P().bfNeed ? Barrierfree.detail(spot.id) : '') +   // バリアフリーが必要なときは、見頃の説明の下に詳しい説明
-    venueLine(spot, plan) +
     '</section>' +
 
     (kids && spot.kids && spot.kids.level === 'avoid' ? '<section class="panel danger"><h2>⚠ ' + t('kidsAvoid') + '</h2><p>' + esc(L(spot.kids.note)) + '</p></section>' : '') +
@@ -991,6 +1003,15 @@ app.addEventListener('click', function (e) {
       return;
     case 'consent': Analytics.setConsent(value === 'yes'); break;
     case 'ai-run': runAi(value, el); return;
+    case 'toggle-more':
+      // 描き直さずに開け閉めだけする（予報の欄などを取り直さない）
+      var box = document.getElementById('spot-more');
+      if (!box) return;
+      box.hidden = !box.hidden;
+      el.setAttribute('aria-expanded', String(!box.hidden));
+      el.querySelector('span').textContent = box.hidden ? '▼' : '▲';
+      (state.more = state.more || {})[value] = !box.hidden;
+      return;
     case 'consult-send': Consult.ask((document.getElementById('consult-q') || {}).value, render); return;
     case 'consult-ask': Consult.ask(value, render); return;
     case 'safety-dismiss': KobeSafety.dismiss(app); Analytics.track('safety_alert_close'); return;
