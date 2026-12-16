@@ -34,6 +34,7 @@
       zh: '在此裝置內執行的AI協助您處理已儲存的行程與飲食卡（輸入內容不會外傳）。行程計算與卡片上的日文句子會照原樣顯示，AI只負責說明。安全資訊直接顯示官方資訊，不附AI說明。',
       ja: 'この端末の中で動くAIが、保存した旅程・食事カードを手伝います（入力は外に送りません）。旅程の計算・カードの日本語の文はそのまま表示し、AIは説明だけを受け持ちます。安全情報は公式の情報をそのまま表示し、AIの説明は付けません。'
     },
+    kAiConsultTab: { en: 'Ask', ko: '상담하기', zh: '諮詢', ja: '相談する' },
     kAiPlanTab: { en: 'Plan a trip together', ko: '함께 일정 짜기', zh: '一起規劃行程', ja: '旅程を一緒に考える' },
     kPlanLead: {
       en: 'Answer a few questions to find a view and build its plan. This works by fixed rules (no AI): times are calculated from official timetables and opening hours, the same as on each view page.',

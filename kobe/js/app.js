@@ -391,21 +391,34 @@ function venueLine(spot, plan) {
 //  屋内：天気を気にしなくてよい
 //  予報が無い（16日より先）・取れないときは、適しているとは言わない
 var WX_RAIN_POP = 50;
-function weatherFitHtml(spot, om) {
+// 天気がその景色に適しているかの判定（表示は weatherFitHtml、相談する AI のおすすめの点数にも使う）
+//  level：'indoor' 屋内 / 'unknown' 予報なし・取れない / 'bad' 適さない / 'inside' 屋外は適さないが屋内から見られる / 'caution' 注意 / 'good' 適している
+function weatherFit(spot, om) {
   var setting = spot.setting || 'outdoor';
-  if (setting === 'indoor') return '<span class="badge on">◯ ' + t('kWxIndoor') + '</span>';
-  if (!om || !om.ok) return '<span class="badge off">' + t(om && om.reason === 'range' ? 'kWxRange' : 'kWxError') + '</span>';
+  if (setting === 'indoor') return { level: 'indoor', bad: [], cautions: [] };
+  if (!om || !om.ok) return { level: 'unknown', bad: [], cautions: [], range: !!om && om.reason === 'range' };
   var tags = om.tags || [];
   var bad = ['thunder', 'snow', 'rain', 'wind'].filter(function (x) { return tags.indexOf(x) !== -1; });
   var cautions = [];
-  if (!bad.length && om.pop !== null && om.pop >= WX_RAIN_POP) cautions.push(t('kWxPop', { p: om.pop }));
+  // 降水確率が高いときは、強風など別の理由で「適さない」ときも添える（雨そのものが理由のときは重ねない）
+  if (bad.indexOf('rain') === -1 && om.pop !== null && om.pop >= WX_RAIN_POP) cautions.push(t('kWxPop', { p: om.pop }));
   if (tags.indexOf('fog') !== -1) cautions.push(t('kWxFog'));
-  if (spot.timing.ref === 'sunset' && !bad.length && om.code === 3) cautions.push(t('kWxCloud'));
+  // くもりで夕日が見えにくい：日没より前に着いて夕日を見る景色（有馬温泉・須磨浦）だけ。日没後の夜景には出さない
+  if (spot.timing.ref === 'sunset' && spot.timing.offset <= 0 && !bad.length && om.code === 3) cautions.push(t('kWxCloud'));
+  var level = bad.length ? (setting === 'both' ? 'inside' : 'bad') : cautions.length ? 'caution' : 'good';
+  return { level: level, bad: bad, cautions: cautions };
+}
+function weatherFitHtml(spot, om) {
+  var fit = weatherFit(spot, om);
+  if (fit.level === 'indoor') return '<span class="badge on">◯ ' + t('kWxIndoor') + '</span>';
+  if (fit.level === 'unknown') return '<span class="badge off">' + t(fit.range ? 'kWxRange' : 'kWxError') + '</span>';
+  var bad = fit.bad, cautions = fit.cautions, setting = spot.setting || 'outdoor';
   var cable = spot.routes.some(function (r) { return r.legs.some(function (l) { return l.mode === 'cable' || l.mode === 'ropeway'; }); });
   var why = bad.map(function (x) { return t('kWx_' + x); }).join(P().lang === 'ja' || P().lang === 'zh' ? '・' : ', ');
   var head;
-  if (bad.length && setting === 'both') head = '<span class="badge caution">△ ' + t('kWxBoth', { why: why, inside: L(spot.indoorView) }) + '</span>';
-  else if (bad.length) head = '<span class="badge danger">✕ ' + t('kWxBad', { why: why }) + '</span>';
+  var extra = cautions.length ? ' ' + cautions.join(' ') : '';
+  if (bad.length && setting === 'both') head = '<span class="badge caution">△ ' + t('kWxBoth', { why: why, inside: L(spot.indoorView) }) + extra + '</span>';
+  else if (bad.length) head = '<span class="badge danger">✕ ' + t('kWxBad', { why: why }) + extra + '</span>';
   else if (cautions.length) head = '<span class="badge caution">△ ' + cautions.join(' ') + '</span>';
   else head = '<span class="badge on">◯ ' + t('kWxGood') + '</span>';
   var detail = t('kWxDetail', { a: om.visit.from, b: om.visit.to, w: GearWeather.label(om.code, P().lang), p: om.pop === null ? '–' : om.pop, g: om.gust === null ? '–' : Math.round(om.gust) });
@@ -717,7 +730,7 @@ function renderFood() {
 // ---------- AIアシスタント（保存した旅程・食事カード・安全情報） ----------
 // 中身（旅程の計算・食事カードの決まった日本語の文・公式の安全情報）はこれまでどおりルールと公式情報で出し、
 // AI（../gear/gear-llm.js。この端末の中で動く）はそれをもとに見る人の言語で説明するだけ
-var AI_TABS = [['safety', '⚠', 'kSafetyNav'], ['plan', '💬', 'kAiPlanTab'], ['trips', '★', 'myTrips'], ['food', '🍽', 'dietNav']];
+var AI_TABS = [['safety', '⚠', 'kSafetyNav'], ['consult', '🙋', 'kAiConsultTab'], ['plan', '💬', 'kAiPlanTab'], ['trips', '★', 'myTrips'], ['food', '🍽', 'dietNav']];
 function aiTabs(active) {
   return '<section class="panel intro ai-hub"><h1 class="detail-title">🤖 ' + t('kAiNav') + '</h1>' +
     '<p class="muted small">' + t('kAiLead') + '</p>' +
@@ -883,6 +896,12 @@ function renderSafety() {
   KobeSafety.render(document.getElementById('safety-root'));
 }
 
+// 相談する（決まったルールで答える。中身は js/consult.js）
+function renderConsult() {
+  app.innerHTML = header(true) + '<main class="wrap narrow chat">' + aiTabs('consult') + Consult.html() + '</main>';
+  Consult.mount(render);
+}
+
 function renderPrivacy() {
   app.innerHTML = header(true) + '<main class="wrap narrow"><section class="panel intro"><h1 class="detail-title">' + t('kPrivacyTitle') + '</h1>' +
     ['kPv1', 'kPv2', 'kPv3', 'kPv4', 'kPv5'].map(function (k) { return '<h3>' + t(k + 'h') + '</h3><p>' + t(k) + '</p>'; }).join('') +
@@ -928,8 +947,8 @@ function render() {
   if (parts[1] === 'trips' || parts[1] === 'food' || parts[1] === 'safety') { location.replace('#/ai/' + parts[1]); return; }   // 前の URL
   if (parts[1] === 'chat') { location.replace('#/ai/plan'); return; }   // 前の URL
   if (parts[1] === 'ai') {
-    var tab = ['plan', 'trips', 'food'].indexOf(parts[2]) !== -1 ? parts[2] : 'safety';   // 最初に出すのは安全情報
-    if (tab === 'food') renderFood(); else if (tab === 'plan') renderChat(); else if (tab === 'trips') renderTrips(); else renderSafety();
+    var tab = ['consult', 'plan', 'trips', 'food'].indexOf(parts[2]) !== -1 ? parts[2] : 'safety';   // 最初に出すのは安全情報
+    if (tab === 'food') renderFood(); else if (tab === 'plan') renderChat(); else if (tab === 'trips') renderTrips(); else if (tab === 'consult') renderConsult(); else renderSafety();
     markSafetyAlert();
     app.insertAdjacentHTML('beforeend', consentBanner());
     if (KobeSafety.notify) KobeSafety.notify(app, tab === 'safety');
@@ -974,6 +993,8 @@ app.addEventListener('click', function (e) {
       return;
     case 'consent': Analytics.setConsent(value === 'yes'); break;
     case 'ai-run': runAi(value, el); return;
+    case 'consult-send': Consult.ask((document.getElementById('consult-q') || {}).value, render); return;
+    case 'consult-ask': Consult.ask(value, render); return;
     case 'safety-dismiss': KobeSafety.dismiss(app); Analytics.track('safety_alert_close'); return;
     case 'csv': downloadCsv(); return;
     case 'clear-events': Analytics.clear(); break;

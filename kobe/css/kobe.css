@@ -122,3 +122,13 @@ body::before {
 .plan-note { margin: 0 0 12px; }
 .chat-plan { margin: 8px 0 12px; }
 .plan-notes { margin: 10px 0 0; padding-left: 1.2em; color: var(--caution); }
+
+/* 相談する */
+.consult .consult-log { margin: 10px 0; }
+.consult .consult-a { max-width: 100%; }
+.consult .consult-a p { margin: 0 0 6px; }
+.consult .consult-a hr { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
+.consult-list { margin: 4px 0 8px; padding-left: 1.1em; }
+.consult-list li { margin: 0 0 8px; }
+.consult-input { display: flex; gap: 8px; margin: 10px 0; }
+.consult-input input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); font: inherit; }
