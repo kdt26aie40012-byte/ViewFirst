@@ -109,9 +109,23 @@ function consentBanner() {
 
 function dateField() {
   return (
-    '<label class="datefield">' + t('travelDate') +
-    '<input type="date" id="date" value="' + curDate().str + '" min="' + todayString() + '"></label>'
+    '<span class="datewrap"><label class="datefield">' + t('travelDate') +
+    '<input type="date" id="date" value="' + curDate().str + '" min="' + todayString() + '"></label>' + quickDates() + '</span>'
   );
+}
+// 旅行日をすぐ選べるボタン（日本時間）：今日・明日・今週末（土曜。今日が土日なら今日）
+function addDays(str, n) {
+  var p = str.split('-').map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n));
+  return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate());
+}
+function quickDates() {
+  var today = todayString(), p = today.split('-').map(Number);
+  var dow = new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
+  var weekend = dow === 6 || dow === 0 ? today : addDays(today, 6 - dow);
+  return '<span class="quick-dates">' + [['kToday', today], ['kTomorrow', addDays(today, 1)], ['kWeekend', weekend]].map(function (x) {
+    var on = curDate().str === x[1];
+    return '<button type="button" class="qd' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-action="quick-date" data-value="' + x[1] + '">' + t(x[0]) + '</button>';
+  }).join('') + '</span>';
 }
 function partyField() {
   var party = P().party;
@@ -170,7 +184,7 @@ function spotCard(spot, reasons) {
   return (
     '<a class="card" href="#/spot/' + spot.id + '">' +
     '<div class="art">' + spotImage(spot) +
-    '<div class="badges"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span>' + (P().bfNeed ? Barrierfree.badge(spot.id) : '') + kidsBadge(spot) + dayBadge(spot, date) + nowBadge(spot) + '</div></div>' +
+    '<div class="badges"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span>' + (P().bfNeed ? Barrierfree.badge(spot.id, true) : '') + kidsBadge(spot) + dayBadge(spot, date) + nowBadge(spot) + '</div></div>' +
     '<div class="card-body"><p class="area">' + esc(L(spot.area)) + ' · ' + t('time_' + spot.time) + '</p>' +
     '<h3>' + esc(L(spot.name)) + '</h3>' +
     '<p class="card-route">' + esc(routeSummary(spot)) + '</p>' +
@@ -264,12 +278,13 @@ function nowFilter() {
 
 function homeDropdown(b) {
   var open = !!(state.more && state.more.home);
-  var on = [];
-  if (b.nowOnly) on.push(t('kNowShort'));
-  if (P().bfNeed) on.push(t('kBfShort'));
-  return '<div class="dd dd-settings' + (open ? ' open' : '') + '">' +
+  // オンのものは見出しに小さな印だけで出す（🕒 今の時間・♿ バリアフリー）
+  var on = '';
+  if (b.nowOnly) on += '<span class="dd-on" title="' + esc(t('kNowShort')) + '">🕒</span>';
+  if (P().bfNeed) on += '<span class="dd-on" title="' + esc(t('kBfShort')) + '">♿</span>';
+  return '<div class="dd dd-settings dd-small' + (open ? ' open' : '') + '">' +
     '<button type="button" class="dd-toggle" data-action="toggle-more" data-value="home" aria-expanded="' + open + '" aria-controls="home-more">' +
-    '<span>🕒 ' + t('kMoreToggle') + (on.length ? '<span class="dd-on">' + (/^(ja|zh)$/.test(P().lang) ? '：' : ': ') + esc(on.join(/^(ja|zh)$/.test(P().lang) ? '・' : ', ')) + '</span>' : '') + '</span>' +
+    '<span>' + t('kMoreToggle') + (on ? ' <span class="dd-ons" aria-label="' + esc(t('kOnLabel')) + '">' + on + '</span>' : '') + '</span>' +
     '<span class="dd-chev" aria-hidden="true">▾</span></button>' +
     '<div class="dd-panel" id="home-more"' + (open ? '' : ' hidden') + '>' +
     '<label class="switch"><input type="checkbox" id="now-only"' + (b.nowOnly ? ' checked' : '') + '><span>' + t('kNowOnly') + '</span></label>' +
@@ -490,8 +505,10 @@ function renderSpot(id, date) {
   // 見頃の横の「時間・バリアフリー」を開いているか。景色ごとに覚える。バリアフリーが必要な人には最初から開く
   var moreOpen = state.more && spot.id in state.more ? state.more[spot.id] : !!P().bfNeed;
   var venueWarn = !!spot.venue && venueLine(spot, plan).indexOf('class="venue closed"') !== -1;
+  var departs = spot.hotels.map(function (hid) { return buildPlan(spot, hotelById(hid), d).out.depart; });
   // 店の営業を判定する時刻：景色ごとに「着く前」「見終わった後」などを決めておく
   var mealAt = spot.mealAt ? toMin(spot.mealAt) : spot.mealRel !== undefined ? plan.target + spot.mealRel : spot.time === 'evening' ? plan.viewEnd : 12 * 60;
+  var openCount = spot.places.filter(function (pid) { return openStatus(placeById(pid), mealAt, d).state === 'open'; }).length;
 
   app.innerHTML =
     header(true) +
@@ -538,40 +555,46 @@ function renderSpot(id, date) {
     '<button type="button" class="ghost' + (saved ? ' saved' : '') + '" data-action="save" data-value="' + spot.id + '" aria-pressed="' + saved + '">' + t(saved ? 'savedTrip' : 'saveTrip') + '</button>' +
     '</div></section>' +
 
-    '<section class="panel"><h2>' + t('kStaysTitle') + '</h2><ul class="list">' +
-    spot.hotels.map(function (hid) {
-      var h = hotelById(hid);
-      var p = buildPlan(spot, h, d);
-      return '<li><div><b>' + esc(L(h.name)) + '</b>' +
-        '<p class="muted">' + esc(L(h.access)) + '</p>' +
-        '<p class="muted small">' + t('leaveAt') + ' ' + formatMinutes(p.out.depart) + (p.transitProblem || p.missLast ? ' ⚠' : '') + (h.note ? ' · ' + esc(L(h.note)) : '') + '</p></div>' +
-        '<a class="ghost" href="' + esc(h.url) + '" target="_blank" rel="noopener" data-track="open_hotel" data-hotel="' + h.id + '">' + t('kOfficial') + ' ↗</a></li>';
-    }).join('') +
-    '</ul><p class="muted small">' + t('kNoPrices') + '</p></section>' +
+    // 宿・店・服装・装備・出典は、見頃の横と同じプルダウンにして、ふだんは閉じる（見出しに要点を出す）。安全・注意事項は開いたまま
+    ddSection('stays', t('kStaysTitle'), t('kStaysSub', { n: spot.hotels.length, a: formatMinutes(Math.min.apply(null, departs)), b: formatMinutes(Math.max.apply(null, departs)) }),
+      '<ul class="list">' +
+      spot.hotels.map(function (hid) {
+        var h = hotelById(hid);
+        var p = buildPlan(spot, h, d);
+        return '<li><div><b>' + esc(L(h.name)) + '</b>' +
+          '<p class="muted">' + esc(L(h.access)) + '</p>' +
+          '<p class="muted small">' + t('leaveAt') + ' ' + formatMinutes(p.out.depart) + (p.transitProblem || p.missLast ? ' ⚠' : '') + (h.note ? ' · ' + esc(L(h.note)) : '') + '</p></div>' +
+          '<a class="ghost" href="' + esc(h.url) + '" target="_blank" rel="noopener" data-track="open_hotel" data-hotel="' + h.id + '">' + t('kOfficial') + ' ↗</a></li>';
+      }).join('') +
+      '</ul><p class="muted small">' + t('kNoPrices') + '</p>') +
 
-    '<section class="panel"><h2>' + t('kPlacesTitle') + '</h2>' +
-    (spot.places.length
-      ? '<p class="muted small">' + t('kPlacesAt', { t: formatMinutes(mealAt) }) + '</p><ul class="list">' +
-        spot.places.map(function (pid) { return placeRow(placeById(pid), mealAt, d); }).join('') + '</ul>'
-      : '<p class="muted small">' + t('kNoPlaces') + '</p>') +
-    '<h3>' + t('foodTitle') + '</h3><ul class="list">' +
-    foods.map(function (f) { return '<li><div><b>' + esc(L(f.name)) + '</b><p class="muted">' + esc(L(f.desc)) + '</p></div></li>'; }).join('') +
-    '</ul>' +
-    (kids ? '<p class="note kids">👨‍👩‍👧 ' + t('kidsFoodNote') + '</p>' : '') +
-    '<div class="actions"><a class="ghost" href="#/ai/food">🪪 ' + t('dietTitle') + '</a></div>' +
-    '</section>' +
+    ddSection('places', t('kPlacesTitle'), spot.places.length ? t('kPlacesSub', { t: formatMinutes(mealAt), k: openCount, n: spot.places.length }) : t('kNoPlaces'),
+      (spot.places.length
+        ? '<p class="muted small">' + t('kPlacesAt', { t: formatMinutes(mealAt) }) + '</p><ul class="list">' +
+          spot.places.map(function (pid) { return placeRow(placeById(pid), mealAt, d); }).join('') + '</ul>'
+        : '<p class="muted small">' + t('kNoPlaces') + '</p>') +
+      '<h3>' + t('foodTitle') + '</h3><ul class="list">' +
+      foods.map(function (f) { return '<li><div><b>' + esc(L(f.name)) + '</b><p class="muted">' + esc(L(f.desc)) + '</p></div></li>'; }).join('') +
+      '</ul>' +
+      (kids ? '<p class="note kids">👨‍👩‍👧 ' + t('kidsFoodNote') + '</p>' : '') +
+      '<div class="actions"><a class="ghost" href="#/ai/food">🪪 ' + t('dietTitle') + '</a></div>') +
 
-    GearPanel.html(P().lang) +
+    ddSection('gear', '🧥 ' + t('kGearTitle'), t('kGearSub'), GearPanel.html(P().lang)) +
 
     '<section class="panel warn"><h2>⚠ ' + t('safety') + '</h2><ul>' +
     warnings.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') +
     '</ul></section>' +
 
-    '<section class="panel sources"><h2>' + t('kSources') + '</h2>' +
-    '<p class="muted small">' + t('kSourcesNote', { date: VERIFIED }) + '</p><ul>' +
-    sourcesFor(spot).map(function (s) { return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a> <span class="muted small">' + esc(hostOf(s.url)) + '</span></li>'; }).join('') +
-    '</ul></section>' +
+    ddSection('sources', t('kSources'), t('kSourcesSub', { n: sourcesFor(spot).length }),
+      '<p class="muted small">' + t('kSourcesNote', { date: VERIFIED }) + '</p><ul>' +
+      sourcesFor(spot).map(function (s) { return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a> <span class="muted small">' + esc(hostOf(s.url)) + '</span></li>'; }).join('') +
+      '</ul>', 'sources') +
     footer() +
+    // 2. スマホでは「道案内」「保存」を画面の下に固定で出す（旅程の途中まで戻らなくてよいように）
+    '<div class="sticky-actions" role="group" aria-label="' + esc(t('planTitle')) + '">' +
+    '<a class="primary" href="' + mapsDirections(hotel.maps, spot.dest) + '" target="_blank" rel="noopener" data-track="open_directions" data-spot="' + spot.id + '">🧭 ' + t('directions') + '</a>' +
+    '<button type="button" class="ghost' + (saved ? ' saved' : '') + '" data-action="save" data-value="' + spot.id + '" aria-pressed="' + saved + '">' + t(saved ? 'savedTrip' : 'saveTrip') + '</button>' +
+    '</div>' +
     '</main>';
   // 服装・装備の欄（../gear/）。神戸の予報は気象庁から自動で取る（js/weather.js）
   var visit = { from: plan.target - 30, to: plan.viewEnd };   // 見る時間帯（着く30分前〜見終わり）の予報で考える
@@ -588,6 +611,16 @@ function sourcesFor(spot) {
   spot.hotels.forEach(function (h) { add(L(hotelById(h).name), hotelById(h).url); });
   spot.places.forEach(function (p) { add(L(placeById(p).name), placeById(p).src || placeById(p).url); });
   return out;
+}
+
+// 景色のページの、開け閉めする欄（見頃の横の「時間・バリアフリー」と同じ形）。開いているかは欄ごとに覚える
+function ddSection(key, title, sub, body, cls) {
+  var open = !!(state.more && state.more[key]);
+  return '<section class="panel dd-sec' + (cls ? ' ' + cls : '') + '"><div class="dd' + (open ? ' open' : '') + '">' +
+    '<button type="button" class="dd-toggle dd-head" data-action="toggle-more" data-value="' + key + '" aria-expanded="' + open + '" aria-controls="dd-' + key + '">' +
+    '<span class="dd-title">' + title + (sub ? '<span class="dd-sub">' + esc(sub) + '</span>' : '') + '</span>' +
+    '<span class="dd-chev" aria-hidden="true">▾</span></button>' +
+    '<div class="dd-panel" id="dd-' + key + '"' + (open ? '' : ' hidden') + '>' + body + '</div></div></section>';
 }
 
 function renderNotFound(id) {
@@ -835,26 +868,31 @@ function runAi(kind, btn) {
 }
 
 // ---------- 保存した旅程 ----------
+function tripItem(trip, past) {
+  var spot = findSpot(trip.spotId);
+  var h = hotelById(trip.hotel) || hotelById(spot.hotels[0]);
+  var td = parseDate(trip.date);
+  var leave = td ? t('leaveAt') + ' ' + formatMinutes(buildPlan(spot, h, td).out.depart) + ' · ' : '';
+  return '<li class="trip' + (past ? ' past' : '') + '"><a class="trip-art" href="#/spot/' + spot.id + (past ? '' : '/' + trip.date) + '">' + spotImage(spot) + '</a>' +
+    '<a class="trip-body" href="#/spot/' + spot.id + (past ? '' : '/' + trip.date) + '"><span class="trip-date">' + trip.date + '</span>' +
+    '<b>' + esc(L(spot.name)) + '</b><span class="muted">' + leave + esc(L(h.short || h.name)) + '</span>' +
+    (td && !past ? '<span class="trip-badges">' + dayBadge(spot, td, h) + '</span>' : '') + '</a>' +
+    '<button type="button" class="ghost" data-action="remove-trip" data-value="' + trip.id + '">' + t('remove') + '</button></li>';
+}
 function renderTrips() {
-  var trips = P().trips.filter(function (trip) { return findSpot(trip.spotId); }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  var all = P().trips.filter(function (trip) { return findSpot(trip.spotId); }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  var today = todayString();
+  var trips = all.filter(function (trip) { return trip.date >= today; });
+  var past = all.filter(function (trip) { return trip.date < today; }).reverse();   // 終わった旅程（新しい順）
   app.innerHTML =
     header(true) +
     '<main class="wrap narrow">' + aiTabs('trips') +
     '<section class="panel"><h2>' + t('myTrips') + '</h2>' +
     '<p class="muted">' + t('localOnly') + '</p></section>' +
     (trips.length
-      ? '<ul class="trips">' + trips.map(function (trip) {
-          var spot = findSpot(trip.spotId);
-          var h = hotelById(trip.hotel) || hotelById(spot.hotels[0]);
-          var td = parseDate(trip.date);
-          var leave = td ? t('leaveAt') + ' ' + formatMinutes(buildPlan(spot, h, td).out.depart) + ' · ' : '';
-          return '<li class="trip"><a class="trip-art" href="#/spot/' + spot.id + '/' + trip.date + '">' + spotImage(spot) + '</a>' +
-            '<a class="trip-body" href="#/spot/' + spot.id + '/' + trip.date + '"><span class="trip-date">' + trip.date + '</span>' +
-            '<b>' + esc(L(spot.name)) + '</b><span class="muted">' + leave + esc(L(h.short || h.name)) + '</span>' +
-            (td ? '<span class="trip-badges">' + dayBadge(spot, td, h) + '</span>' : '') + '</a>' +
-            '<button type="button" class="ghost" data-action="remove-trip" data-value="' + trip.id + '">' + t('remove') + '</button></li>';
-        }).join('') + '</ul>'
+      ? '<ul class="trips">' + trips.map(function (trip) { return tripItem(trip, false); }).join('') + '</ul>'
       : '<p class="panel muted">' + t('noTrips') + '</p>') +
+    (past.length ? '<h3 class="trips-past-title">' + t('kPastTrips') + '</h3><ul class="trips">' + past.map(function (trip) { return tripItem(trip, true); }).join('') + '</ul>' : '') +
     aiPanel('trips') +
     '<div class="grid trip-slots">' + dmoSlot(1) + dmoSlot(2) + '</div>' +
     '</main>';
@@ -1020,6 +1058,12 @@ app.addEventListener('click', function (e) {
       return;
     case 'consent': Analytics.setConsent(value === 'yes'); break;
     case 'ai-run': runAi(value, el); return;
+    case 'quick-date':
+      setDate(value);
+      var qm = location.hash.match(/^#\/spot\/([^/]+)/);
+      if (qm) history.replaceState(null, '', '#/spot/' + qm[1] + '/' + curDate().str);
+      Analytics.track('quick_date', {});
+      break;
     case 'toggle-more':
       // 描き直さずに開け閉めだけする（予報の欄などを取り直さない）
       var box = document.getElementById(el.getAttribute('aria-controls'));

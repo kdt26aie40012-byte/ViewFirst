@@ -159,3 +159,79 @@ body::before {
 .dd-settings { flex: 1 1 100%; }
 .dd-settings .dd-panel { display: flex; flex-wrap: wrap; gap: 10px 24px; }
 .dd-on { color: var(--ok); font-weight: 700; }
+
+/* 0. 一覧のプルダウンは小さく。オンのものは印だけ */
+.dd-small .dd-toggle { min-height: 34px; padding: 4px 10px; font-size: 0.82rem; }
+.dd-ons { margin-left: 6px; }
+.dd-ons .dd-on { display: inline-block; margin-left: 2px; padding: 0 4px; border-radius: 6px; background: var(--ok-soft); }
+
+/* 1. 景色のページの開け閉めする欄 */
+.dd-sec { padding-top: 12px; padding-bottom: 12px; }
+.dd-head { min-height: 48px; border-color: transparent; background: transparent; padding: 4px 2px; font-size: 1.05rem; }
+.dd-sec .dd.open .dd-head { border-color: transparent; }
+.dd-sec .dd-panel { border: 0; box-shadow: none; padding: 6px 2px 0; margin-top: 0; background: transparent; }
+.dd-title { display: flex; flex-direction: column; gap: 2px; font-weight: 700; }
+.dd-sub { font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+.dd-sec .dd-panel > .panel { margin: 0; padding: 0; box-shadow: none; background: transparent; border: 0; }
+.dd-sec .dd-panel > .panel > h2 { display: none; }
+
+/* 2. スマホでは「道案内」「保存」を画面の下に固定 */
+.sticky-actions { display: none; }
+@media (max-width: 640px) {
+  .sticky-actions { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; padding: 10px max(14px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); background: rgba(15, 28, 40, 0.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .sticky-actions > * { flex: 1 1 0; min-height: 46px; justify-content: center; text-align: center; }
+  main:has(.sticky-actions) { padding-bottom: 84px; }
+  .consent { z-index: 20; }
+}
+
+/* 3. スマホでは一覧の上部を詰めて、最初の画面に景色のカードを出す */
+@media (max-width: 640px) {
+  .hero { padding: 14px 0 8px; }
+  .hero .region { margin-bottom: 4px; font-size: 0.78rem; }
+  .hero h1 { font-size: 1.3rem; line-height: 1.35; margin: 0 0 8px; }
+  .hero-stats { display: none; }
+  .hero .primary { min-height: 40px; padding: 8px 14px; font-size: 0.9rem; }
+  .settings.panel { padding: 12px 12px; gap: 8px 14px; }
+  .segmented { margin-top: 12px; }
+}
+
+/* 4. スマホでは AIアシスタントのタブを折り返して全部見せる */
+@media (max-width: 640px) {
+  .ai-hub .tabs { flex-wrap: wrap; overflow: visible; margin-left: 0; margin-right: 0; padding: 0; gap: 6px; }
+  .ai-hub .tab { flex: 0 0 auto; padding: 6px 10px; font-size: 0.82rem; }
+}
+
+/* 6. 終わった旅程は薄く */
+.trips-past-title { margin: 18px 0 8px; color: var(--paper); font-size: 1rem; }
+.trip.past { opacity: 0.6; }
+
+/* 7. 旅行日の横の「今日」「明日」「今週末」 */
+.datewrap { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.quick-dates { display: inline-flex; gap: 6px; }
+.qd { min-height: 34px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.qd.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* hidden の付いた要素は、ほかの指定（display:flex など）より優先して隠す（「時間・バリアフリー」が閉じていても出ていたため） */
+[hidden] { display: none !important; }
+
+/* スマホではヘッダーを1行に収める（ロゴ・吹き出し・AIアシスタント・言語） */
+@media (max-width: 430px) {
+  .bar { flex-wrap: nowrap; }
+  .logo { font-size: 1.02rem; letter-spacing: 0.02em; }
+  .bar nav { flex-wrap: nowrap; }
+  .ai-bubble { padding: 3px 6px; font-size: 0.66rem; margin-right: 8px; }
+  .ai-bubble::after { right: -6px; border-width: 5px 0 5px 7px; margin-top: -5px; }
+  .navbtn { padding: 4px 6px; }
+  .langbtn { padding: 4px 8px; font-size: 0.78rem; }
+}
+/* スマホでは一覧の設定を詰める：大人・子どもを1行に、見出しを短く */
+@media (max-width: 640px) {
+  .hero .region { display: none; }
+  .hero h1 { font-size: 1.08rem; }
+  .settings.panel .party { flex-wrap: nowrap; gap: 8px 14px; }
+  .settings.panel .stepper { gap: 5px; }
+  .settings.panel .stepper span { white-space: nowrap; }
+  .settings.panel .stepper button { width: 34px; height: 34px; min-height: 34px; }
+}
+/* 小さい画面（320px など）では、大人・子どもを2段にしてはみ出さないようにする */
+@media (max-width: 360px) { .settings.panel .party { flex-wrap: wrap; } }

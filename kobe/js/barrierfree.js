@@ -59,10 +59,12 @@ var Barrierfree = (function () {
   var fill = function (s, v) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return v && v[k] !== undefined ? v[k] : m; }); };
 
   // 一覧のカード・景色の画面の見頃の隣に出す（評価と、いちばん大変な点を短く）
-  function badge(spotId) {
+  // compact：一覧のカード用。評価の記号（A〜D・？）だけを出し、説明文は出さない（写真の上が見にくくなるため）
+  function badge(spotId, compact) {
     var e = entry(spotId);
     if (!e) return '<span class="badge off">♿ ' + esc(pick(S.unknown)) + '</span>';
     var lv = levelOf(e.score);
+    if (compact) return '<span class="badge bf ' + LEVELS[lv].cls + '" title="' + esc(pick(LEVELS[lv].name)) + '">♿ ' + esc(pick(LEVELS[lv].name).split(' ')[0]) + '</span>';
     return '<span class="badge bf ' + LEVELS[lv].cls + '">♿ ' + esc(pick(LEVELS[lv].name)) + '</span>' +
       (e.short ? ' <span class="bf-short">' + esc(pick(e.short)) + '</span>' : '');
   }
