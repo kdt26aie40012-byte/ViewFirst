@@ -63,6 +63,9 @@ var KobeSafety = (function () {
     police: T('兵庫県警 安心安全マップ（参考）', 'Hyogo Police safety map (reference)', '효고현 경찰 안심안전 맵 (참고)', '兵庫縣警 安心安全地圖（參考）'),
     spotNow: T('{ward}に発表中：{list}（{t} 気象庁発表）', 'In effect for {ward}: {list} (JMA, issued {t})', '{ward}에 발표 중: {list} (기상청 {t} 발표)', '{ward}發布中：{list}（氣象廳 {t} 發布）'),
     spotNone: T('{ward}に発表中の警報・注意報はありません（{t} 気象庁発表）。', 'No warnings or advisories for {ward} (JMA, issued {t}).', '{ward}에 발표 중인 경보·주의보는 없습니다 (기상청 {t} 발표).', '{ward}目前沒有警報或注意報（氣象廳 {t} 發布）。'),
+    alertHead: T('神戸市に警報が出ています', 'Warnings are in effect in Kobe', '고베시에 경보가 발표 중입니다', '神戶市發布了警報'),
+    alertOpen: T('安全情報を見る', 'See safety information', '안전 정보 보기', '查看安全資訊'),
+    alertClose: T('閉じる', 'Close', '닫기', '關閉'),
     spotUnknown: T('いまの警報・注意報を取得できませんでした。出発前に気象庁の発表を確かめてください。', 'Could not get the current warnings. Check JMA before you leave.', '현재 경보·주의보를 가져오지 못했습니다. 출발 전에 기상청 발표를 확인하세요.', '無法取得目前的警報與注意報，出發前請確認氣象廳的公告。')
   };
   var URL_JMA_WARN = 'https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2810000';
@@ -99,6 +102,66 @@ var KobeSafety = (function () {
       console.warn('[KobeSafety]', e);
       return { error: String(e), warnings: { ok: false }, wbgt: { ok: false }, stale: true };
     });
+  }
+
+  // ---------- 通知（資料「API調査.md」第5段階） ----------
+  // 神戸市のどこかに警報・特別警報が出ていたら、画面上部に帯で知らせる（注意報では出さない）
+  // 同じ内容（警報の種類と区の組み合わせ）は2回知らせない：閉じたとき・安全情報の画面を開いたときに「知らせ済み」として端末に残す
+  // 内容が変わったら（区が増える・特別警報になる など）もう一度知らせる。発表日時だけが変わった「継続」の発表では知らせ直さない
+  // 取得できない・古いときは帯を出さない（安全情報の画面には「取得できません」「古い可能性」を出す）
+  var SEEN_KEY = 'vf-kobe-alert-seen';
+  function seenKeys() { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '[]') || []; } catch (e) { return []; } }
+  function markSeen(key) {
+    if (!key) return;
+    var list = seenKeys();
+    if (list.indexOf(key) !== -1) return;
+    list.push(key);
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(list.slice(-50))); } catch (e) { /* 保存できない端末では、その画面のあいだだけ閉じる */ }
+    dismissed[key] = 1;
+  }
+  var dismissed = {};
+  // いま知らせるべき警報（無ければ null）
+  function currentAlert() {
+    return load().then(function (d) {
+      var w = d.warnings;
+      if (d.error || d.stale || !w || !w.ok) return null;
+      var groups = {}, order = [];
+      (w.wards || []).forEach(function (x) {
+        x.kinds.filter(function (k) { return k.active && /警報$/.test(k.name); }).forEach(function (k) {
+          if (!groups[k.name]) { groups[k.name] = []; order.push(k.name); }
+          groups[k.name].push(x.code);
+        });
+      });
+      if (!order.length) return null;
+      order.sort();
+      var key = order.map(function (n) { return n + ':' + groups[n].sort().join(','); }).join('|');
+      if (dismissed[key] || seenKeys().indexOf(key) !== -1) return null;
+      var cjk = lang() === 'ja' || lang() === 'zh', sep = cjk ? '、' : ', ';
+      var lines = order.map(function (n) { return kindName(n) + (cjk ? '（' : ' (') + groups[n].map(function (c) { return pick(WARD[c]); }).join(sep) + (cjk ? '）' : ')'); });
+      return { key: key, special: order.some(function (n) { return /特別警報$/.test(n); }), lines: lines, t: hm(w.reportDatetime) };
+    });
+  }
+  // 画面上部（ヘッダーの下）に帯を出す。安全情報の画面を開いているときは、見たものとして知らせ済みにする
+  var current = null;
+  function notify(root, onSafetyPage) {
+    return currentAlert().then(function (a) {
+      var old = root.querySelector('.safety-alert');
+      if (old) old.remove();
+      current = a;
+      if (!a) return;
+      if (onSafetyPage) { markSeen(a.key); return; }
+      var bar = root.querySelector('.bar');
+      var html = '<div class="safety-alert' + (a.special ? ' special' : '') + '" role="alert">' +
+        '<p><b>⚠ ' + esc(s('alertHead')) + '</b><br>' + a.lines.map(esc).join('<br>') + '<br><span class="small">' + esc(s('issued', { t: a.t })) + '</span></p>' +
+        '<div class="safety-alert-actions"><a class="primary" href="#/ai/safety">' + esc(s('alertOpen')) + '</a>' +
+        '<button type="button" class="ghost" data-action="safety-dismiss">' + esc(s('alertClose')) + '</button></div></div>';
+      if (bar) bar.insertAdjacentHTML('afterend', html); else root.insertAdjacentHTML('afterbegin', html);
+    });
+  }
+  function dismiss(root) {
+    if (current) markSeen(current.key);
+    var el = root.querySelector('.safety-alert');
+    if (el) el.remove();
   }
 
   // 景色の区に発表中の警報・注意報（服装・装備の欄で使う）。分からないときは known: false
@@ -237,5 +300,5 @@ var KobeSafety = (function () {
     });
   }
 
-  return { load: load, forSpot: forSpot, unknownText: unknownText, render: render, facts: facts, title: function () { return s('title'); } };
+  return { load: load, notify: notify, dismiss: dismiss, forSpot: forSpot, unknownText: unknownText, render: render, facts: facts, title: function () { return s('title'); } };
 })();

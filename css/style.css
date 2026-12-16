@@ -550,11 +550,18 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   .tabs { flex-wrap: nowrap; overflow-x: auto; margin-left: -14px; margin-right: -14px; padding: 2px 14px 6px; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
   .tab { flex: 0 0 auto; }
+  /* 季節・種類・時間帯の3つの切りかえは、画面の幅に合わせて3等分する（文字は折り返す） */
+  .segmented { display: flex; width: 100%; }
+  .seg { flex: 1 1 0; min-width: 0; padding: 8px 6px; font-size: 0.85rem; line-height: 1.25; }
   .trip { flex-wrap: wrap; }
   .ad-bar { gap: 8px; font-size: 0.78rem; border-radius: 22px; }
   .ad-text { white-space: normal; line-height: 1.35; }
   .ad-thumb { width: 30px; height: 30px; }
   .ad-bar .ad-cta { padding: 4px 10px; }
+}
+/* iPhone SE などでは「時間帯で探す」が1文字だけ折り返さないよう、さらに小さくする（上の 640px の指定より後に書く） */
+@media (max-width: 360px) {
+  .seg { font-size: 0.76rem; padding: 8px 3px; }
 }
 /* PCと同じ内容を出すため、横幅が足りない画面ではヘッダー広告をロゴとメニューの下の2段目に置く */
 @media (max-width: 900px) {

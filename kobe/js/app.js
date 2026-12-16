@@ -236,15 +236,20 @@ function spotSeasons(spot) {
   if (spot.best.length === 12) return SEASONS.map(function (se) { return se.id; });
   return SEASONS.filter(function (se) { return se.months.some(function (m) { return spot.best.indexOf(m) !== -1; }); }).map(function (se) { return se.id; });
 }
+// 時間帯で分けるときは、収録している景色にある時間帯だけを出す（神戸版に夜明けの景色は無い）
+var TIMES = ['dawn', 'day', 'evening'];
+var BROWSE_MODES = ['season', 'kind', 'time'];
 function browseState() {
   var p = P();
-  var mode = p.browse === 'kind' ? 'kind' : 'season';
-  var ids = mode === 'kind' ? KINDS : SEASONS.map(function (se) { return se.id; });
+  var mode = BROWSE_MODES.indexOf(p.browse) !== -1 ? p.browse : 'season';
+  var ids = mode === 'kind' ? KINDS : mode === 'time' ? TIMES.filter(function (x) { return SPOTS.some(function (s) { return s.time === x; }); }) : SEASONS.map(function (se) { return se.id; });
   return { mode: mode, category: ids.indexOf(p.category) !== -1 ? p.category : 'all', ids: ids, inSeasonOnly: !!p.inSeasonOnly, nowOnly: !!p.nowOnly };
 }
 function inCategory(spot, b) {
   if (b.category === 'all') return true;
-  return b.mode === 'kind' ? spot.kinds.indexOf(b.category) !== -1 : spotSeasons(spot).indexOf(b.category) !== -1;
+  if (b.mode === 'kind') return spot.kinds.indexOf(b.category) !== -1;
+  if (b.mode === 'time') return spot.time === b.category;
+  return spotSeasons(spot).indexOf(b.category) !== -1;
 }
 
 // 「今の時間に合わせる」：日本時間のいま、選んだ宿（拠点）から出て見られる景色だけにする（engine.js の nowPlan）
@@ -270,7 +275,7 @@ function renderHome() {
     if (nowRes) return (nowRes[x.id].wait - nowRes[y.id].wait) || (nowRes[x.id].end - nowRes[y.id].end);
     return spotRank(y, d0) - spotRank(x, d0);
   });
-  var label = function (id) { return id === 'all' ? t('allViews') : t((b.mode === 'kind' ? 'kind_' : 'season_') + id); };
+  var label = function (id) { return id === 'all' ? t('allViews') : t({ kind: 'kind_', time: 'time_', season: 'season_' }[b.mode] + id); };
   var lines = {};
   SPOTS.forEach(function (s) { s.routes.forEach(function (r) { r.legs.forEach(function (l) { if (l.mode !== 'walk') lines[L(l.name)] = 1; }); }); });
   app.innerHTML =
@@ -288,8 +293,8 @@ function renderHome() {
     (b.nowOnly ? '<p class="muted small now-note">🕒 ' + esc(t('kNowNote', { t: formatMinutes(state.now.at), d: state.date.slice(5).replace('-', '/') })) + '</p>' : '') +
     '</section>' +
     '<div class="segmented" role="group">' +
-    ['season', 'kind'].map(function (m) {
-      return '<button type="button" class="seg' + (m === b.mode ? ' active' : '') + '" aria-pressed="' + (m === b.mode) + '" data-action="browse" data-value="' + m + '">' + t(m === 'kind' ? 'browseKind' : 'browseSeason') + '</button>';
+    BROWSE_MODES.map(function (m) {
+      return '<button type="button" class="seg' + (m === b.mode ? ' active' : '') + '" aria-pressed="' + (m === b.mode) + '" data-action="browse" data-value="' + m + '">' + t({ kind: 'browseKind', time: 'browseTime', season: 'browseSeason' }[m]) + '</button>';
     }).join('') + '</div>' +
     '<div class="tabs" role="tablist">' +
     ['all'].concat(b.ids).map(function (id) {
@@ -312,8 +317,16 @@ function legMeta(step) {
   var parts = [t('kRide', { n: leg.ride }) + (leg.est ? ' ' + t('kEst') : '')];
   var every = (step.rule && step.rule.every) || leg.every;
   if (every) parts.push(t('kEvery', { n: every }));
-  if (step.fare) parts.push(yen(step.fare) + (leg.fareEst ? ' ' + t('kEst') : ''));
-  return parts.join(' · ');
+  return parts.join(' · ');   // 運賃は区間ごとに出さず、道のりの合計だけを fareBox に出す
+}
+// 道のりの運賃は合計だけを目立たせて出す。データの運賃はすべて片道・大人1人
+// 往復は割引のある乗り物（布引ロープウェイ：片道1,900円・往復2,500円、2026-12-16 公式で確認）があり片道の2倍とは限らないので、合計は片道だけにして公式で確かめるよう書く
+function fareBox(plan) {
+  if (!plan.fare) return '';
+  var est = plan.out.steps.some(function (s) { return s.fare && s.leg.fareEst; });
+  return '<div class="fare-total"><span class="fare-label">' + t('kFareTotal') + '</span>' +
+    '<b class="fare-yen">' + yen(plan.fare) + (est ? ' <small>' + t('kEst') + '</small>' : '') + '</b>' +
+    '<p class="muted small">' + t('kFareNote') + '</p></div>';
 }
 function problemText(step) {
   if (step.problem === 'closed') return t('kNoServiceDay');
@@ -371,6 +384,43 @@ function venueLine(spot, plan) {
     (ok ? '' : ' — ' + esc(t('kVenueOutside'))) + '</p>';
 }
 
+// その景色に天気が適しているか（見頃の説明と一緒に出す）
+// 天気は Open-Meteo の、景色の場所・見る時間帯（着く30分前〜見終わり）の予報。服装・装備の欄と同じ取得を使い回す（gear/gear-weather.js）
+//  屋外：雨・雪・雷・強風なら「適さない」、降水確率50%以上・霧・夕日の景色でくもりなら「注意」、それ以外は「適している」
+//  屋外と屋内の両方：屋外に適さない天気なら、屋内で見られる場所を案内する
+//  屋内：天気を気にしなくてよい
+//  予報が無い（16日より先）・取れないときは、適しているとは言わない
+var WX_RAIN_POP = 50;
+function weatherFitHtml(spot, om) {
+  var setting = spot.setting || 'outdoor';
+  if (setting === 'indoor') return '<span class="badge on">◯ ' + t('kWxIndoor') + '</span>';
+  if (!om || !om.ok) return '<span class="badge off">' + t(om && om.reason === 'range' ? 'kWxRange' : 'kWxError') + '</span>';
+  var tags = om.tags || [];
+  var bad = ['thunder', 'snow', 'rain', 'wind'].filter(function (x) { return tags.indexOf(x) !== -1; });
+  var cautions = [];
+  if (!bad.length && om.pop !== null && om.pop >= WX_RAIN_POP) cautions.push(t('kWxPop', { p: om.pop }));
+  if (tags.indexOf('fog') !== -1) cautions.push(t('kWxFog'));
+  if (spot.timing.ref === 'sunset' && !bad.length && om.code === 3) cautions.push(t('kWxCloud'));
+  var cable = spot.routes.some(function (r) { return r.legs.some(function (l) { return l.mode === 'cable' || l.mode === 'ropeway'; }); });
+  var why = bad.map(function (x) { return t('kWx_' + x); }).join(P().lang === 'ja' || P().lang === 'zh' ? '・' : ', ');
+  var head;
+  if (bad.length && setting === 'both') head = '<span class="badge caution">△ ' + t('kWxBoth', { why: why, inside: L(spot.indoorView) }) + '</span>';
+  else if (bad.length) head = '<span class="badge danger">✕ ' + t('kWxBad', { why: why }) + '</span>';
+  else if (cautions.length) head = '<span class="badge caution">△ ' + cautions.join(' ') + '</span>';
+  else head = '<span class="badge on">◯ ' + t('kWxGood') + '</span>';
+  var detail = t('kWxDetail', { a: om.visit.from, b: om.visit.to, w: GearWeather.label(om.code, P().lang), p: om.pop === null ? '–' : om.pop, g: om.gust === null ? '–' : Math.round(om.gust) });
+  return head + (bad.indexOf('wind') !== -1 && cable ? ' <span class="muted small">' + t('kWxWindRide') + '</span>' : '') +
+    '<br><span class="muted small">' + esc(detail) + '</span>';
+}
+function mountWeatherFit(spot, date, visit) {
+  var el = document.getElementById('wx-fit');
+  if (!el) return;
+  if ((spot.setting || 'outdoor') === 'indoor') { el.innerHTML = t('kWxTitle') + ': ' + weatherFitHtml(spot, null); return; }
+  GearWeather.forSpot(spot, date, visit).then(function (om) {
+    if (document.getElementById('wx-fit') === el) el.innerHTML = t('kWxTitle') + ': ' + weatherFitHtml(spot, om);
+  });
+}
+
 function placeRow(place, at, date) {
   var st = openStatus(place, at, date);
   var badge = { open: ['on', 'kOpenAt'], notYet: ['off', 'kNotYet'], closed: ['off', 'kClosedAt'], closedDay: ['off', 'kClosedDay'], unknown: ['off', 'kHoursUnknown'] }[st.state];
@@ -407,7 +457,6 @@ function renderSpot(id, date) {
   if (!ok) warnings.push(t('offSeasonWarn'));
   warnings = warnings.concat(spot.warnings.map(L));
 
-  var fare = plan.fare;
   var foods = spot.foods.filter(function (f) { return !(kids && f.alcohol); });
   var saved = isSaved(spot.id, d.str);
   // 店の営業を判定する時刻：景色ごとに「着く前」「見終わった後」などを決めておく
@@ -426,6 +475,7 @@ function renderSpot(id, date) {
     '<p class="season"><span class="badge ' + (ok ? 'on' : 'off') + '">' + t(ok ? 'inSeason' : 'offSeason') + '</span> ' +
     (P().bfNeed ? Barrierfree.badge(spot.id) + ' ' : '') +
     t('bestSeason') + ': ' + esc(L(spot.bestText)) + '</p>' +
+    '<p class="season wx-fit" id="wx-fit" aria-live="polite">' + t('kWxTitle') + ': <span class="muted small">' + t('kWxLoading') + '</span></p>' +
     (P().bfNeed ? Barrierfree.detail(spot.id) : '') +   // バリアフリーが必要なときは、見頃の説明の下に詳しい説明
     venueLine(spot, plan) +
     '</section>' +
@@ -442,7 +492,8 @@ function renderSpot(id, date) {
     }).join('') + '</div>' +
     '<p class="muted small">' + t('kDayType', { d: d.str, type: t('kDay_' + dayCode(d)) }) + '</p>' +
     '<ol class="timeline">' + timeline(spot, plan, hotel) + '</ol>' +
-    '<p class="muted small">' + (fare ? t('kFareTotal', { fare: yen(fare) }) + ' · ' : '') + t('kWaitExplain') + (plan.legs.some(function (l) { return l.est; }) ? ' ' + t('kEstExplain') : '') + '</p>' +
+    fareBox(plan) +
+    '<p class="muted small">' + t('kWaitExplain') + (plan.legs.some(function (l) { return l.est; }) ? ' ' + t('kEstExplain') : '') + '</p>' +
     '<div class="actions">' +
     '<a class="primary" href="' + mapsDirections(hotel.maps, spot.dest) + '" target="_blank" rel="noopener" data-track="open_directions" data-spot="' + spot.id + '">🧭 ' + t('directions') + '</a>' +
     '<button type="button" class="ghost' + (saved ? ' saved' : '') + '" data-action="save" data-value="' + spot.id + '" aria-pressed="' + saved + '">' + t(saved ? 'savedTrip' : 'saveTrip') + '</button>' +
@@ -484,8 +535,9 @@ function renderSpot(id, date) {
     footer() +
     '</main>';
   // 服装・装備の欄（../gear/）。神戸の予報は気象庁から自動で取る（js/weather.js）
-  GearPanel.mount({ spot: spot, lang: P().lang, date: d.str, today: todayString(), kids: kids, kobe: true, track: Analytics.track,
-    visit: { from: plan.target - 30, to: plan.viewEnd } });   // 見る時間帯（着く30分前〜見終わり）の予報で考える
+  var visit = { from: plan.target - 30, to: plan.viewEnd };   // 見る時間帯（着く30分前〜見終わり）の予報で考える
+  mountWeatherFit(spot, d.str, visit);
+  GearPanel.mount({ spot: spot, lang: P().lang, date: d.str, today: todayString(), kids: kids, kobe: true, track: Analytics.track, visit: visit });
 }
 
 // 景色・交通・宿・店の出典をまとめる（同じURLは1回だけ）
@@ -804,6 +856,7 @@ function render() {
     var tab = parts[2] === 'food' ? 'food' : parts[2] === 'safety' ? 'safety' : 'trips';
     if (tab === 'food') renderFood(); else if (tab === 'safety') renderSafety(); else renderTrips();
     app.insertAdjacentHTML('beforeend', consentBanner());
+    if (KobeSafety.notify) KobeSafety.notify(app, tab === 'safety');
     return;
   }
   if (parts[1] === 'spot') renderSpot(decodeURIComponent(parts[2] || ''), parts[3]);
@@ -813,6 +866,7 @@ function render() {
   else if (!parts[1]) renderHome();
   else renderNotFound(parts[1]);
   app.insertAdjacentHTML('beforeend', consentBanner());
+  if (KobeSafety.notify) KobeSafety.notify(app, false);   // 神戸市に警報が出ていたら画面上部に知らせる（同じ内容は2回知らせない）
 }
 
 window.addEventListener('hashchange', function () { state.dateError = null; state.lastViewed = null; render(); window.scrollTo(0, 0); });
@@ -844,6 +898,7 @@ app.addEventListener('click', function (e) {
       return;
     case 'consent': Analytics.setConsent(value === 'yes'); break;
     case 'ai-run': runAi(value, el); return;
+    case 'safety-dismiss': KobeSafety.dismiss(app); Analytics.track('safety_alert_close'); return;
     case 'csv': downloadCsv(); return;
     case 'clear-events': Analytics.clear(); break;
     case 'kind': state.chat.kind = value; state.chat.step = 1; break;
@@ -925,3 +980,9 @@ setInterval(function () {
   nowFilter();
   if (JSON.stringify(state.now.res) !== before) { render(); window.scrollTo(0, y); }
 }, 60 * 1000);
+
+// 開いているあいだは10分ごとに安全情報を読み直し、新しい警報が出たら画面上部に知らせる（定期実行が data/safety.json を書く間隔に合わせる）
+setInterval(function () {
+  if (window.VF_REPORT_ONLY || !P().lang || !KobeSafety.notify || document.visibilityState !== 'visible') return;
+  KobeSafety.notify(app, /^#\/ai\/safety/.test(location.hash));
+}, 10 * 60 * 1000);

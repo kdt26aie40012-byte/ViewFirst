@@ -143,7 +143,13 @@
       zh: '候車時間以最長計算，無論搭哪一班都能準時抵達。',
       ja: '待ち時間は運行間隔いっぱいに見込んでいるので、どの便に乗っても間に合います。'
     },
-    kFareTotal: { en: 'One-way fare: {fare} (adult)', ko: '편도 요금: {fare} (성인)', zh: '單程票價：{fare}（成人）', ja: '片道運賃 {fare}（大人）' },
+    kFareTotal: { en: 'Total fare, one way (1 adult)', ko: '편도 요금 합계 (성인 1명)', zh: '單程票價合計（成人1位）', ja: '道のりの運賃の合計（片道・大人1人）' },
+    kFareNote: {
+      en: 'Some rides sell discounted round-trip tickets, so a round trip is not always twice this. Check round-trip and child fares on the official sites.',
+      ko: '왕복 할인권이 있는 교통편도 있어 왕복이 두 배가 되지는 않을 수 있습니다. 왕복·어린이 요금은 공식 사이트에서 확인하세요.',
+      zh: '部分交通有來回優惠票，來回不一定是兩倍。來回與兒童票價請至官方網站確認。',
+      ja: '往復割引のある乗り物もあるので、往復は2倍になるとは限りません。往復・子どもの運賃は公式サイトで確かめてください。'
+    },
     kNoServiceDay: { en: 'Not running on this day.', ko: '이날은 운행하지 않습니다.', zh: '當天停駛。', ja: 'この日は運休です。' },
     kBeforeFirst: {
       en: 'No service yet — the first one leaves at {first}.',
@@ -336,6 +342,29 @@
     },
     kByHotel: { en: 'Hotel sites opened', ko: '숙소 사이트 열람', zh: '開啟的住宿網站', ja: '開かれた宿の公式サイト' },
     kByLang: { en: 'By language', ko: '언어별', zh: '依語言', ja: '言語別' },
+    // 天気がその景色に適しているか（Open-Meteo の、見る時間帯の予報）
+    kWxTitle: { en: 'Weather for this view', ko: '이 풍경에 맞는 날씨인가', zh: '天氣是否適合這片風景', ja: 'この景色に天気は' },
+    kWxLoading: { en: 'Checking the forecast…', ko: '예보를 확인하는 중…', zh: '正在確認預報…', ja: '予報を確かめています…' },
+    kWxGood: { en: 'Good for this view', ko: '이 풍경에 적합', zh: '適合觀賞', ja: '適している' },
+    kWxBad: { en: 'Not good for this view ({why})', ko: '이 풍경에 적합하지 않음 ({why})', zh: '不適合觀賞（{why}）', ja: '適さない（{why}）' },
+    kWxBoth: { en: 'Not good outdoors ({why}) — you can still see it from {inside}', ko: '야외는 적합하지 않음 ({why}). {inside}에서는 볼 수 있습니다', zh: '不適合在戶外觀賞（{why}），但可從{inside}觀賞', ja: '屋外は適さない（{why}）。{inside}からは見られる' },
+    kWxIndoor: { en: 'Seen from indoors, so the weather does not matter', ko: '실내에서 보므로 날씨는 상관없습니다', zh: '在室內觀賞，不受天氣影響', ja: '屋内なので天気を気にしなくてよい' },
+    kWxPop: { en: 'Chance of rain {p}%.', ko: '강수 확률 {p}%.', zh: '降雨機率{p}%。', ja: '降水確率{p}%。' },
+    kWxFog: { en: 'Fog may hide the view.', ko: '안개로 잘 보이지 않을 수 있습니다.', zh: '可能因霧看不清楚。', ja: '霧で見えにくいかもしれない。' },
+    kWxCloud: { en: 'Overcast: the sunset may not show.', ko: '흐려서 석양이 보이지 않을 수 있습니다.', zh: '陰天，可能看不到夕陽。', ja: 'くもりで夕日が見えにくいかもしれない。' },
+    kWx_rain: { en: 'rain', ko: '비', zh: '雨', ja: '雨' },
+    kWx_snow: { en: 'snow', ko: '눈', zh: '雪', ja: '雪' },
+    kWx_thunder: { en: 'thunder', ko: '뇌우', zh: '雷', ja: '雷' },
+    kWx_wind: { en: 'strong wind', ko: '강풍', zh: '強風', ja: '強風' },
+    kWxWindRide: { en: 'Cable cars and ropeways may stop in strong wind.', ko: '강풍 시 케이블카·로프웨이가 멈출 수 있습니다.', zh: '強風時纜車可能停駛。', ja: '強風でケーブル・ロープウェーが止まることがある。' },
+    kWxDetail: {
+      en: 'Forecast {a}:00–{b}:00: {w}, rain chance up to {p}%, gusts up to {g} m/s (Open-Meteo)',
+      ko: '{a}시~{b}시 예보: {w}, 강수 확률 최고 {p}%, 순간 풍속 최대 {g}m/s (Open-Meteo)',
+      zh: '{a}點～{b}點預報：{w}，降雨機率最高{p}%，最大陣風{g}m/s（Open-Meteo）',
+      ja: '{a}時〜{b}時の予報：{w}、降水確率 最高{p}%、最大瞬間風速 {g}m/s（Open-Meteo）'
+    },
+    kWxRange: { en: 'No forecast yet (available up to 16 days ahead). Check again closer to the day.', ko: '아직 예보가 없습니다 (16일 앞까지). 가까워지면 다시 확인하세요.', zh: '尚無預報（最多16天內）。接近出發日時請再確認。', ja: '予報はまだ出ていません（16日先まで）。近くなったら確かめてください。' },
+    kWxError: { en: 'Could not get the forecast. Check the weather before you go.', ko: '예보를 가져오지 못했습니다. 출발 전에 날씨를 확인하세요.', zh: '無法取得預報，出發前請確認天氣。', ja: '予報を取得できませんでした。出かける前に天気を確かめてください。' },
     // 種類（神戸版で使う分類）
     kind_flowers: { en: 'Flowers & gardens', ko: '꽃·정원', zh: '花與庭園', ja: '花・庭園' },
     kind_history: { en: 'Historic streets', ko: '역사 거리', zh: '歷史街區', ja: '歴史の町並み' },

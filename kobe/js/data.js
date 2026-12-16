@@ -553,6 +553,9 @@ var DMO_SLOTS = [
 ];
 
 // ---------- 景色 ----------
+// setting：見る場所が屋外か屋内か（天気が景色に適しているかの判定に使う）
+//   'outdoor' 屋外 / 'indoor' 屋内 / 'both' 屋外と屋内の両方（indoorView に屋内で見られる場所）
+//   メリケンパーク：ポートタワーの屋上デッキは雨・強風で閉鎖、展望フロアは屋内（公式）。須磨浦：回転展望閣は屋内
 function R(hub, hubName, legs) { return { hub: hub, hubName: hubName, legs: legs }; }
 
 SPOTS.push(
@@ -563,6 +566,7 @@ SPOTS.push(
     photo: { file: '../assets/photos/kikuseidai.webp', title: 'Kobe Chuo and Suma at night', author: 'Laitr Keiows', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', page: 'https://commons.wikimedia.org/wiki/File:Kobe_Chuo_and_Suma_at_night.jpeg' },
     scene: 'night', lat: 34.7339, lng: 135.2067,
     kinds: ['night'], time: 'evening',
+    setting: 'outdoor',
     best: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1],
     bestText: N('1/12〜3/19 はケーブル・ロープウェーが運休。冬の月・水・木は最終が17:30と早く、掬星台にいられるのは日没前後の短い時間だけ。', 'The cable car and ropeway are closed Jan 12–Mar 19. On winter Mon/Wed/Thu the last ride down is 17:30, so you only get a short time around sunset.', '1/12~3/19는 케이블카·로프웨이 운휴. 겨울 월·수·목은 막차가 17:30으로 일러 일몰 전후 잠깐만 머물 수 있습니다.', '1/12～3/19纜車與空中纜車停駛。冬季週一、三、四末班為17:30，只能在日落前後短暫停留。'),
     summary: N('六甲山系でもっとも眺めがよいとされる掬星台から、大阪湾から神戸の街まで見渡す夜景。', 'From Kikuseidai, said to have the best view in the Rokko mountains, the lights stretch from Osaka Bay to central Kobe.', '롯코산계에서 가장 전망이 좋다는 기쿠세이다이에서 오사카만부터 고베 시내까지 내려다보는 야경.', '從被譽為六甲山系景色最佳的掬星台，眺望大阪灣到神戶市區的夜景。'),
@@ -595,6 +599,7 @@ SPOTS.push(
     photo: { file: 'assets/photos/rokko-night.webp', title: 'Night View from Mount Rokko 2008-02', author: 'Mugu-shisai', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', page: 'https://commons.wikimedia.org/wiki/File:Night_View_from_Mount_Rokko_2008-02.JPG' },
     scene: 'night', lat: 34.7636, lng: 135.2460,
     kinds: ['night'], time: 'evening',
+    setting: 'outdoor',
     best: [12, 1],
     bestText: N('12/5〜1/11 の土休日は、山上バスが20:45まで、ガーデンテラスが20時まで開き、六甲枝垂れの光のアート「オーロラ」（17〜20時、1,000円）も見られる。', 'On weekends and holidays from Dec 5 to Jan 11 the mountain bus runs until 20:45 and the Garden Terrace stays open until 20:00, with the “Aurora” light art at Rokko Shidare (17:00–20:00, ¥1,000).', '12/5~1/11 주말·공휴일에는 산조 버스가 20:45까지, 가든 테라스가 20시까지 운영하며 롯코 시다레의 빛 아트 \'오로라\'(17~20시, 1,000엔)도 볼 수 있습니다.', '12/5～1/11的週末假日，山上巴士營運至20:45、花園露台開放至20:00，還能欣賞六甲枝垂的光藝術「極光」（17～20時，1,000日圓）。'),
     summary: N('「1000万ドルの夜景」と呼ばれる六甲山から、明石海峡から大阪平野まで続く街の灯りを一望。', 'The “ten-million-dollar night view” from Mt. Rokko, with city lights running from the Akashi Strait to the Osaka plain.', '\'1000만 달러의 야경\'으로 불리는 롯코산에서 아카시 해협부터 오사카 평야까지 이어지는 불빛을 한눈에.', '從被稱為「千萬美元夜景」的六甲山，一覽明石海峽到大阪平原的燈火。'),
@@ -638,6 +643,7 @@ SPOTS.push(
     photo: { file: '../assets/photos/arima.webp', title: 'Arima Onsen Yumotozaka01s3200', author: '663highland', license: 'CC BY 2.5', licenseUrl: 'https://creativecommons.org/licenses/by/2.5', page: 'https://commons.wikimedia.org/wiki/File:Arima_Onsen_Yumotozaka01s3200.jpg' },
     scene: 'onsen', lat: 34.797, lng: 135.248,
     kinds: ['onsen', 'history'], time: 'evening',
+    setting: 'outdoor',
     best: [11, 12],
     bestText: N('11月は瑞宝寺公園の紅葉。11/28〜12/25 は金の湯の前にクリスマスツリーが毎晩ともる。', 'November brings autumn leaves at Zuihoji Park. From Nov 28 to Dec 25 a Christmas tree is lit every night in front of Kin-no-yu.', '11월은 즈이호지 공원의 단풍. 11/28~12/25에는 긴노유 앞에 크리스마스트리가 매일 밤 켜집니다.', '11月是瑞寶寺公園的紅葉。11/28～12/25金之湯前每晚點亮聖誕樹。'),
     summary: N('日本最古級の温泉街。赤褐色の「金泉」の外湯・金の湯のまわりで、湯けむりと夕暮れの路地を歩く。', 'One of Japan\'s oldest hot-spring towns. Stroll the dusky lanes around Kin-no-yu, the public bath with rust-colored “gold” water.', '일본 최고(最古)급 온천 마을. 적갈색 \'금천\'의 외탕 긴노유 주변의 해질녘 골목을 걷습니다.', '日本最古老等級的溫泉街。在赤褐色「金泉」外湯金之湯周邊，漫步黃昏的巷弄。'),
@@ -682,6 +688,7 @@ SPOTS.push(
     photo: { file: 'assets/photos/herb-garden-night.webp', title: 'Kobe Night View from Nunobiki Herb Garden', author: 'Tim Vickerman', license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain', page: 'https://commons.wikimedia.org/wiki/File:Kobe_Night_View_from_Nunobiki_Herb_Garden.jpg' },
     scene: 'night', lat: 34.7151, lng: 135.1923,
     kinds: ['night', 'flowers'], time: 'evening',
+    setting: 'outdoor',
     best: [5, 6, 7, 11, 12],
     bestText: N('12/11〜12/28 は毎日20:30までナイター営業。ローズは5月中旬〜6月下旬、ラベンダーは5月下旬〜7月上旬。', 'Open every night until 20:30 from Dec 11 to 28. Roses mid-May to late June, lavender late May to early July.', '12/11~12/28은 매일 20:30까지 야간 영업. 장미는 5월 중순~6월 하순, 라벤더는 5월 하순~7월 상순.', '12/11～12/28每天夜間營業至20:30。玫瑰5月中旬～6月下旬，薰衣草5月下旬～7月上旬。'),
     summary: N('新幹線の駅から5分のロープウェイで山上のハーブ園へ。光の回廊と、眼下に広がる神戸の街の灯り。', 'A ropeway 5 minutes from the bullet-train station climbs to hilltop herb gardens, with a corridor of lights and Kobe glittering below.', '신칸센 역에서 5분 거리의 로프웨이로 산 위 허브원으로. 빛의 회랑과 발아래 펼쳐지는 고베의 불빛.', '從新幹線車站步行5分鐘搭空中纜車上山到香草園，欣賞光之迴廊與腳下的神戶燈火。'),
@@ -726,6 +733,7 @@ SPOTS.push(
     photo: { file: '../assets/photos/nunobiki.webp', title: 'Odaki, from the Nunobiki Falls', author: 'Laitr Keiows', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', page: 'https://commons.wikimedia.org/wiki/File:Odaki,_from_the_Nunobiki_Falls.jpg' },
     scene: 'falls', lat: 34.7094, lng: 135.1939,
     kinds: ['nature'], time: 'day',
+    setting: 'outdoor',
     best: [11, 12],
     bestText: N('布引の紅葉は11月上旬〜12月上旬。', 'Autumn leaves at Nunobiki from early November to early December.', '누노비키의 단풍은 11월 상순~12월 상순.', '布引紅葉期為11月上旬～12月上旬。'),
     summary: N('新幹線の駅から歩いて15分。高さ約43mの雄滝は市内で最も高く、日本三大神滝の一つとされる。', 'Fifteen minutes on foot from the bullet-train station. Ondaki, about 43 m tall, is the highest waterfall in the city and one of Japan\'s three “sacred falls.”', '신칸센 역에서 걸어서 15분. 높이 약 43m의 온다키는 시내에서 가장 높으며 일본 3대 신폭포 중 하나로 꼽힙니다.', '從新幹線車站步行15分鐘。高約43公尺的雄瀑是市內最高的瀑布，被列為日本三大神瀑之一。'),
@@ -756,6 +764,7 @@ SPOTS.push(
     photo: { file: '../assets/photos/kitano.webp', title: 'Weathercock House Kobe Kitano Ijinkan 風見鶏の館（旧トーマス住宅）', author: 'Manish Prabhune', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0', page: 'https://commons.wikimedia.org/wiki/File:Weathercock_House_Kobe_Kitano_Ijinkan_%E9%A2%A8%E8%A6%8B%E9%B6%8F%E3%81%AE%E9%A4%A8%EF%BC%88%E6%97%A7%E3%83%88%E3%83%BC%E3%83%9E%E3%82%B9%E4%BD%8F%E5%AE%85%EF%BC%89.jpg' },
     scene: 'ijinkan', lat: 34.701, lng: 135.190,
     kinds: ['history'], time: 'day',
+    setting: 'outdoor',
     best: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     bestText: N('通年（公式に季節の見頃の記載はなし）。開館は9時なので、朝いちばんが静か。', 'All year (no official best season). Houses open at 9:00 — early morning is quietest.', '연중 (공식적인 계절 추천 시기 없음). 9시 개관이라 아침 일찍이 한적합니다.', '全年（官方未載明最佳季節）。9點開館，一早最清靜。'),
     summary: N('1868年の開港後、外国人が住んだ洋館が坂道に並ぶ。緑の外壁と風見鶏の館は北野のシンボル。', 'Western-style houses built for foreign residents after the port opened in 1868 line the hillside lanes. The Weathercock House is Kitano\'s symbol.', '1868년 개항 후 외국인이 살던 서양식 건물이 언덕길에 늘어서 있습니다. 풍향계의 집은 기타노의 상징.', '1868年開港後外國人居住的洋館沿坡道林立，風見雞館是北野的象徵。'),
@@ -793,6 +802,7 @@ SPOTS.push(
     photo: { file: '../assets/photos/meriken.webp', title: 'Meriken Park at night', author: 'Kakidai', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Meriken_Park_at_night.jpg' },
     scene: 'port', lat: 34.6826, lng: 135.1867,
     kinds: ['night', 'sea'], time: 'evening',
+    setting: 'both', indoorView: N('ポートタワーの展望フロア（屋内）', 'the Port Tower\'s indoor observation floors', '포트 타워 전망 플로어(실내)', '神戶港塔的室內展望樓層'),
     best: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     bestText: N('通年。毎晩18:15〜21:45の毎時15分・45分に光と音の演出「KOBE Night Mirage」。神戸ルミナリエは 2027/1/29〜2/7。', 'All year. “KOBE Night Mirage” light-and-sound shows at :15 and :45 every evening from 18:15 to 21:45. Kobe Luminarie runs Jan 29–Feb 7, 2027.', '연중. 매일 밤 18:15~21:45 매시 15분·45분에 빛과 소리의 연출 \'KOBE Night Mirage\'. 고베 루미나리에는 2027/1/29~2/7.', '全年。每晚18:15～21:45每小時15分、45分有光與聲音的演出「KOBE Night Mirage」。神戶光之祭典為2027/1/29～2/7。'),
     summary: N('2024年にリニューアルした赤いポートタワーの屋上デッキから、港と街の夜景を360度。', 'From the open-air rooftop deck of the red Port Tower, renovated in 2024, see the harbor and city lights all around.', '2024년에 리뉴얼한 붉은 포트 타워의 옥상 데크에서 항구와 도시의 야경을 360도로.', '從2024年翻新的紅色神戶港塔屋頂露台，360度欣賞港口與城市夜景。'),
@@ -832,6 +842,7 @@ SPOTS.push(
     photo: { file: 'assets/photos/harborland.webp', title: 'Kobe\'s Harborland, Hyogo, Japan -- Night View of Mosaic Ferris Wheel', author: 'Brett Fagan', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en', page: 'https://commons.wikimedia.org/wiki/File:Kobe%27s_Harborland,_Hyogo,_Japan_--_Night_View_of_Mosaic_Ferris_Wheel.jpg' },
     scene: 'port', lat: 34.6796, lng: 135.1846,
     kinds: ['sea', 'night'], time: 'evening',
+    setting: 'outdoor',
     best: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     bestText: N('通年（公式に見頃の記載はなし）。日没後、モザイク大観覧車が約12万個のLEDで光る。旅程は、空が暗くなって明かりが映える日没の約30分後に着くように組んでいる。', 'All year (no official best season). After sunset the Mosaic Ferris wheel lights up with about 120,000 LEDs. The plan has you arrive about 30 minutes after sunset, once the sky is dark and the lights stand out.', '연중 (공식 추천 시기 없음). 일몰 후 모자이크 대관람차가 약 12만 개의 LED로 빛납니다. 일정은 하늘이 어두워져 불빛이 돋보이는 일몰 약 30분 후에 도착하도록 짰습니다.', '全年（官方未載明最佳季節）。日落後Mosaic大摩天輪以約12萬顆LED點亮。行程安排在天色變暗、燈光最醒目的日落約30分鐘後抵達。'),
     summary: N('海に面したモール umie MOSAIC のデッキから、光るモザイク大観覧車とポートタワー、水面に映る港の明かりを見る。観覧車は約10分で一周し、乗れば上から港の夜景も見渡せる。', 'From the waterfront deck of umie MOSAIC, see the glowing Mosaic Ferris wheel, Port Tower and the harbor lights reflected on the water. The wheel takes about 10 minutes per turn — ride it for a view over the night harbor.', '바다에 면한 umie MOSAIC의 데크에서 빛나는 모자이크 대관람차와 포트 타워, 수면에 비치는 항구의 불빛을 봅니다. 관람차는 약 10분에 한 바퀴로, 타면 위에서 항구의 야경도 내려다볼 수 있습니다.', '從面海的umie MOSAIC露台，欣賞發光的Mosaic大摩天輪、神戶塔與倒映在水面的港口燈光。摩天輪轉一圈約10分鐘，搭乘還能從高處俯瞰港口夜景。'),
@@ -868,6 +879,7 @@ SPOTS.push(
     photo: { file: 'assets/photos/nankinmachi.webp', title: 'Kobe Nankinmachi at night', author: 'Laitr Keiows', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', page: 'https://commons.wikimedia.org/wiki/File:Kobe_Nankinmachi_at_night.jpg' },
     scene: 'port', lat: 34.688, lng: 135.188,
     kinds: ['history', 'night'], time: 'evening',
+    setting: 'outdoor',
     best: [11, 12],
     bestText: N('ランターンフェア 2026/11/28〜12/25、16時ごろ〜22時ごろ点灯。中国提灯400個以上。', 'Lantern Fair Nov 28–Dec 25, 2026, lit from about 16:00 to 22:00, with more than 400 Chinese lanterns.', '랜턴 페어 2026/11/28~12/25, 16시경~22시경 점등. 중국 등롱 400개 이상.', '燈籠節2026/11/28～12/25，約16點至22點點燈，中國燈籠400個以上。'),
     summary: N('横浜・長崎と並ぶ日本三大中華街。冬は提灯の灯りの下で食べ歩き。', 'One of Japan\'s three great Chinatowns, alongside Yokohama and Nagasaki. In winter, eat your way along streets lit by lanterns.', '요코하마·나가사키와 함께 일본 3대 차이나타운. 겨울에는 등롱 불빛 아래에서 먹거리 산책.', '與橫濱、長崎並列日本三大中華街。冬天在燈籠下邊走邊吃。'),
@@ -898,6 +910,7 @@ SPOTS.push(
     photo: { file: 'assets/photos/sumaura-view.webp', title: 'Sumaura sanjo amusement park05 1920', author: '663highland', license: 'CC BY 2.5', licenseUrl: 'https://creativecommons.org/licenses/by/2.5', page: 'https://commons.wikimedia.org/wiki/File:Sumaura_sanjo_amusement_park05_1920.jpg' },
     scene: 'coast', lat: 34.6419, lng: 135.0942,
     kinds: ['sea'], time: 'evening',
+    setting: 'both', indoorView: N('回転展望閣の中（3階の喫茶室）', 'inside the revolving observatory (3F café)', '회전 전망각 안(3층 찻집)', '旋轉展望閣內（3樓咖啡廳）'),
     best: [11, 12, 1],
     bestText: N('営業は17時まで。夕日を見られるのは、日没が早い11〜1月ごろだけ（営業時間と日没時刻から計算）。', 'Open until 17:00, so you can only catch the sunset around November to January, when the sun sets early (worked out from opening hours and sunset times).', '영업은 17시까지. 석양을 볼 수 있는 것은 일몰이 이른 11~1월경뿐입니다 (영업시간과 일몰 시각으로 계산).', '營業至17點，只有日落較早的11～1月左右才看得到夕陽（依營業時間與日落時間推算）。'),
     summary: N('ロープウェイと、ベルトコンベアで上る「カーレーター」で山上へ。回転展望閣から明石海峡と須磨の海を見渡す。', 'Ride a ropeway and the “Carator” conveyor-belt car up the hill, then look over the Akashi Strait and Suma\'s sea from the revolving observatory.', '로프웨이와 벨트 컨베이어로 오르는 \'카레이터\'로 산 위로. 회전 전망각에서 아카시 해협과 스마 바다를 내려다봅니다.', '搭空中纜車與輸送帶式的「Carator」上山，從旋轉展望閣眺望明石海峽與須磨海。'),
@@ -934,6 +947,7 @@ SPOTS.push(
     photo: { file: 'assets/photos/maiko-bridge-night.webp', title: 'Akashi Kaikyo Bridge Maiko Hyogo Japan (19175872663)', author: 'Stingy Scoundrel from Osaka, Japan', license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain', page: 'https://commons.wikimedia.org/wiki/File:Akashi_Kaikyo_Bridge_Maiko_Hyogo_Japan_(19175872663).jpg' },
     scene: 'coast', lat: 34.6317, lng: 135.0356,
     kinds: ['sea', 'night'], time: 'evening',
+    setting: 'outdoor',
     best: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     bestText: N('通年。ライトアップは日没〜23時（土日祝は24時）、毎正時に虹、毎時30分に宝石のパターン。12/19〜25はクリスマス用のプログラム。', 'All year. Lit from sunset to 23:00 (24:00 on weekends and holidays), with a rainbow pattern on the hour and a jewel pattern at half past. Christmas program Dec 19–25.', '연중. 라이트업은 일몰~23시 (주말·공휴일 24시), 매 정시 무지개, 매시 30분 보석 패턴. 12/19~25는 크리스마스 프로그램.', '全年。點燈為日落～23點（週末假日至24點），整點彩虹、半點寶石圖案。12/19～25為聖誕節目。'),
     summary: N('世界有数のつり橋のたもとから、淡路島に沈む夕日と、色を変えて光る橋を見る。', 'From the foot of one of the world\'s longest suspension bridges, watch the sun set behind Awaji Island and the bridge light up in changing colors.', '세계 유수의 현수교 기슭에서 아와지섬으로 지는 석양과 색을 바꾸며 빛나는 다리를 봅니다.', '在世界級吊橋橋墩旁，欣賞沉入淡路島的夕陽與變換色彩的大橋。'),
@@ -966,6 +980,7 @@ SPOTS.push(
     photo: { file: 'assets/photos/suma-rikyu-garden.webp', title: 'Kobe Suma Rikyu Park20n4592', author: '663highland', license: 'CC BY 2.5', licenseUrl: 'https://creativecommons.org/licenses/by/2.5', page: 'https://commons.wikimedia.org/wiki/File:Kobe_Suma_Rikyu_Park20n4592.jpg' },
     scene: 'flowers', lat: 34.659, lng: 135.122,
     kinds: ['flowers'], time: 'day',
+    setting: 'outdoor',
     best: [5, 6, 10, 11],
     bestText: N('春は5月初旬〜6月上旬、秋は10月下旬〜12月上旬。最大約300種・4,000株。', 'Spring: early May to early June. Autumn: late October to early December. Up to about 300 varieties and 4,000 bushes.', '봄은 5월 초순~6월 상순, 가을은 10월 하순~12월 상순. 최대 약 300종·4,000그루.', '春季5月初～6月上旬，秋季10月下旬～12月上旬。最多約300種、4,000株。'),
     summary: N('皇室の別荘の跡につくられた公園の「王侯貴族のバラ園」。噴水と幾何学模様の庭にバラが咲く。', 'The “Royal Rose Garden” in a park built on the site of a former imperial villa, with fountains and geometric beds of roses.', '황실 별장 터에 만든 공원의 \'왕후 귀족의 장미원\'. 분수와 기하학 무늬 정원에 장미가 핍니다.', '建於皇室別墅舊址的公園「王侯貴族玫瑰園」，噴泉與幾何圖形的庭園中玫瑰盛開。'),

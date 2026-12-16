@@ -322,16 +322,20 @@ function spotSeasons(spot) {
   }).map(function (se) { return se.id; });
 }
 
+var TIMES = ['dawn', 'day', 'evening'];
+var BROWSE_MODES = ['season', 'kind', 'time'];
 function browseState() {
   var p = P();
-  var mode = p.browse === 'kind' ? 'kind' : 'season';
-  var ids = mode === 'kind' ? KINDS : SEASONS.map(function (se) { return se.id; });
+  var mode = BROWSE_MODES.indexOf(p.browse) !== -1 ? p.browse : 'season';
+  var ids = mode === 'kind' ? KINDS : mode === 'time' ? TIMES : SEASONS.map(function (se) { return se.id; });
   return { mode: mode, category: ids.indexOf(p.category) !== -1 ? p.category : 'all', ids: ids, inSeasonOnly: !!p.inSeasonOnly, nowOnly: !!p.nowOnly };
 }
 
 function inCategory(spot, b) {
   if (b.category === 'all') return true;
-  return b.mode === 'kind' ? spot.kinds.indexOf(b.category) !== -1 : spotSeasons(spot).indexOf(b.category) !== -1;
+  if (b.mode === 'kind') return spot.kinds.indexOf(b.category) !== -1;
+  if (b.mode === 'time') return spot.time === b.category;
+  return spotSeasons(spot).indexOf(b.category) !== -1;
 }
 
 // ---------- 今の時間に合わせる ----------
@@ -383,7 +387,7 @@ function renderHome() {
     if (nowRes) return (nowRes[x.id].wait - nowRes[y.id].wait) || (nowRes[x.id].end - nowRes[y.id].end);
     return (inSeason(y, month) ? 1 : 0) - (inSeason(x, month) ? 1 : 0);
   });
-  var label = function (id) { return id === 'all' ? t('allViews') : t((b.mode === 'kind' ? 'kind_' : 'season_') + id); };
+  var label = function (id) { return id === 'all' ? t('allViews') : t({ kind: 'kind_', time: 'time_', season: 'season_' }[b.mode] + id); };
   app.innerHTML =
     header(false) +
     '<main class="wrap">' +
@@ -396,8 +400,8 @@ function renderHome() {
     (b.nowOnly ? '<p class="muted small now-note">🕒 ' + esc(t('nowNote', { t: formatMinutes(state.now.at), d: state.date.slice(5).replace('-', '/') })) + '</p>' : '') +
     '</section>' +
     '<div class="segmented" role="group">' +
-    ['season', 'kind'].map(function (m) {
-      return '<button type="button" class="seg' + (m === b.mode ? ' active' : '') + '" aria-pressed="' + (m === b.mode) + '" data-action="browse" data-value="' + m + '">' + t(m === 'kind' ? 'browseKind' : 'browseSeason') + '</button>';
+    BROWSE_MODES.map(function (m) {
+      return '<button type="button" class="seg' + (m === b.mode ? ' active' : '') + '" aria-pressed="' + (m === b.mode) + '" data-action="browse" data-value="' + m + '">' + t({ kind: 'browseKind', time: 'browseTime', season: 'browseSeason' }[m]) + '</button>';
     }).join('') + '</div>' +
     '<div class="tabs" role="tablist">' +
     ['all'].concat(b.ids).map(function (id) {

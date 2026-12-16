@@ -244,6 +244,7 @@ var STRINGS = {
   regionTitle: { en: 'Views across Japan', ko: '일본 전국의 풍경', zh: '日本全國的絕景', ja: '日本全国の景色' },
   browseSeason: { en: 'By season', ko: '계절별', zh: '依季節', ja: '季節で探す' },
   browseKind: { en: 'By type of view', ko: '풍경 종류별', zh: '依景色類型', ja: '景色の種類で探す' },
+  browseTime: { en: 'By time of day', ko: '시간대별', zh: '依時段', ja: '時間帯で探す' },
   allViews: { en: 'All', ko: '전체', zh: '全部', ja: 'すべて' },
   season_spring: { en: 'Spring', ko: '봄', zh: '春', ja: '春' },
   season_summer: { en: 'Summer', ko: '여름', zh: '夏', ja: '夏' },
