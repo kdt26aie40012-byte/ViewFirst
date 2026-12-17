@@ -254,7 +254,7 @@ var STRINGS = {
   inSeasonOnly: { en: 'Only views in season on my travel date', ko: '여행일에 제철인 풍경만', zh: '只顯示旅行日當季的景色', ja: '旅行日に見頃の景色だけ' },
   nowOnly: { en: 'Match the time now', ko: '지금 시간에 맞추기', zh: '配合現在時間', ja: '今の時間に合わせる' },
   aiNav: { en: 'AI assistant', ko: 'AI 어시스턴트', zh: 'AI助理', ja: 'AIアシスタント' },
-  aiLead: { en: 'An AI that runs on this device helps with your saved trips and food card (nothing you enter is sent out). Trips and the Japanese card sentences are shown as they are; the AI only explains them.', ko: '이 기기 안에서 작동하는 AI가 저장한 일정과 식사 카드를 돕습니다 (입력 내용은 외부로 보내지 않습니다). 일정과 카드의 일본어 문장은 그대로 보여 주고 AI는 설명만 맡습니다.', zh: '在此裝置內執行的AI協助您處理已儲存的行程與飲食卡（輸入內容不會外傳）。行程與卡片上的日文句子會照原樣顯示，AI只負責說明。', ja: 'この端末の中で動くAIが、保存した旅程と食事カードを手伝います（入力は外に送りません）。旅程とカードの日本語の文はそのまま表示し、AIは説明だけを受け持ちます。' },
+  aiLead: { en: 'Your saved trips and food card in one place (nothing you enter is sent out). Trips and the Japanese card sentences are shown as they are, without AI explanations, because the AI still made mistakes in our tests.', ko: '저장한 일정과 식사 카드를 한곳에 모았습니다 (입력 내용은 외부로 보내지 않습니다). 일정과 카드의 일본어 문장은 그대로 보여 줍니다. 시험에서 AI가 여전히 틀린 내용을 써서 AI 설명은 붙이지 않습니다.', zh: '已儲存的行程與飲食卡集中在此（輸入內容不會外傳）。行程與卡片上的日文句子照原樣顯示。由於測試中AI仍會寫錯，因此不附AI說明。', ja: '保存した旅程と食事カードをまとめています（入力は外に送りません）。旅程とカードの日本語の文はそのまま表示します。試験でAIの説明にまちがいが残ったため、AIの説明は付けていません。' },
   aiTrips: { en: 'Ask the AI for tips on my trips', ko: 'AI에게 일정 팁 듣기', zh: '請AI提供行程提醒', ja: 'AIに旅程の注意やコツを聞く' },
   aiFood: { en: 'Ask the AI how to use the food card', ko: 'AI에게 식사 카드 사용법 듣기', zh: '請AI說明飲食卡用法', ja: 'AIに食事カードの使い方を説明してもらう' },
   aiModel: { en: 'The AI model downloads once ({size}).', ko: 'AI 모델은 처음 한 번만 내려받습니다 ({size}).', zh: '首次需下載AI模型（{size}）。', ja: '初回だけAIのモデルをダウンロードします（{size}）。' },

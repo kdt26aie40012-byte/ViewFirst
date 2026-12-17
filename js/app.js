@@ -643,7 +643,6 @@ function renderFood() {
         '<div class="actions"><button type="button" class="primary" data-action="save-card">🖼 ' + t('saveImage') + '</button></div>' +
         '<div id="card-image" class="card-image" hidden></div>'
       : '<p class="panel muted">' + t('noneSelected') + '</p>') +
-    aiPanel('food') +
     '</main>';
 }
 
@@ -740,7 +739,9 @@ function saveCardImage() {
 
 // ---------- AIアシスタント（保存した旅程・食事カード） ----------
 // 神戸版（kobe/js/app.js）と同じ作り。中身（旅程・食事カードの決まった日本語の文）はこれまでどおりで、
-// AI（gear/gear-llm.js。この端末の中で動く）は見る人の言語で説明するだけ。全国版には安全情報のタブは無い
+// AI（gear/gear-llm.js。この端末の中で動く）の説明は出さない（2026-12-17。神戸版の試験で、小さい AI が決まりを足しても
+// 運休の無い施設を「運営していない」、食事カードを「読み上げる」と書いたため）。aiPanel・aiFacts・AI_ROLE・runAi は、
+// より確かな AI にしたときのために残す。全国版には安全情報のタブは無い
 var AI_TABS = [['trips', '★', 'myTrips'], ['food', '🍽', 'dietNav']];
 function aiTabs(active) {
   return '<section class="panel intro ai-hub"><h1 class="detail-title">🤖 ' + t('aiNav') + '</h1>' +
@@ -807,7 +808,6 @@ function renderTrips() {
             '<button type="button" class="ghost" data-action="remove-trip" data-value="' + trip.id + '">' + t('remove') + '</button></li>';
         }).join('') + '</ul>'
       : '<p class="panel muted">' + t('noTrips') + '</p>') +
-    aiPanel('trips') +
     tripAds() +
     '</main>';
 }

@@ -782,13 +782,14 @@ function renderFood() {
           return '<p class="ja" lang="ja">' + esc(c.ja) + '</p>' + (P().lang === 'ja' ? '' : '<p class="meaning">' + t('meaning') + ': ' + esc(c.meaning) + '</p>');
         }).join('<hr>') + '</section>'
       : '<p class="panel muted">' + t('noneSelected') + '</p>') +
-    aiPanel('food') +
     '</main>';
 }
 
 // ---------- AIアシスタント（保存した旅程・食事カード・安全情報） ----------
-// 中身（旅程の計算・食事カードの決まった日本語の文・公式の安全情報）はこれまでどおりルールと公式情報で出し、
-// AI（../gear/gear-llm.js。この端末の中で動く）はそれをもとに見る人の言語で説明するだけ
+// 中身（旅程の計算・食事カードの決まった日本語の文・公式の安全情報）はルールと公式情報で出す。
+// AI（../gear/gear-llm.js。この端末の中で動く）の説明は、どのタブにも出さない（安全情報は 2026-12-16、旅程・食事カードは 2026-12-17）：
+// 端末の中の小さい AI で試したところ、決まりを足しても韓国語の旅程で運休の無い布引ハーブ園を「運営していない」、
+// 中国語の食事カードで「読み上げる」と書いたため。aiPanel・aiFacts・AI_ROLE・runAi は、より確かな AI にしたときのために残す
 var AI_TABS = [['safety', '⚠', 'kSafetyNav'], ['consult', '🙋', 'kAiConsultTab'], ['plan', '💬', 'kAiPlanTab'], ['trips', '★', 'myTrips'], ['food', '🍽', 'dietNav']];
 function aiTabs(active) {
   return '<section class="panel intro ai-hub"><h1 class="detail-title">🤖 ' + t('kAiNav') + '</h1>' +
@@ -893,7 +894,6 @@ function renderTrips() {
       ? '<ul class="trips">' + trips.map(function (trip) { return tripItem(trip, false); }).join('') + '</ul>'
       : '<p class="panel muted">' + t('noTrips') + '</p>') +
     (past.length ? '<h3 class="trips-past-title">' + t('kPastTrips') + '</h3><ul class="trips">' + past.map(function (trip) { return tripItem(trip, true); }).join('') + '</ul>' : '') +
-    aiPanel('trips') +
     '<div class="grid trip-slots">' + dmoSlot(1) + dmoSlot(2) + '</div>' +
     '</main>';
 }

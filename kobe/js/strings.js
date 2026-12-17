@@ -29,10 +29,10 @@
     },
     kAiNav: { en: 'AI assistant', ko: 'AI 어시스턴트', zh: 'AI助理', ja: 'AIアシスタント' },
     kAiLead: {
-      en: 'An AI that runs on this device helps with your saved trips and food card (nothing you enter is sent out). Plans and the Japanese card sentences are shown as they are; the AI only explains them. Safety information is official information shown as it is, without AI explanations.',
-      ko: '이 기기 안에서 작동하는 AI가 저장한 일정·식사 카드를 돕습니다 (입력 내용은 외부로 보내지 않습니다). 일정 계산·카드의 일본어 문장은 그대로 보여 주고 AI는 설명만 맡습니다. 안전 정보는 공식 정보를 그대로 보여 주며 AI 설명은 붙이지 않습니다.',
-      zh: '在此裝置內執行的AI協助您處理已儲存的行程與飲食卡（輸入內容不會外傳）。行程計算與卡片上的日文句子會照原樣顯示，AI只負責說明。安全資訊直接顯示官方資訊，不附AI說明。',
-      ja: 'この端末の中で動くAIが、保存した旅程・食事カードを手伝います（入力は外に送りません）。旅程の計算・カードの日本語の文はそのまま表示し、AIは説明だけを受け持ちます。安全情報は公式の情報をそのまま表示し、AIの説明は付けません。'
+      en: 'Your saved trips, food card and safety information in one place (nothing you enter is sent out). Trip times, the Japanese card sentences and safety information are shown as calculated by fixed rules or as published officially. They come without AI explanations, because the AI still made mistakes in our tests.',
+      ko: '저장한 일정·식사 카드·안전 정보를 한곳에 모았습니다 (입력 내용은 외부로 보내지 않습니다). 일정의 시각·카드의 일본어 문장·안전 정보는 정해진 계산과 공식 정보를 그대로 보여 줍니다. 시험에서 AI가 여전히 틀린 내용을 써서 AI 설명은 붙이지 않습니다.',
+      zh: '已儲存的行程、飲食卡與安全資訊集中在此（輸入內容不會外傳）。行程時刻、卡片上的日文句子與安全資訊，照固定規則的計算與官方資訊原樣顯示。由於測試中AI仍會寫錯，因此不附AI說明。',
+      ja: '保存した旅程・食事カード・安全情報をまとめています（入力は外に送りません）。旅程の時刻・カードの日本語の文・安全情報は、決まった計算と公式の情報をそのまま表示します。試験でAIの説明にまちがいが残ったため、AIの説明は付けていません。'
     },
     kAskBubble: { en: 'Ask me!', ko: '상담해요!', zh: '問我吧！', ja: '相談してね！' },
     kToday: { en: 'Today', ko: '오늘', zh: '今天', ja: '今日' },
