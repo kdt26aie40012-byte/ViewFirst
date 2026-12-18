@@ -1,111 +1,57 @@
 {
- "fetchedAt": "2026-12-18T10:12:16+09:00",
+ "fetchedAt": "2026-12-18T11:02:40+09:00",
  "warnings": {
   "ok": true,
   "error": null,
-  "reportDatetime": "2026-12-18T10:05:00+09:00",
+  "reportDatetime": "2026-12-18T10:58:00+09:00",
   "infoType": "発表",
   "headline": "北部では、強風や高波に注意してください。",
-  "url": "https://www.data.jma.go.jp/developer/xml/data/20261218010554_0_VPWW54_280000.xml",
+  "url": "https://www.data.jma.go.jp/developer/xml/data/20261218015816_0_VPWW54_280000.xml",
   "wards": [
    {
     "code": "2810100",
     "name": "神戸市東灘区",
-    "kinds": [
-     {
-      "name": "濃霧注意報",
-      "status": "解除",
-      "active": false
-     }
-    ]
+    "kinds": []
    },
    {
     "code": "2810200",
     "name": "神戸市灘区",
-    "kinds": [
-     {
-      "name": "濃霧注意報",
-      "status": "解除",
-      "active": false
-     }
-    ]
+    "kinds": []
    },
    {
     "code": "2810500",
     "name": "神戸市兵庫区",
-    "kinds": [
-     {
-      "name": "濃霧注意報",
-      "status": "解除",
-      "active": false
-     }
-    ]
+    "kinds": []
    },
    {
     "code": "2810600",
     "name": "神戸市長田区",
-    "kinds": [
-     {
-      "name": "濃霧注意報",
-      "status": "解除",
-      "active": false
-     }
-    ]
+    "kinds": []
    },
    {
     "code": "2810700",
     "name": "神戸市須磨区",
-    "kinds": [
-     {
-      "name": "濃霧注意報",
-      "status": "解除",
-      "active": false
-     }
-    ]
+    "kinds": []
    },
    {
     "code": "2810800",
     "name": "神戸市垂水区",
-    "kinds": [
-     {
-      "name": "濃霧注意報",
-      "status": "解除",
-      "active": false
-     }
-    ]
+    "kinds": []
    },
    {
     "code": "2810900",
     "name": "神戸市北区",
-    "kinds": [
-     {
-      "name": "濃霧注意報",
-      "status": "解除",
-      "active": false
-     }
-    ]
+    "kinds": []
    },
    {
     "code": "2811000",
     "name": "神戸市中央区",
-    "kinds": [
-     {
-      "name": "濃霧注意報",
-      "status": "解除",
-      "active": false
-     }
-    ]
+    "kinds": []
    },
    {
     "code": "2811100",
     "name": "神戸市西区",
-    "kinds": [
-     {
-      "name": "濃霧注意報",
-      "status": "解除",
-      "active": false
-     }
-    ]
+    "kinds": []
    }
   ]
  },
