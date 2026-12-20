@@ -1,12 +1,12 @@
 {
- "fetchedAt": "2026-12-20T16:26:37+09:00",
+ "fetchedAt": "2026-12-20T17:07:10+09:00",
  "warnings": {
   "ok": true,
   "error": null,
-  "reportDatetime": "2026-12-20T15:25:00+09:00",
+  "reportDatetime": "2026-12-20T16:58:00+09:00",
   "infoType": "発表",
   "headline": "北部では、強風や高波に注意してください。",
-  "url": "https://www.data.jma.go.jp/developer/xml/data/20261220062533_0_VPWW54_280000.xml",
+  "url": "https://www.data.jma.go.jp/developer/xml/data/20261220075811_0_VPWW54_280000.xml",
   "wards": [
    {
     "code": "2810100",
