@@ -1,64 +1,64 @@
 {
- "fetchedAt": "2026-12-21T14:10:01+09:00",
+ "fetchedAt": "2026-12-21T14:50:05+09:00",
  "warnings": {
-  "ok": false,
-  "error": "HTTPError: HTTP Error 404: Not Found",
-  "lastGood": {
-   "reportDatetime": "2026-12-21T04:10:00+09:00",
-   "headline": "注意報を解除します。",
-   "url": "https://www.data.jma.go.jp/developer/xml/data/20261220191015_0_VPWW54_280000.xml",
-   "wards": [
-    {
-     "code": "2810100",
-     "name": "神戸市東灘区",
-     "kinds": []
-    },
-    {
-     "code": "2810200",
-     "name": "神戸市灘区",
-     "kinds": []
-    },
-    {
-     "code": "2810500",
-     "name": "神戸市兵庫区",
-     "kinds": []
-    },
-    {
-     "code": "2810600",
-     "name": "神戸市長田区",
-     "kinds": []
-    },
-    {
-     "code": "2810700",
-     "name": "神戸市須磨区",
-     "kinds": []
-    },
-    {
-     "code": "2810800",
-     "name": "神戸市垂水区",
-     "kinds": []
-    },
-    {
-     "code": "2810900",
-     "name": "神戸市北区",
-     "kinds": []
-    },
-    {
-     "code": "2811000",
-     "name": "神戸市中央区",
-     "kinds": []
-    },
-    {
-     "code": "2811100",
-     "name": "神戸市西区",
-     "kinds": []
-    }
-   ]
-  }
+  "ok": true,
+  "error": null,
+  "reportDatetime": "2026-12-21T04:10:00+09:00",
+  "infoType": "発表",
+  "headline": "注意報を解除します。",
+  "url": "https://www.data.jma.go.jp/developer/xml/data/20261220191015_0_VPWW54_280000.xml",
+  "wards": [
+   {
+    "code": "2810100",
+    "name": "神戸市東灘区",
+    "kinds": []
+   },
+   {
+    "code": "2810200",
+    "name": "神戸市灘区",
+    "kinds": []
+   },
+   {
+    "code": "2810500",
+    "name": "神戸市兵庫区",
+    "kinds": []
+   },
+   {
+    "code": "2810600",
+    "name": "神戸市長田区",
+    "kinds": []
+   },
+   {
+    "code": "2810700",
+    "name": "神戸市須磨区",
+    "kinds": []
+   },
+   {
+    "code": "2810800",
+    "name": "神戸市垂水区",
+    "kinds": []
+   },
+   {
+    "code": "2810900",
+    "name": "神戸市北区",
+    "kinds": []
+   },
+   {
+    "code": "2811000",
+    "name": "神戸市中央区",
+    "kinds": []
+   },
+   {
+    "code": "2811100",
+    "name": "神戸市西区",
+    "kinds": []
+   }
+  ]
  },
  "wbgt": {
-  "ok": false,
-  "error": "HTTPError: HTTP Error 403: Forbidden"
+  "ok": true,
+  "status": "out_of_period",
+  "lastIssued": "2026-10-22T00:25+09:00"
  },
  "sources": {
   "warnings": "気象庁 防災情報XML（https://xml.kishou.go.jp/xmlpull.html）",
