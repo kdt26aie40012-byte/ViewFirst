@@ -1,12 +1,12 @@
 {
- "fetchedAt": "2026-12-26T21:18:30+09:00",
+ "fetchedAt": "2026-12-26T21:48:34+09:00",
  "warnings": {
   "ok": true,
   "error": null,
-  "reportDatetime": "2026-12-26T16:58:00+09:00",
+  "reportDatetime": "2026-12-26T21:41:00+09:00",
   "infoType": "発表",
-  "headline": "兵庫県では、大雪に警戒してください。北部では、高波に警戒してください。",
-  "url": "https://www.data.jma.go.jp/developer/xml/data/20261226075825_0_VPWW54_280000.xml",
+  "headline": "北部では、大雪や高波に警戒してください。",
+  "url": "https://www.data.jma.go.jp/developer/xml/data/20261226124116_0_VPWW54_280000.xml",
   "wards": [
    {
     "code": "2810100",
@@ -14,17 +14,22 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "風雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "雷注意報",
       "status": "継続",
+      "active": true
+     },
+     {
+      "name": "強風注意報",
+      "status": "発表",
       "active": true
      },
      {
@@ -34,8 +39,8 @@
      },
      {
       "name": "着雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      }
     ]
    },
@@ -45,17 +50,22 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "風雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "雷注意報",
       "status": "継続",
+      "active": true
+     },
+     {
+      "name": "強風注意報",
+      "status": "発表",
       "active": true
      },
      {
@@ -65,8 +75,8 @@
      },
      {
       "name": "着雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      }
     ]
    },
@@ -76,17 +86,22 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "風雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "雷注意報",
       "status": "継続",
+      "active": true
+     },
+     {
+      "name": "強風注意報",
+      "status": "発表",
       "active": true
      },
      {
@@ -96,8 +111,8 @@
      },
      {
       "name": "着雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      }
     ]
    },
@@ -107,17 +122,22 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "風雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "雷注意報",
       "status": "継続",
+      "active": true
+     },
+     {
+      "name": "強風注意報",
+      "status": "発表",
       "active": true
      },
      {
@@ -127,8 +147,8 @@
      },
      {
       "name": "着雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      }
     ]
    },
@@ -138,17 +158,22 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "風雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "雷注意報",
       "status": "継続",
+      "active": true
+     },
+     {
+      "name": "強風注意報",
+      "status": "発表",
       "active": true
      },
      {
@@ -158,8 +183,8 @@
      },
      {
       "name": "着雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      }
     ]
    },
@@ -169,17 +194,22 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "風雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "雷注意報",
       "status": "継続",
+      "active": true
+     },
+     {
+      "name": "強風注意報",
+      "status": "発表",
       "active": true
      },
      {
@@ -189,8 +219,8 @@
      },
      {
       "name": "着雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      }
     ]
    },
@@ -200,13 +230,13 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "風雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "雷注意報",
@@ -214,9 +244,14 @@
       "active": true
      },
      {
-      "name": "着雪注意報",
-      "status": "継続",
+      "name": "強風注意報",
+      "status": "発表",
       "active": true
+     },
+     {
+      "name": "着雪注意報",
+      "status": "解除",
+      "active": false
      }
     ]
    },
@@ -226,17 +261,22 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "風雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "雷注意報",
       "status": "継続",
+      "active": true
+     },
+     {
+      "name": "強風注意報",
+      "status": "発表",
       "active": true
      },
      {
@@ -246,8 +286,8 @@
      },
      {
       "name": "着雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      }
     ]
    },
@@ -257,13 +297,13 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "風雪注意報",
-      "status": "継続",
-      "active": true
+      "status": "解除",
+      "active": false
      },
      {
       "name": "雷注意報",
@@ -271,9 +311,14 @@
       "active": true
      },
      {
-      "name": "着雪注意報",
-      "status": "継続",
+      "name": "強風注意報",
+      "status": "発表",
       "active": true
+     },
+     {
+      "name": "着雪注意報",
+      "status": "解除",
+      "active": false
      }
     ]
    }
