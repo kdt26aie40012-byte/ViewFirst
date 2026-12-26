@@ -1,27 +1,17 @@
 {
- "fetchedAt": "2026-12-26T22:39:14+09:00",
+ "fetchedAt": "2026-12-26T23:09:17+09:00",
  "warnings": {
   "ok": true,
   "error": null,
-  "reportDatetime": "2026-12-26T21:41:00+09:00",
+  "reportDatetime": "2026-12-26T22:58:00+09:00",
   "infoType": "発表",
   "headline": "北部では、大雪や高波に警戒してください。",
-  "url": "https://www.data.jma.go.jp/developer/xml/data/20261226124116_0_VPWW54_280000.xml",
+  "url": "https://www.data.jma.go.jp/developer/xml/data/20261226135806_0_VPWW54_280000.xml",
   "wards": [
    {
     "code": "2810100",
     "name": "神戸市東灘区",
     "kinds": [
-     {
-      "name": "大雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
-     },
      {
       "name": "雷注意報",
       "status": "継続",
@@ -29,18 +19,13 @@
      },
      {
       "name": "強風注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
       "name": "波浪注意報",
       "status": "継続",
       "active": true
-     },
-     {
-      "name": "着雪注意報",
-      "status": "解除",
-      "active": false
      }
     ]
    },
@@ -49,34 +34,19 @@
     "name": "神戸市灘区",
     "kinds": [
      {
-      "name": "大雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
       "name": "雷注意報",
       "status": "継続",
       "active": true
      },
      {
       "name": "強風注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
       "name": "波浪注意報",
       "status": "継続",
       "active": true
-     },
-     {
-      "name": "着雪注意報",
-      "status": "解除",
-      "active": false
      }
     ]
    },
@@ -85,34 +55,19 @@
     "name": "神戸市兵庫区",
     "kinds": [
      {
-      "name": "大雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
       "name": "雷注意報",
       "status": "継続",
       "active": true
      },
      {
       "name": "強風注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
       "name": "波浪注意報",
       "status": "継続",
       "active": true
-     },
-     {
-      "name": "着雪注意報",
-      "status": "解除",
-      "active": false
      }
     ]
    },
@@ -121,34 +76,19 @@
     "name": "神戸市長田区",
     "kinds": [
      {
-      "name": "大雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
       "name": "雷注意報",
       "status": "継続",
       "active": true
      },
      {
       "name": "強風注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
       "name": "波浪注意報",
       "status": "継続",
       "active": true
-     },
-     {
-      "name": "着雪注意報",
-      "status": "解除",
-      "active": false
      }
     ]
    },
@@ -157,34 +97,19 @@
     "name": "神戸市須磨区",
     "kinds": [
      {
-      "name": "大雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
       "name": "雷注意報",
       "status": "継続",
       "active": true
      },
      {
       "name": "強風注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
       "name": "波浪注意報",
       "status": "継続",
       "active": true
-     },
-     {
-      "name": "着雪注意報",
-      "status": "解除",
-      "active": false
      }
     ]
    },
@@ -193,34 +118,19 @@
     "name": "神戸市垂水区",
     "kinds": [
      {
-      "name": "大雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
       "name": "雷注意報",
       "status": "継続",
       "active": true
      },
      {
       "name": "強風注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
       "name": "波浪注意報",
       "status": "継続",
       "active": true
-     },
-     {
-      "name": "着雪注意報",
-      "status": "解除",
-      "active": false
      }
     ]
    },
@@ -229,29 +139,14 @@
     "name": "神戸市北区",
     "kinds": [
      {
-      "name": "大雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
       "name": "雷注意報",
       "status": "継続",
       "active": true
      },
      {
       "name": "強風注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
-     },
-     {
-      "name": "着雪注意報",
-      "status": "解除",
-      "active": false
      }
     ]
    },
@@ -260,34 +155,19 @@
     "name": "神戸市中央区",
     "kinds": [
      {
-      "name": "大雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
       "name": "雷注意報",
       "status": "継続",
       "active": true
      },
      {
       "name": "強風注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
       "name": "波浪注意報",
       "status": "継続",
       "active": true
-     },
-     {
-      "name": "着雪注意報",
-      "status": "解除",
-      "active": false
      }
     ]
    },
@@ -296,29 +176,14 @@
     "name": "神戸市西区",
     "kinds": [
      {
-      "name": "大雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
       "name": "雷注意報",
       "status": "継続",
       "active": true
      },
      {
       "name": "強風注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
-     },
-     {
-      "name": "着雪注意報",
-      "status": "解除",
-      "active": false
      }
     ]
    }
