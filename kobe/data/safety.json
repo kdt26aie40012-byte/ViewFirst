@@ -1,12 +1,12 @@
 {
- "fetchedAt": "2026-12-26T10:52:32+09:00",
+ "fetchedAt": "2026-12-26T11:02:34+09:00",
  "warnings": {
   "ok": true,
   "error": null,
-  "reportDatetime": "2026-12-26T08:10:00+09:00",
+  "reportDatetime": "2026-12-26T10:58:00+09:00",
   "infoType": "発表",
   "headline": "兵庫県では、大雪に警戒してください。北部では、高波に警戒してください。",
-  "url": "https://www.data.jma.go.jp/developer/xml/data/20261225231031_0_VPWW54_280000.xml",
+  "url": "https://www.data.jma.go.jp/developer/xml/data/20261226015836_0_VPWW54_280000.xml",
   "wards": [
    {
     "code": "2810100",
@@ -14,7 +14,7 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
@@ -45,7 +45,7 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
@@ -76,7 +76,7 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
@@ -107,7 +107,7 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
@@ -138,7 +138,7 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
@@ -169,7 +169,7 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
@@ -200,7 +200,7 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
@@ -226,7 +226,7 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
@@ -257,7 +257,7 @@
     "kinds": [
      {
       "name": "大雪注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
