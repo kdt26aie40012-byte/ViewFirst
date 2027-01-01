@@ -1,30 +1,30 @@
 {
- "fetchedAt": "2027-01-02T04:09:21+09:00",
+ "fetchedAt": "2027-01-02T04:29:26+09:00",
  "warnings": {
   "ok": true,
   "error": null,
-  "reportDatetime": "2027-01-01T22:58:00+09:00",
+  "reportDatetime": "2027-01-02T04:22:00+09:00",
   "infoType": "発表",
   "headline": "北部では、高波に警戒してください。",
-  "url": "https://www.data.jma.go.jp/developer/xml/data/20270101135830_0_VPWW54_280000.xml",
+  "url": "https://www.data.jma.go.jp/developer/xml/data/20270101192218_0_VPWW54_280000.xml",
   "wards": [
    {
     "code": "2810100",
     "name": "神戸市東灘区",
     "kinds": [
      {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
       "name": "強風注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
       "name": "波浪注意報",
       "status": "継続",
+      "active": true
+     },
+     {
+      "name": "乾燥注意報",
+      "status": "発表",
       "active": true
      }
     ]
@@ -34,18 +34,18 @@
     "name": "神戸市灘区",
     "kinds": [
      {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
       "name": "強風注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
       "name": "波浪注意報",
       "status": "継続",
+      "active": true
+     },
+     {
+      "name": "乾燥注意報",
+      "status": "発表",
       "active": true
      }
     ]
@@ -55,18 +55,18 @@
     "name": "神戸市兵庫区",
     "kinds": [
      {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
       "name": "強風注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
       "name": "波浪注意報",
       "status": "継続",
+      "active": true
+     },
+     {
+      "name": "乾燥注意報",
+      "status": "発表",
       "active": true
      }
     ]
@@ -76,18 +76,18 @@
     "name": "神戸市長田区",
     "kinds": [
      {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
       "name": "強風注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
       "name": "波浪注意報",
       "status": "継続",
+      "active": true
+     },
+     {
+      "name": "乾燥注意報",
+      "status": "発表",
       "active": true
      }
     ]
@@ -97,18 +97,18 @@
     "name": "神戸市須磨区",
     "kinds": [
      {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
       "name": "強風注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
       "name": "波浪注意報",
       "status": "継続",
+      "active": true
+     },
+     {
+      "name": "乾燥注意報",
+      "status": "発表",
       "active": true
      }
     ]
@@ -118,18 +118,18 @@
     "name": "神戸市垂水区",
     "kinds": [
      {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
       "name": "強風注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
       "name": "波浪注意報",
       "status": "継続",
+      "active": true
+     },
+     {
+      "name": "乾燥注意報",
+      "status": "発表",
       "active": true
      }
     ]
@@ -139,12 +139,12 @@
     "name": "神戸市北区",
     "kinds": [
      {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
+      "name": "強風注意報",
+      "status": "継続",
+      "active": true
      },
      {
-      "name": "強風注意報",
+      "name": "乾燥注意報",
       "status": "発表",
       "active": true
      }
@@ -155,18 +155,18 @@
     "name": "神戸市中央区",
     "kinds": [
      {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
-     },
-     {
       "name": "強風注意報",
-      "status": "発表",
+      "status": "継続",
       "active": true
      },
      {
       "name": "波浪注意報",
       "status": "継続",
+      "active": true
+     },
+     {
+      "name": "乾燥注意報",
+      "status": "発表",
       "active": true
      }
     ]
@@ -176,12 +176,12 @@
     "name": "神戸市西区",
     "kinds": [
      {
-      "name": "風雪注意報",
-      "status": "解除",
-      "active": false
+      "name": "強風注意報",
+      "status": "継続",
+      "active": true
      },
      {
-      "name": "強風注意報",
+      "name": "乾燥注意報",
       "status": "発表",
       "active": true
      }
